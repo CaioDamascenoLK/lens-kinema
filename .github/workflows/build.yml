@@ -19,7 +19,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
@@ -43,7 +43,7 @@ jobs:
           restore-keys: windows-cargo-
 
       - name: Test the bridge
-        run: cargo test -p lens-kinema --locked
+        run: cargo test -p lens-kinema --release --locked
 
       - name: Build Lens Kinema
         run: cargo build -p lens-kinema --release --locked

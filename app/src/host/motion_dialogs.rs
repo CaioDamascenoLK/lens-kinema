@@ -508,14 +508,14 @@ mod tests {
             }
         }
         assert!(files.len() > 3, "{files:?}");
-        let exempt = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join("file_dialogs.rs");
+        let exempt = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join("host").join("motion_dialogs.rs");
         assert!(files.contains(&exempt));
         // `rfd` as a word: a path, a `use`, an alias or `extern crate`.
         let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '_');
         for file in files.iter().filter(|f| **f != exempt) {
             let text = std::fs::read_to_string(file).unwrap();
             let named = text.match_indices("rfd").any(|(i, _)| !word(text[..i].chars().next_back()) && !word(text[i + 3..].chars().next()));
-            assert!(!named, "{}: open dialogs through `file_dialogs` (#3084)", file.display());
+            assert!(!named, "{}: open dialogs through `host::motion_dialogs` (#3084)", file.display());
         }
     }
 }
