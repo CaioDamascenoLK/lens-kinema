@@ -3,7 +3,7 @@
 
 [workspace]
 resolver = "3"
-members = ["film/crates/*", "fx/crates/*", "app"]
+members = ["film/crates/*", "fx/crates/*", "app", "app/bridge"]
 default-members = ["app"]
 
 [workspace.package]
@@ -15,6 +15,7 @@ repository = "https://github.com/CaioDamascenoLK/lens-kinema"
 
 [workspace.dependencies]
 # Our crates (film = editing engine, fx = motion/compositing engine)
+kinema-bridge = {path = "app/bridge"}
 kinema-film-audio-dsp = {path = "film/crates/audio-dsp"}
 kinema-film-automation = {path = "film/crates/automation"}
 kinema-film-bitstream = {path = "film/crates/bitstream"}
@@ -248,7 +249,8 @@ opt-level = 3
 
 [profile.release]
 lto = "thin"
-codegen-units = 1
+# 16 parallel units: the engines compile several times faster than with 1, for a few percent of speed.
+codegen-units = 16
 
 [patch.crates-io]
 hayro-syntax = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}

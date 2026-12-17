@@ -5718,6 +5718,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
+name = "kinema-bridge"
+version = "0.2.0"
+
+[[package]]
 name = "kinema-film-audio-dsp"
 version = "0.2.0"
 dependencies = [
@@ -6889,6 +6893,7 @@ dependencies = [
  "craft",
  "eframe",
  "egui",
+ "kinema-bridge",
  "kinema-film-engine",
  "kinema-film-gpu",
  "kinema-film-ui-egui",

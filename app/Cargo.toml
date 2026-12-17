@@ -16,6 +16,7 @@ workspace = true
 
 [dependencies]
 craft = { workspace = true, features = ["ui-app", "dialogs", "gpu-startup", "platform-clipboard-system", "font-catalog"] }
+kinema-bridge = { workspace = true }
 kinema-film-engine = { workspace = true }
 kinema-film-gpu = { workspace = true }
 kinema-film-ui-egui = { workspace = true }

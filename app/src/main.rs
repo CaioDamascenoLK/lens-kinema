@@ -6,8 +6,9 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod bridge;
 mod engines;
+
+use kinema_bridge as bridge;
 mod host;
 mod shell;
 mod theme;

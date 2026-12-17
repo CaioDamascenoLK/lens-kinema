@@ -13,7 +13,7 @@ use egui::{Color32, Margin, RichText};
 use kinema_film_ui_egui::FilmcraftApp;
 use kinema_fx_ui_egui::EffectcraftApp;
 
-use crate::bridge::{Bridge, Status};
+use kinema_bridge::{Bridge, Status};
 use crate::theme;
 
 /// A tab of the toolbar: an edit workspace (its name in the editing engine) or, with none, the
@@ -134,7 +134,7 @@ impl KinemaApp {
                 .on_hover_text("Renderiza a composi\u{e7}\u{e3}o aberta e coloca na timeline, no ponto da agulha");
             if response.clicked() {
                 let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or_default();
-                self.bridge.send(&mut self.motion.session, stamp);
+                self.bridge.send(&mut crate::engines::Motion(&mut self.motion.session), stamp);
             }
             ui.add_space(10.0);
         }
@@ -183,7 +183,7 @@ impl eframe::App for KinemaApp {
         self.guard_close(ctx);
         // The bridge keeps polling whichever floor shows: the render runs on the Motion engine's
         // workers, the import lands in the Edit project.
-        if self.bridge.poll(&mut self.motion.session, &mut self.edit.session) {
+        if self.bridge.poll(&mut crate::engines::Motion(&mut self.motion.session), &mut crate::engines::Edit(&mut self.edit.session)) {
             ctx.request_repaint_after(Duration::from_millis(100));
         }
         while let Ok(e) = self.motion_dialogs.errors.try_recv() {

@@ -43,7 +43,7 @@ jobs:
           restore-keys: windows-cargo-
 
       - name: Test the bridge
-        run: cargo test -p lens-kinema --release --locked
+        run: cargo test -p kinema-bridge --locked
 
       - name: Build Lens Kinema
         run: cargo build -p lens-kinema --release --locked
