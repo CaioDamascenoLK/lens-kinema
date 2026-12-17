@@ -907,8 +907,9 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             hsplit(Ratio(0.26), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
         ),
-        // Editing (default), Learning, Review — Premiere 26 factory layout:
+        // Editing (default), Learning, Review — Premiere 26 factory layout, a little lighter in Lens Kinema:
         // top: Source group | Program | Properties; bottom: Project group | Tools | Timeline | Meters.
+        // Libraries stays in Window ▸ Libraries.
         _ => vsplit(
             Ratio(0.54),
             hsplit(
@@ -916,7 +917,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
                 hsplit(Ratio(0.5), tabs(&[Source, EffectControls, AudioClipMixer, Metadata], 0), tabs(&[Program], 0)),
                 tabs(&[Properties, EssentialGraphics, Text], 0),
             ),
-            hsplit(Ratio(0.29), tabs(&[Project, MediaBrowser, Libraries, Info, Effects, Markers, History], 0), bottom_editing()),
+            hsplit(Ratio(0.29), tabs(&[Project, MediaBrowser, Effects, Info, Markers, History], 0), bottom_editing()),
         ),
     }
 }

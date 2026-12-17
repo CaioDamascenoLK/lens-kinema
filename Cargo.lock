@@ -5719,14 +5719,14 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
 name = "kinema-film-audio-dsp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-film-testkit",
 ]
 
 [[package]]
 name = "kinema-film-automation"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64 0.23.1",
  "craft",
@@ -5744,14 +5744,14 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-bitstream"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-media",
 ]
 
 [[package]]
 name = "kinema-film-captions"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-captions",
  "kinema-film-color",
@@ -5762,14 +5762,14 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-cfb"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-cfb",
 ]
 
 [[package]]
 name = "kinema-film-codecs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-audio",
  "craft-jpeg",
@@ -5797,7 +5797,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-color"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-color",
  "craft-color-transform",
@@ -5807,7 +5807,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-dng"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-raw",
  "craft-tiff",
@@ -5821,7 +5821,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-edit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-film-geom",
  "kinema-film-media",
@@ -5834,7 +5834,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "craft",
@@ -5880,7 +5880,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-export"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-audio",
  "craft-dpx",
@@ -5915,7 +5915,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-format"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "craft-docpath",
@@ -5932,7 +5932,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-frame"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-film-color",
  "kinema-film-time",
@@ -5942,7 +5942,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-geom"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "proptest",
  "serde",
@@ -5950,7 +5950,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-golden"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-film-color",
  "kinema-film-frame",
@@ -5967,7 +5967,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-gpu"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytemuck",
  "craft-color-transform",
@@ -5989,7 +5989,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-interchange"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-aaf",
  "craft-audio",
@@ -6010,7 +6010,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-isobmff"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-media",
  "kinema-film-testkit",
@@ -6020,7 +6020,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-matroska"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-media",
  "kinema-film-testkit",
@@ -6029,7 +6029,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-media"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-audio",
  "craft-cms",
@@ -6061,7 +6061,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-platform"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ash",
  "craft-video",
@@ -6096,7 +6096,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-project"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-film-color",
  "kinema-film-geom",
@@ -6111,7 +6111,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-render"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "image",
  "kinema-film-audio-dsp",
@@ -6132,7 +6132,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-scopes"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-film-color",
  "serde",
@@ -6141,7 +6141,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-testkit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "png 0.18.1",
@@ -6150,7 +6150,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-text"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "craft-fonts-build",
@@ -6165,7 +6165,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-time"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-time",
  "craft-timeline",
@@ -6173,7 +6173,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-tts"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "candle-core",
  "candle-nn",
@@ -6192,7 +6192,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-tts-text"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "serde",
@@ -6201,7 +6201,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-film-ui-egui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpu-time",
  "craft",
@@ -6250,7 +6250,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-aep"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-aep",
  "craft-cms",
@@ -6268,7 +6268,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-automation"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "craft-automation",
@@ -6287,14 +6287,14 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-color"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "kinema-fx-effects"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "craft-cms",
@@ -6313,7 +6313,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "craft-doc",
@@ -6356,7 +6356,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-export"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-audio",
  "craft-exr",
@@ -6384,7 +6384,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-expr"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "boa_engine",
  "kinema-fx-color",
@@ -6401,7 +6401,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-geom"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "proptest",
  "serde",
@@ -6409,7 +6409,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-gpu"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytemuck",
  "js-sys",
@@ -6432,7 +6432,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-helper-host"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytemuck",
  "kinema-fx-effects",
@@ -6443,7 +6443,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-host"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-vectorcraft-format",
  "exr",
@@ -6471,7 +6471,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-interchange"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-timeline",
  "kinema-film-geom",
@@ -6489,7 +6489,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-keyframe"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-fx-color",
  "kinema-fx-geom",
@@ -6501,7 +6501,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-lottie"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-docpath",
  "craft-lottie",
@@ -6520,7 +6520,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-media"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-audio",
  "craft-color",
@@ -6562,7 +6562,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-model"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-mesh",
  "image",
@@ -6574,7 +6574,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-path"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-fx-geom",
  "kinema-fx-keyframe",
@@ -6587,7 +6587,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-pdf"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-doc",
  "craft-pdf",
@@ -6608,7 +6608,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-plugin"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kinema-fx-effects",
  "kinema-fx-keyframe",
@@ -6619,7 +6619,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-project"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-ecproj-format",
  "kinema-fx-color",
@@ -6633,7 +6633,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-psd"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-codepage",
  "craft-psd",
@@ -6642,7 +6642,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-raster"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-exr",
  "kinema-fx-color",
@@ -6653,7 +6653,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-render"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-texture",
  "half",
@@ -6678,7 +6678,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-sam2"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytemuck",
  "candle-core",
@@ -6693,7 +6693,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-script"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "boa_engine",
  "kinema-fx-aep",
@@ -6712,7 +6712,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-segment"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "miniz_oxide 0.9.1",
  "ndarray",
@@ -6722,7 +6722,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-svg"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-svg",
  "kinema-fx-geom",
@@ -6736,7 +6736,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-text"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "harfrust 0.12.0",
  "kinema-fx-keyframe",
@@ -6748,7 +6748,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-time"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "proptest",
  "serde",
@@ -6756,7 +6756,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-track"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft-mime",
  "kinema-fx-project",
@@ -6770,7 +6770,7 @@ dependencies = [
 
 [[package]]
 name = "kinema-fx-ui-egui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -6883,7 +6883,7 @@ checksum = "7a79a3332a6609480d7d0c9eab957bca6b455b91bb84e66d19f5ff66294b85b8"
 
 [[package]]
 name = "lens-kinema"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpal",
  "craft",

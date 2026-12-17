@@ -7,7 +7,6 @@ pub const BAR_HEIGHT: f32 = 46.0;
 pub const BAR_BG: Color32 = Color32::from_rgb(0x26, 0x26, 0x29);
 pub const BAR_EDGE: Color32 = Color32::from_rgb(0x0e, 0x0e, 0x10);
 pub const SEGMENT_BG: Color32 = Color32::from_rgb(0x3a, 0x3a, 0x3c);
-pub const SEGMENT_ON: Color32 = Color32::from_rgb(0x63, 0x63, 0x66);
 pub const LABEL: Color32 = Color32::from_rgb(0xf5, 0xf5, 0xf7);
 pub const LABEL_DIM: Color32 = Color32::from_rgb(0x98, 0x98, 0x9d);
 pub const ACCENT: Color32 = Color32::from_rgb(0x0a, 0x84, 0xff);
@@ -26,26 +25,73 @@ pub fn logo(ui: &Ui, center: Pos2, radius: f32) {
     p.add(egui::Shape::convex_polygon(tri, LABEL, Stroke::NONE));
 }
 
-/// A macOS segmented control. Returns the index clicked this frame, if any.
-pub fn segmented(ui: &mut Ui, labels: &[&str], selected: usize, segment_width: f32) -> Option<usize> {
+pub const LENS_PURPLE: Color32 = Color32::from_rgb(0x5e, 0x5c, 0xe6);
+
+/// One segment of a [`segmented`] control.
+pub struct Segment<'a> {
+    pub label: &'a str,
+    /// The fill when this segment is the selected one (the lens blue or purple).
+    pub tint: Color32,
+    /// Extra room before this segment: a gap that splits the control into groups.
+    pub gap_before: f32,
+    pub tooltip: &'a str,
+}
+
+/// The width a [`segmented`] control needs.
+pub fn segmented_width(ui: &Ui, segments: &[Segment<'_>]) -> f32 {
+    segments.iter().map(|s| segment_width(ui, s.label) + s.gap_before).sum::<f32>() + 4.0 * group_count(segments) as f32
+}
+
+fn group_count(segments: &[Segment<'_>]) -> usize {
+    1 + segments.iter().skip(1).filter(|s| s.gap_before > 0.0).count()
+}
+
+fn segment_width(ui: &Ui, label: &str) -> f32 {
+    let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::proportional(13.0), LABEL);
+    (galley.size().x + 26.0).max(64.0)
+}
+
+/// A macOS segmented control, split into groups where a segment has `gap_before`. `selected` is
+/// the shown segment, if any. Returns the index clicked this frame.
+pub fn segmented(ui: &mut Ui, segments: &[Segment<'_>], selected: Option<usize>) -> Option<usize> {
     let height = 26.0;
-    let size = vec2(segment_width * labels.len() as f32 + 4.0, height);
-    let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
+    let (rect, _) = ui.allocate_exact_size(vec2(segmented_width(ui, segments), height), Sense::hover());
     let painter = ui.painter_at(rect.expand(2.0));
-    painter.rect_filled(rect, CornerRadius::same(8), SEGMENT_BG);
+    // Each group's well.
+    let mut x = rect.left();
+    let mut group_start = x;
     let mut clicked = None;
-    for (i, label) in labels.iter().enumerate() {
-        let seg = Rect::from_min_size(pos2(rect.left() + 2.0 + segment_width * i as f32, rect.top() + 2.0), vec2(segment_width, height - 4.0));
-        let response = ui.interact(seg, ui.scope_id().with(("kinema-segment", i)), Sense::click());
-        if i == selected {
-            painter.rect_filled(seg.translate(vec2(0.0, 0.5)), CornerRadius::same(6), Color32::from_black_alpha(70));
-            painter.rect_filled(seg, CornerRadius::same(6), SEGMENT_ON);
-        } else if response.hovered() {
-            painter.rect_filled(seg, CornerRadius::same(6), Color32::from_white_alpha(10));
+    let mut wells = Vec::new();
+    let mut cells = Vec::new();
+    for (i, seg) in segments.iter().enumerate() {
+        if i > 0 && seg.gap_before > 0.0 {
+            wells.push(Rect::from_min_max(pos2(group_start, rect.top()), pos2(x + 2.0, rect.bottom())));
+            x += 2.0 + seg.gap_before;
+            group_start = x;
         }
-        let color = if i == selected { LABEL } else { LABEL_DIM };
-        painter.text(seg.center(), egui::Align2::CENTER_CENTER, *label, FontId::proportional(13.0), color);
-        if response.clicked() && i != selected {
+        if x == group_start {
+            x += 2.0;
+        }
+        let w = segment_width(ui, seg.label);
+        cells.push(Rect::from_min_size(pos2(x, rect.top() + 2.0), vec2(w, height - 4.0)));
+        x += w;
+    }
+    wells.push(Rect::from_min_max(pos2(group_start, rect.top()), pos2(x + 2.0, rect.bottom())));
+    for well in &wells {
+        painter.rect_filled(*well, CornerRadius::same(8), SEGMENT_BG);
+    }
+    for (i, (seg, cell)) in segments.iter().zip(&cells).enumerate() {
+        let response = ui.interact(*cell, ui.scope_id().with(("kinema-segment", i)), Sense::click()).on_hover_text(seg.tooltip);
+        let on = selected == Some(i);
+        if on {
+            painter.rect_filled(cell.translate(vec2(0.0, 0.5)), CornerRadius::same(6), Color32::from_black_alpha(70));
+            painter.rect_filled(*cell, CornerRadius::same(6), seg.tint);
+        } else if response.hovered() {
+            painter.rect_filled(*cell, CornerRadius::same(6), Color32::from_white_alpha(12));
+        }
+        let color = if on { LABEL } else { LABEL_DIM };
+        painter.text(cell.center(), egui::Align2::CENTER_CENTER, seg.label, FontId::proportional(13.0), color);
+        if response.clicked() && !on {
             clicked = Some(i);
         }
     }

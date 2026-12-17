@@ -16,6 +16,24 @@ use kinema_fx_ui_egui::EffectcraftApp;
 use crate::bridge::{Bridge, Status};
 use crate::theme;
 
+/// A tab of the toolbar: an edit workspace (its name in the editing engine) or, with none, the
+/// Motion floor.
+struct Tab {
+    label: &'static str,
+    workspace: Option<&'static str>,
+    tip: &'static str,
+}
+
+const TABS: [Tab; 7] = [
+    Tab { label: "Edi\u{e7}\u{e3}o", workspace: Some("Editing"), tip: "Cortar e montar: fonte, programa, projeto e timeline" },
+    Tab { label: "Montagem", workspace: Some("Assembly"), tip: "Organizar o material bruto, com o projeto em destaque" },
+    Tab { label: "Cor", workspace: Some("Color"), tip: "Corre\u{e7}\u{e3}o e grading de cor, com os scopes" },
+    Tab { label: "Efeitos", workspace: Some("Effects"), tip: "Efeitos e transi\u{e7}\u{f5}es nos clipes" },
+    Tab { label: "\u{c1}udio", workspace: Some("Audio"), tip: "Mixer, som essencial e trilhas de \u{e1}udio" },
+    Tab { label: "Gr\u{e1}ficos", workspace: Some("Captions and Graphics"), tip: "T\u{ed}tulos, legendas e gr\u{e1}ficos" },
+    Tab { label: "Motion", workspace: None, tip: "Composi\u{e7}\u{f5}es, camadas, keyframes, efeitos e 3D" },
+];
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Floor {
     Edit,
@@ -51,27 +69,59 @@ impl KinemaApp {
         }
     }
 
+    /// The tab that shows: Motion on the Motion floor, else the edit workspace in use (none for a
+    /// workspace of the user's own).
+    fn selected_tab(&self) -> Option<usize> {
+        match self.floor {
+            Floor::Motion => TABS.iter().position(|t| t.workspace.is_none()),
+            Floor::Edit => TABS.iter().position(|t| t.workspace == Some(self.edit.ui.workspace.as_str())),
+        }
+    }
+
+    fn open_tab(&mut self, i: usize) {
+        match TABS[i].workspace {
+            None => self.switch(Floor::Motion),
+            Some(name) => {
+                self.switch(Floor::Edit);
+                if self.edit.ui.workspace != name {
+                    self.edit.set_workspace(name);
+                }
+            }
+        }
+    }
+
     fn toolbar(&mut self, ui: &mut egui::Ui) {
         let rect = ui.max_rect();
         ui.painter().line_segment([rect.left_bottom(), rect.right_bottom()], egui::Stroke::new(1.0, theme::BAR_EDGE));
 
         // Left: the mark and the name.
-        ui.horizontal_centered(|ui| {
-            ui.add_space(6.0);
-            let (logo_rect, _) = ui.allocate_exact_size(egui::vec2(24.0, 24.0), egui::Sense::hover());
-            theme::logo(ui, logo_rect.center(), 11.0);
-            ui.add_space(4.0);
-            ui.label(RichText::new("Lens Kinema").size(14.0).strong().color(theme::LABEL));
-            ui.label(RichText::new("by Lens").size(11.0).color(theme::LABEL_DIM));
-        });
+        let brand = ui
+            .horizontal_centered(|ui| {
+                ui.add_space(6.0);
+                let (logo_rect, _) = ui.allocate_exact_size(egui::vec2(24.0, 24.0), egui::Sense::hover());
+                theme::logo(ui, logo_rect.center(), 11.0);
+                ui.add_space(4.0);
+                ui.label(RichText::new("Lens Kinema").size(14.0).strong().color(theme::LABEL));
+            })
+            .response
+            .rect;
 
-        // Center: the floor switch.
-        let width = 2.0 * 96.0 + 4.0;
-        let center = egui::Rect::from_center_size(rect.center(), egui::vec2(width, 26.0));
+        // Centre: the workspace tabs, Premiere style; Motion is one of them, in the lens purple.
+        let segments: Vec<theme::Segment<'_>> = TABS
+            .iter()
+            .map(|tab| theme::Segment {
+                label: tab.label,
+                tint: if tab.workspace.is_some() { theme::ACCENT } else { theme::LENS_PURPLE },
+                gap_before: if tab.workspace.is_none() { 8.0 } else { 0.0 },
+                tooltip: tab.tip,
+            })
+            .collect();
+        let width = theme::segmented_width(ui, &segments);
+        let centre_x = rect.center().x.max(brand.right() + 16.0 + width / 2.0);
+        let center = egui::Rect::from_center_size(egui::pos2(centre_x, rect.center().y), egui::vec2(width, 26.0));
         let mut center_ui = ui.new_child(egui::UiBuilder::new().max_rect(center));
-        let selected = if self.floor == Floor::Edit { 0 } else { 1 };
-        if let Some(i) = theme::segmented(&mut center_ui, &["Edi\u{e7}\u{e3}o", "Motion"], selected, 96.0) {
-            self.switch(if i == 0 { Floor::Edit } else { Floor::Motion });
+        if let Some(i) = theme::segmented(&mut center_ui, &segments, self.selected_tab()) {
+            self.open_tab(i);
         }
 
         // Right: the bridge.
