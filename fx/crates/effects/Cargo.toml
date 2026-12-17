@@ -1,0 +1,26 @@
+[package]
+name = "kinema-fx-effects"
+description = "Effect registry (specs, parameters, categories) and CPU implementations of the effects library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-cms = { workspace = true }
+kinema-fx-geom = { workspace = true }
+kinema-fx-color = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+kinema-fx-project = { workspace = true }
+kinema-fx-raster = { workspace = true }
+kinema-fx-segment = { workspace = true }
+kinema-fx-track = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+chrono = { workspace = true }
+

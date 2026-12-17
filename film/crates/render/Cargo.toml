@@ -1,0 +1,32 @@
+[package]
+name = "kinema-film-render"
+description = "Sequence evaluation and CPU reference compositor (linear-light premultiplied f32)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kinema-film-time = { workspace = true }
+kinema-film-geom = { workspace = true }
+kinema-film-color = { workspace = true }
+kinema-film-frame = { workspace = true }
+kinema-film-media = { workspace = true }
+kinema-film-project = { workspace = true }
+kinema-film-audio-dsp = { workspace = true }
+kinema-film-captions = { workspace = true }
+kinema-film-text = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Thread CPU clock for load-robust performance tests.
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "time"] }

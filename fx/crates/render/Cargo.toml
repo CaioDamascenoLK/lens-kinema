@@ -1,0 +1,33 @@
+[package]
+name = "kinema-fx-render"
+description = "The CPU compositor: property evaluation, layer sources (solids, footage, text, shapes, precomps), masks, effects, track mattes, 2D/3D transforms, motion blur and blending"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kinema-fx-time = { workspace = true }
+kinema-fx-geom = { workspace = true }
+kinema-fx-color = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+kinema-fx-project = { workspace = true }
+kinema-fx-raster = { workspace = true }
+half = { workspace = true }
+kinema-fx-path = { workspace = true }
+kinema-fx-text = { workspace = true }
+kinema-fx-effects = { workspace = true }
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
+kinema-fx-model = { workspace = true }
+craft-texture = { workspace = true }
+kurbo = { workspace = true }
+rayon = { workspace = true }
+web-time = { workspace = true }
+serde = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

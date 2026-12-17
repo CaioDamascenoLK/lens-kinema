@@ -1,0 +1,54 @@
+[package]
+name = "kinema-fx-engine"
+description = "The EffectCraft engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-doc = { workspace = true }
+craft-docpath = { workspace = true }
+kinema-fx-time = { workspace = true }
+kinema-fx-geom = { workspace = true }
+kinema-fx-color = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+kinema-fx-project = { workspace = true }
+kinema-fx-raster = { workspace = true }
+kinema-fx-path = { workspace = true }
+kinema-fx-text = { workspace = true }
+kinema-fx-effects = { workspace = true }
+kinema-fx-render = { workspace = true }
+kinema-fx-segment = { workspace = true }
+kinema-fx-track = { workspace = true }
+kinema-fx-model = { workspace = true }
+kinema-fx-lottie = { workspace = true }
+kinema-fx-interchange = { workspace = true }
+kinema-fx-psd = { workspace = true }
+kinema-fx-aep = { workspace = true }
+kurbo = { workspace = true }
+kinema-fx-svg = { workspace = true }
+kinema-fx-pdf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+thiserror = { workspace = true }
+log = { workspace = true }
+chrono = { workspace = true }
+rayon = { workspace = true }
+image = { workspace = true }
+web-time = { workspace = true }
+exr = { workspace = true }
+
+[dev-dependencies]
+kinema-fx-media = { workspace = true }
+
+# Native file identity and SAM 2 inference; browsers keep the built-in engines.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+memory-stats = { workspace = true }
+same-file = { workspace = true }
+tempfile = { workspace = true }
+kinema-fx-sam2 = { workspace = true }

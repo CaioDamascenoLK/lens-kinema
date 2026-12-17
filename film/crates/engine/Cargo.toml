@@ -1,0 +1,68 @@
+[package]
+name = "kinema-film-engine"
+description = "FilmCraft engine façade: session, command registry, history, media pool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Speech-to-text with Whisper (candle, CPU). Off by default and in wasm builds.
+whisper = ["craft-asr/candle"]
+# Speech-model downloads over HTTPS.
+speech-download = ["craft-asr/download"]
+# Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
+neural-voices = ["kinema-film-tts/kokoro", "kinema-film-tts/download", "speech-download"]
+
+[dependencies]
+# `control`: the agent settings saved in the preferences (`integrations`); no UI and no network, every target.
+craft = { workspace = true, features = ["keymap", "control"] }
+kinema-film-time = { workspace = true }
+kinema-film-geom = { workspace = true }
+kinema-film-color = { workspace = true }
+kinema-film-frame = { workspace = true }
+kinema-film-media = { workspace = true }
+craft-media = { workspace = true, features = ["mxf", "serde"] }
+kinema-film-codecs = { workspace = true }
+kinema-film-project = { workspace = true }
+kinema-film-edit = { workspace = true }
+kinema-film-render = { workspace = true }
+kinema-film-scopes = { workspace = true }
+kinema-film-text = { workspace = true }
+kinema-film-audio-dsp = { workspace = true }
+kinema-film-export = { workspace = true }
+kinema-film-format = { workspace = true }
+kinema-film-interchange = { workspace = true }
+kinema-film-captions = { workspace = true }
+craft-asr = { workspace = true }
+kinema-film-tts = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+roxmltree = { workspace = true }
+chrono = { workspace = true }
+craft-docpath = { workspace = true }
+craft-docx = { workspace = true }
+craft-wordmodel = { workspace = true }
+craft-xml = { workspace = true }
+craft-zip = { workspace = true }
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+dirs = "7"
+
+[dev-dependencies]
+kinema-film-testkit = { workspace = true }
+tempfile = "3"
+kinema-film-audio-dsp = { workspace = true, features = ["test-util"] }
+rayon = { workspace = true }
+kinema-film-dng = { workspace = true, features = ["writer"] }
+kinema-film-isobmff = { workspace = true }
+# Matroska files with a Dolby Vision configuration for the Dolby Vision tests
+kinema-film-matroska = { workspace = true }

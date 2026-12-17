@@ -1,0 +1,39 @@
+[package]
+name = "lens-kinema"
+description = "Lens Kinema: video editing and motion graphics in one app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "lens-kinema"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["ui-app", "dialogs", "gpu-startup", "platform-clipboard-system", "font-catalog"] }
+kinema-film-engine = { workspace = true }
+kinema-film-gpu = { workspace = true }
+kinema-film-ui-egui = { workspace = true }
+kinema-fx-engine = { workspace = true }
+kinema-fx-host = { workspace = true }
+kinema-fx-project = { workspace = true }
+kinema-fx-ui-egui = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard", "wayland", "x11"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+rfd = { workspace = true }
+cpal = { workspace = true }
+pollster = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rfd-macos = { package = "rfd", version = "0.18", default-features = false }
+
+# Icon + version info for lens-kinema.exe; build.rs only uses it when targeting Windows.
+[build-dependencies]
+winresource = "0.1"

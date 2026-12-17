@@ -1,0 +1,24 @@
+[package]
+name = "kinema-fx-interchange"
+description = "Premiere Pro interop through timeline interchange: Final Cut Pro 7 XML (xmeml), FCPXML, OpenTimelineIO and CMX 3600 EDL sequences to and from compositions (via kinema-film-interchange)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-timeline = { workspace = true }
+kinema-fx-time = { workspace = true }
+kinema-fx-color = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+kinema-fx-project = { workspace = true }
+kinema-film-interchange = { workspace = true }
+kinema-film-project = { workspace = true }
+kinema-film-media = { workspace = true }
+kinema-film-time = { workspace = true }
+kinema-film-geom = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }

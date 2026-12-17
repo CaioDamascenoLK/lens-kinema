@@ -1,0 +1,22 @@
+Lens Kinema
+Copyright (c) 2026 Caio Damasceno de Carvalho.
+Licensed under the MIT License or the Apache License, Version 2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE).
+
+Lens Kinema is built on two open-source engines, copied into this repository and renamed:
+
+  film/  the editing engine, from FilmCraft (https://github.com/storytold/filmcraft)
+         Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors.
+         MIT OR Apache-2.0. Its own notice is film/NOTICE; per-file credits in film/ATTRIBUTION.md.
+
+  fx/    the motion/compositing engine, from EffectCraft (https://github.com/storytold/effectcraft)
+         Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.
+         MIT OR Apache-2.0. Its own notice is fx/NOTICE; per-file credits in fx/ATTRIBUTION.md.
+
+The ArtCraft, FilmCraft and EffectCraft names, wordmarks and logos are trademarks of the ArtCraft
+Team. They are not covered by the open-source licenses, and Lens Kinema does not use them as its
+own name or branding. The brand files under film/docs/brand and fx/docs/brand are kept only as
+part of the upstream source and are not used by Lens Kinema.
+
+Third-party material bundled by the engines (fonts and others) keeps its own licenses, listed in
+film/NOTICE, fx/NOTICE and their ATTRIBUTION.md files.

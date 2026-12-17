@@ -1,0 +1,268 @@
+# Lens Kinema workspace: our app on top of the FilmCraft (film/) and
+# EffectCraft (fx/) engines, both MIT OR Apache-2.0. See NOTICE and CREDITS.md.
+
+[workspace]
+resolver = "3"
+members = ["film/crates/*", "fx/crates/*", "app"]
+default-members = ["app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/CaioDamascenoLK/lens-kinema"
+
+[workspace.dependencies]
+# Our crates (film = editing engine, fx = motion/compositing engine)
+kinema-film-audio-dsp = {path = "film/crates/audio-dsp"}
+kinema-film-automation = {path = "film/crates/automation"}
+kinema-film-bitstream = {path = "film/crates/bitstream"}
+kinema-film-captions = {path = "film/crates/captions"}
+kinema-film-cfb = {path = "film/crates/cfb"}
+kinema-film-codecs = {path = "film/crates/codecs"}
+kinema-film-color = {path = "film/crates/color"}
+kinema-film-dng = {path = "film/crates/dng"}
+kinema-film-edit = {path = "film/crates/edit"}
+kinema-film-engine = {path = "film/crates/engine"}
+kinema-film-export = {path = "film/crates/export"}
+kinema-film-format = {path = "film/crates/format"}
+kinema-film-frame = {path = "film/crates/frame"}
+kinema-film-geom = {path = "film/crates/geom"}
+kinema-film-golden = {path = "film/crates/golden"}
+kinema-film-gpu = {path = "film/crates/gpu"}
+kinema-film-interchange = {path = "film/crates/interchange"}
+kinema-film-isobmff = {path = "film/crates/isobmff"}
+kinema-film-matroska = {path = "film/crates/matroska"}
+kinema-film-media = {path = "film/crates/media"}
+kinema-film-platform = {path = "film/crates/platform"}
+kinema-film-project = {path = "film/crates/project"}
+kinema-film-render = {path = "film/crates/render"}
+kinema-film-scopes = {path = "film/crates/scopes"}
+kinema-film-testkit = {path = "film/crates/testkit"}
+kinema-film-text = {path = "film/crates/text"}
+kinema-film-time = {path = "film/crates/time"}
+kinema-film-tts = {path = "film/crates/tts"}
+kinema-film-tts-text = {path = "film/crates/tts-text"}
+kinema-film-ui-egui = {path = "film/crates/ui-egui"}
+kinema-fx-aep = {path = "fx/crates/aep"}
+kinema-fx-automation = {path = "fx/crates/automation"}
+kinema-fx-color = {path = "fx/crates/color"}
+kinema-fx-effects = {path = "fx/crates/effects"}
+kinema-fx-engine = {path = "fx/crates/engine"}
+kinema-fx-export = {path = "fx/crates/export"}
+kinema-fx-expr = {path = "fx/crates/expr"}
+kinema-fx-geom = {path = "fx/crates/geom"}
+kinema-fx-gpu = {path = "fx/crates/gpu"}
+kinema-fx-helper-host = {path = "fx/crates/helper-host"}
+kinema-fx-host = {path = "fx/crates/host"}
+kinema-fx-interchange = {path = "fx/crates/interchange"}
+kinema-fx-keyframe = {path = "fx/crates/keyframe"}
+kinema-fx-lottie = {path = "fx/crates/lottie"}
+kinema-fx-media = {path = "fx/crates/media"}
+kinema-fx-model = {path = "fx/crates/model"}
+kinema-fx-path = {path = "fx/crates/path"}
+kinema-fx-pdf = {path = "fx/crates/pdf"}
+kinema-fx-plugin = {path = "fx/crates/plugin"}
+kinema-fx-project = {path = "fx/crates/project"}
+kinema-fx-psd = {path = "fx/crates/psd"}
+kinema-fx-raster = {path = "fx/crates/raster"}
+kinema-fx-render = {path = "fx/crates/render"}
+kinema-fx-sam2 = {path = "fx/crates/sam2"}
+kinema-fx-script = {path = "fx/crates/script"}
+kinema-fx-segment = {path = "fx/crates/segment"}
+kinema-fx-svg = {path = "fx/crates/svg"}
+kinema-fx-text = {path = "fx/crates/text"}
+kinema-fx-time = {path = "fx/crates/time"}
+kinema-fx-track = {path = "fx/crates/track"}
+kinema-fx-ui-egui = {path = "fx/crates/ui-egui"}
+
+# External
+boa_engine = {version = "0.22", default-features = false}
+bytemuck = "1"
+chrono = {version = "0.4.45", default-features = false, features = ["std"]}
+cpal = {git = "https://github.com/storytold/cpal", rev = "46a1628163deed5c3304e042897cf061df6e6ab1"}
+craft = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false}
+craft-aaf = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-aep = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-asr = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-audio = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["aac-decode", "aac-encode", "ac3-decode", "alac-decode", "decode-native", "flac-decode", "flac-encode", "mp3-decode", "mp3-encode", "mpa-decode", "opus-decode", "opus-encode", "rayon", "symphonia"]}
+craft-automation = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-behavior = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-captions = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-cfb = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-cms = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-codepage = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-color = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-color-transform = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-control = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-doc = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-docpath = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-docx = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-dpx = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-ecproj-format = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-exr = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-fcproj-format = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-font-catalog = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false}
+craft-fonts-build = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-frame = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-gif = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-hdr = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-host = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-image-codecs = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false}
+craft-jsonrpc = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-keymap = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-lottie = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-media = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["isobmff", "matroska"]}
+craft-media-source = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-mesh = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["stl", "obj", "gltf", "fbx"]}
+craft-mime = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-nightly = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-pdf = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", version = "=0.1.0", default-features = false, features = ["read"]}
+craft-preview-policy = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-prproj = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-ps = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["read"]}
+craft-psd = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-raw = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false}
+craft-sniff = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-svg = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-texture = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false}
+craft-tga = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-theme = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-tiff = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-tiff-ycbcr = {package = "craft-tiff", version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-time = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-timeline = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-ui = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-update = {git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "a754ce614e68eaa6f767c8ede383085666f89264", features = ["ui"]}
+craft-vectorcraft-format = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-video = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", features = ["apv", "av1", "av1-decode", "dnx", "h264-decode", "h264-encode", "hevc-decode", "hevc-encode", "mpeg2", "prores", "threads", "vp8-decode", "vp9-decode", "vp9-encode"]}
+craft-webp = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-window = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-wordmodel = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-xml = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-y4m = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+craft-zip = {version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+eframe = {version = "0.37", default-features = false}
+egui = {version = "0.37", features = ["default_fonts", "monochrome_emoji_fonts"]}
+egui_extras = {version = "0.37", default-features = false}
+egui_kittest = "0.37"
+exr = {version = "1.74", default-features = false, features = ["rayon"]}
+gif = "0.14"
+half = "2.7"
+harfrust = {version = "0.12", default-features = false, features = ["std"]}
+image = {version = "0.25", default-features = false, features = ["png", "jpeg"]}
+kurbo = {version = "0.13", features = ["serde"]}
+log = "0.4"
+memory-stats = "1.2"
+pollster = "1"
+proptest = {version = "1", features = ["std"]}
+rayon = "1"
+rfd = "0.17"
+roxmltree = "0.21"
+same-file = "1.0"
+serde = {version = "1", features = ["derive", "rc"]}
+serde_json = {version = "1", features = ["float_roundtrip"]}
+skrifa = {version = "0.44", default-features = false, features = ["std"]}
+sys-locale = "0.3"
+tempfile = "3.27"
+thiserror = "2"
+tiny-skia = {version = "0.12", default-features = false, features = ["std", "simd"]}
+url = "2.5.8"
+wasmi = {version = "2", default-features = false, features = ["std", "validate", "wat", "deterministic", "portable-dispatch"]}
+web-time = "1"
+wgpu = {version = "30.0.1", features = ["fragile-send-sync-non-atomic-wasm"]}
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+
+[profile.dev.package.kinema-film-dng]
+opt-level = 3
+
+[profile.dev.package.craft-audio]
+opt-level = 3
+
+
+[profile.dev.package.craft-video]
+opt-level = 3
+
+
+[profile.dev.package.kinema-film-audio-dsp]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-expr]
+opt-level = 1
+
+[profile.dev.package.kinema-fx-script]
+opt-level = 1
+
+[profile.dev.package.kinema-fx-raster]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-render]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-gpu]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-effects]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-track]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-path]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-media]
+opt-level = 3
+
+[profile.dev.package.kinema-fx-export]
+opt-level = 3
+
+[profile.dev.package.craft-media]
+opt-level = 3
+
+
+
+
+
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[patch.crates-io]
+hayro-syntax = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+hayro-jbig2 = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+linesweeper = {git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264"}
+ecolor = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+emath = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+epaint = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+epaint_default_fonts = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+egui = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+egui-winit = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+egui-wgpu = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+egui_glow = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+egui_extras = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+egui_kittest = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+eframe = {git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6"}
+winit = {git = "https://github.com/storytold/winit.git", rev = "60d49bec0ab21a0f085dd0f89587771d42fdeda4"}

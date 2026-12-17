@@ -1,0 +1,20 @@
+[package]
+name = "kinema-fx-project"
+description = "The EffectCraft document: project items, compositions, layers and the After-Effects-style property tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kinema-fx-time = { workspace = true }
+kinema-fx-geom = { workspace = true }
+kinema-fx-color = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+craft-ecproj-format = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

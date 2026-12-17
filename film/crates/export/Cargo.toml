@@ -1,0 +1,43 @@
+[package]
+name = "kinema-film-export"
+description = "Export pipeline: parallel render → encode → mux, presets, progress/cancel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-audio = { workspace = true }
+craft-jpeg = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264" }
+craft-exr = { workspace = true }
+craft-png = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264" }
+craft-tga = { workspace = true }
+craft-tiff = { workspace = true, features = ["plain-rgba16"] }
+craft-dpx = { workspace = true }
+craft-video = { workspace = true, features = ["rawvideo"] }
+kinema-film-time = { workspace = true }
+kinema-film-frame = { workspace = true }
+kinema-film-color = { workspace = true }
+kinema-film-media = { workspace = true }
+craft-media = { workspace = true, features = ["mxf", "matroska"] }
+kinema-film-codecs = { workspace = true }
+kinema-film-project = { workspace = true }
+kinema-film-render = { workspace = true }
+kinema-film-audio-dsp = { workspace = true }
+kinema-film-geom = { workspace = true }
+kinema-film-text = { workspace = true }
+kinema-film-isobmff = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "tiff", "bmp"] }
+
+[dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+kinema-film-testkit = { workspace = true }

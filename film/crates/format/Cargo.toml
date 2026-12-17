@@ -1,0 +1,27 @@
+[package]
+name = "kinema-film-format"
+description = "FilmCraft .fcproj files: schema versions + migrations, atomic saves, auto-save naming and rotation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-fcproj-format = { workspace = true }
+kinema-film-project = { workspace = true }
+kinema-film-media = { workspace = true }
+log = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tempfile = "3.27"
+craft-docpath = { workspace = true }
+serde = { workspace = true }
+sha2 = "0.10"
+
+[dev-dependencies]
+kinema-film-time = { workspace = true }

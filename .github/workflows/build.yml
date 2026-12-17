@@ -1,0 +1,72 @@
+name: Build
+
+# Every push to main builds the Windows app and keeps it as a download on the run's page.
+# A tag like v0.1.0 also publishes a GitHub Release with the zip attached.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+
+      - name: Cargo cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: windows-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: windows-cargo-
+
+      - name: Test the bridge
+        run: cargo test -p lens-kinema --locked
+
+      - name: Build Lens Kinema
+        run: cargo build -p lens-kinema --release --locked
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } else { "dev-$("${{ github.sha }}".Substring(0,7))" }
+          $dir = "dist/Lens Kinema"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          Copy-Item target/release/lens-kinema.exe "$dir/Lens Kinema.exe"
+          Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE, CREDITS.md $dir
+          Compress-Archive -Path $dir -DestinationPath "dist/lens-kinema-$version-windows-x64.zip" -Force
+          "ZIP=dist/lens-kinema-$version-windows-x64.zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lens-kinema-windows-x64
+          path: ${{ env.ZIP }}
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP }}
+          generate_release_notes: true

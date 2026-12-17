@@ -1,0 +1,42 @@
+[package]
+name = "kinema-fx-host"
+description = "Builds a fully wired EffectCraft session: media decoding (FilmCraft codecs), importer, the expression engine and scripting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kinema-fx-engine = { workspace = true }
+kinema-fx-project = { workspace = true }
+log = { workspace = true }
+kinema-fx-media = { workspace = true }
+kinema-fx-expr = { workspace = true }
+kinema-fx-script = { workspace = true }
+kinema-fx-export = { workspace = true }
+kinema-fx-plugin = { workspace = true }
+serde_json = { workspace = true }
+
+# WebAssembly effect plug-ins run in wasmi on native builds.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+kinema-fx-plugin = { workspace = true, features = ["wasm"] }
+# External effect helpers: separate processes, so their native code can't take the app down.
+kinema-fx-helper-host = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+kinema-fx-psd = { workspace = true }
+kinema-fx-svg = { workspace = true }
+kinema-fx-pdf = { workspace = true }
+craft-vectorcraft-format = { workspace = true }
+kinema-fx-raster = { workspace = true }
+kinema-fx-time = { workspace = true }
+kinema-fx-interchange = { workspace = true }
+image = { workspace = true }
+gif = { workspace = true }
+exr = { workspace = true }
+rayon = { workspace = true }
