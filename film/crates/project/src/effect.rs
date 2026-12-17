@@ -1151,7 +1151,7 @@ pub fn find_effect_by_name(name: &str) -> Option<&'static EffectDef> {
 
 /// Names a user may type into the Effects panel search for an effect whose display label
 /// changed (`"Lumetri"` → Color Grading) or whose current reference name differs from the
-/// FilmCraft label (`"Color Mixer"` → Channel Mix, `"Motion Tile"` → Clone). Search terms
+/// Lens Kinema label (`"Color Mixer"` → Channel Mix, `"Motion Tile"` → Clone). Search terms
 /// only: never display labels, never written to a project or an interchange file.
 pub fn search_aliases(def: &EffectDef) -> &'static [&'static str] {
     match def.id {

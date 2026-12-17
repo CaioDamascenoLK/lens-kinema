@@ -1,4 +1,4 @@
-//! Intel Quick Sync Video export encoder for FilmCraft.
+//! Intel Quick Sync Video export encoder for Lens Kinema.
 //!
 //! [`factory`] is registered with `kinema_film_export::register_encoder`.
 

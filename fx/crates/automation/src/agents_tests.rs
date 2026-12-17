@@ -68,13 +68,13 @@ fn publish(dir: &Path, port: u16, token: &str) {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(dir.join(TOKEN_FILE), std::fs::Permissions::from_mode(0o600)).unwrap();
     }
-    write_connection(dir, &Connection::new(port, dir.join(TOKEN_FILE), "EffectCraft test")).unwrap();
+    write_connection(dir, &Connection::new(port, dir.join(TOKEN_FILE), "Lens Kinema test")).unwrap();
 }
 
 fn config(dir: &Path, allowed: fn() -> bool) -> LiveConfig {
     let mut cfg = LiveConfig::new(dir.to_path_buf(), Box::new(|| Ok(Backend::headless(Session::default()))));
     cfg.allowed = allowed;
-    cfg.default_folder = Some(dir.join("Agents").join("EffectCraft"));
+    cfg.default_folder = Some(dir.join("Agents").join("Lens Kinema"));
     cfg
 }
 
@@ -155,7 +155,7 @@ fn a_closed_app_follows_the_closed_app_choice() {
     cfg.when_closed = Some(WhenAppClosed::Headless);
     let mut b = live(cfg).unwrap();
     let folders = b.agent_folders().unwrap();
-    let agent = dir.join("Agents").join("EffectCraft").canonicalize().unwrap();
+    let agent = dir.join("Agents").join("Lens Kinema").canonicalize().unwrap();
     assert_eq!(folders["write_folder"].as_str().map(PathBuf::from), Some(agent.clone()), "{folders}");
     let outside = temp("closed-outside").join("out.ecproj");
     let e = b.exec("file.saveAs", json!({"path": outside.to_string_lossy()})).unwrap_err().to_string();
@@ -165,7 +165,7 @@ fn a_closed_app_follows_the_closed_app_choice() {
     assert!(agent.join("in.ecproj").exists());
     // A tool that needs the window says there is none.
     let e = b.control("ui.inspect", json!({})).unwrap_err().to_string();
-    assert!(e.contains("needs the open EffectCraft window"), "{e}");
+    assert!(e.contains("needs the open Lens Kinema window"), "{e}");
 }
 
 #[test]
@@ -208,7 +208,7 @@ fn a_command_that_gives_only_a_read_folder_gets_no_write_folder_when_headless() 
     cfg.when_closed = Some(WhenAppClosed::Headless);
     cfg.read_roots = vec![roots.clone()];
     let mut b = live(cfg).unwrap();
-    let agent = dir.join("Agents").join("EffectCraft");
+    let agent = dir.join("Agents").join("Lens Kinema");
     std::fs::create_dir_all(&agent).unwrap();
     let target = agent.canonicalize().unwrap().join("out.ecproj");
     let e = b.exec("file.saveAs", json!({"path": target.to_string_lossy()})).unwrap_err().to_string();

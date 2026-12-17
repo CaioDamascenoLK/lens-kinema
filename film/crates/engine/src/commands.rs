@@ -286,7 +286,7 @@ pub(crate) fn bad(cmd: &str, msg: impl Into<String>) -> EngineError {
 /// Settings dialog does ([`Session::set_agent_settings`]).
 fn refuse_agent_settings(cmd: &str, key: &str) -> Result<()> {
     if key == "integrations" || key.starts_with("integrations.") {
-        return Err(bad(cmd, "the agent settings (`integrations`) are changed only in Settings ▸ AI Integrations, by the person using FilmCraft"));
+        return Err(bad(cmd, "the agent settings (`integrations`) are changed only in Settings ▸ AI Integrations, by the person using Lens Kinema"));
     }
     // The saved suite theme selection is the theme store's own copy, which only the interface writes.
     if crate::settings::is_last_suite_key(key) {
@@ -1152,7 +1152,7 @@ fn import_source(
     record: kinema_film_project::FileRecord,
     bin: Option<kinema_film_project::BinId>,
 ) -> Result<ItemId> {
-    // A file whose picture FilmCraft can't show is not brought in to show only the slate.
+    // A file whose picture Lens Kinema can't show is not brought in to show only the slate.
     let src = crate::dolby_vision::showable(src)?;
     let mut info = src.info().clone();
     // the reel the file names (a QuickTime timecode track's source name) is the clip's Tape Name

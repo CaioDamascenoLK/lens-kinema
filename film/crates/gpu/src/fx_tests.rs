@@ -373,7 +373,7 @@ fn gpu_effects_match_cpu_exactly() {
 }
 
 /// A DX12 device on FXC, wgpu's shader compiler when `dxcompiler.dll` is not shipped (as in
-/// FilmCraft's builds). WARP stands in when there is no GPU.
+/// Lens Kinema's builds). WARP stands in when there is no GPU.
 #[cfg(windows)]
 fn fxc_device() -> Option<(wgpu::Device, wgpu::Queue)> {
     let mut desc = wgpu::InstanceDescriptor::new_without_display_handle();

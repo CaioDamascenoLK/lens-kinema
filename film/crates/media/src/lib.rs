@@ -1,4 +1,4 @@
-//! Media sources for FilmCraft.
+//! Media sources for Lens Kinema.
 //!
 //! A [`MediaSource`] is anything that yields video frames and/or audio for a media time: decoded
 //! files (containers + codecs), stills, image sequences and synthetic generators (bars & tone,
@@ -162,15 +162,15 @@ pub struct VideoStreamInfo {
     /// HDR static metadata (mastering display, content light level) when the file carries it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hdr: Option<kinema_film_color::HdrMetadata>,
-    /// Which values of `color` FilmCraft defaulted or approximated. Matrix code 10
-    /// is flagged because FilmCraft treats it as BT.2020 non-constant luminance. `None`
+    /// Which values of `color` Lens Kinema defaulted or approximated. Matrix code 10
+    /// is flagged because Lens Kinema treats it as BT.2020 non-constant luminance. `None`
     /// where the source doesn't say: stills, generated media, MPEG program and transport streams,
     /// and media info saved before this was recorded.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color_assumed: Option<kinema_film_color::ColorAssumed>,
     /// The Dolby Vision configuration of the video track the source decodes, read from that same
     /// track; `None` when it carries none, for sources that don't read one, and in media info
-    /// saved before this was recorded. FilmCraft decodes only the stream's base layer
+    /// saved before this was recorded. Lens Kinema decodes only the stream's base layer
     /// ([`DolbyVisionSummary::base_layer`](craft_media::dolby_vision::DolbyVisionSummary::base_layer)).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dolby_vision: Option<craft_media::dolby_vision::DolbyVisionSummary>,

@@ -206,7 +206,7 @@ fn uncompressed_quicktime_export_ffmpeg_oracle() {
                 worst = worst.max((i32::from(*a) - i32::from(*b)).abs());
             }
             println!("{tag} at {w}x{h}: {pix}, worst pixel difference {worst}");
-            assert!(worst <= 2, "{layout:?} at {w}x{h}: ffmpeg and FilmCraft differ by {worst}");
+            assert!(worst <= 2, "{layout:?} at {w}x{h}: ffmpeg and Lens Kinema differ by {worst}");
         }
     }
 }

@@ -14,13 +14,33 @@ impl MotionSide for kinema_fx_engine::Session {
         self.project.item(id).map(|item| item.name.clone())
     }
 
-    fn start_render(&mut self, output: &Path) -> Result<u64, String> {
+    fn start_render(&mut self, output: &Path) -> Result<(u64, Vec<u64>), String> {
+        // Only this composition renders: the items the user had queued wait for it.
+        let held: Vec<u64> = self.project.render_queue.iter().filter(|i| i.render && i.status == RenderStatus::Queued).map(|i| i.id).collect();
+        if !held.is_empty() {
+            self.execute("renderQueue.setRender", json!({"items": held, "render": false})).map_err(|e| e.to_string())?;
+        }
         let added = self
             .execute("renderQueue.add", json!({"format": "prores", "output": output.to_string_lossy()}))
             .map_err(|e| e.to_string())?;
         let item = added.get("item").and_then(Value::as_u64).ok_or("a fila de render n\u{e3}o devolveu o item")?;
-        self.execute("renderQueue.render", json!({"wait": false})).map_err(|e| e.to_string())?;
-        Ok(item)
+        if let Err(e) = self.execute("renderQueue.render", json!({"wait": false})) {
+            self.finish_render(item, &held);
+            return Err(e.to_string());
+        }
+        Ok((item, held))
+    }
+
+    fn finish_render(&mut self, item: u64, held: &[u64]) {
+        if let Err(e) = self.execute("renderQueue.remove", json!({"items": [item]})) {
+            log::warn!("bridge: render queue item {item} stays in the queue: {e}");
+        }
+        let still: Vec<u64> = held.iter().copied().filter(|id| self.project.render_queue.iter().any(|i| i.id == *id)).collect();
+        if !still.is_empty()
+            && let Err(e) = self.execute("renderQueue.setRender", json!({"items": still, "render": true}))
+        {
+            log::warn!("bridge: the held render queue items could not be queued again: {e}");
+        }
     }
 
     fn render_state(&mut self, item: u64) -> RenderState {

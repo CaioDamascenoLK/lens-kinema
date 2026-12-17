@@ -63,7 +63,7 @@ pub(crate) fn open(s: &mut Session, p: &Value) -> Result<Value> {
     // XML copies (File ▸ Save a Copy As XML…) open like the JSON project.
     let text = if crate::xml_project::is_xml(&text) { crate::xml_project::from_xml(&text).map_err(EngineError::Other)? } else { text };
     let (mut proj, repaired) =
-        Project::from_json_repaired(&text).map_err(|e| EngineError::Other(format!("{path} is not a project EffectCraft can open: {e}")))?;
+        Project::from_json_repaired(&text).map_err(|e| EngineError::Other(format!("{path} is not a project Lens Kinema can open: {e}")))?;
     // Footage saved with a relative path (imported by the CLI or an agent as `clip.mp4`, or
     // written by hand) is found next to the project file, as After Effects looks for footage
     // relative to the project (#652).
@@ -79,17 +79,17 @@ pub(crate) fn open(s: &mut Session, p: &Value) -> Result<Value> {
         let more = repaired.len().saturating_sub(3);
         let shown = repaired.iter().take(3).cloned().collect::<Vec<_>>().join("; ");
         let more = if more > 0 { format!(" and {more} more") } else { String::new() };
-        s.toast(format!("This project had values outside EffectCraft's limits, corrected when it opened: {shown}{more}."));
+        s.toast(format!("This project had values outside Lens Kinema's limits, corrected when it opened: {shown}{more}."));
     }
     if let Some((_, first, why)) = refused.first() {
         let n = refused.len();
         s.toast(format!("{n} footage item{} marked missing: {}.", if n == 1 { "" } else { "s" }, crate::doc_path::refusal(first, *why)));
     }
-    // Written by a newer EffectCraft: what this version doesn't know would be lost on saving.
+    // Written by a newer Lens Kinema: what this version doesn't know would be lost on saving.
     let saved_by = kinema_fx_project::saved_by(&text);
     if let Some(v) = saved_by.as_deref().filter(|v| kinema_fx_project::is_newer_version(v, kinema_fx_project::APP_VERSION)) {
         s.toast(format!(
-            "This project was saved by EffectCraft {v}, newer than this version ({}). Settings this version doesn't know are lost if you save it.",
+            "This project was saved by Lens Kinema {v}, newer than this version ({}). Settings this version doesn't know are lost if you save it.",
             kinema_fx_project::APP_VERSION
         ));
     }
@@ -335,7 +335,7 @@ struct PendingImport {
     errors: Vec<String>,
     /// Notes about compositions that imported, such as what a PhotoCraft composition leaves out.
     warnings: Vec<String>,
-    /// EffectCraft projects merged in (`file.importProject` results); never added to a comp.
+    /// Lens Kinema projects merged in (`file.importProject` results); never added to a comp.
     projects: Vec<Value>,
 }
 
@@ -482,7 +482,7 @@ fn prepare_import(s: &mut Session, p: &Value) -> Result<PendingImport> {
     let mut items = vec![];
     let mut errors = vec![];
     let mut warnings = vec![];
-    // EffectCraft projects import as projects, as After Effects imports an .aep; so do After
+    // Lens Kinema projects import as projects, as After Effects imports an .aep; so do After
     // Effects projects, refused when parts of them cannot come over. The app asks about those
     // before it gets here (`panels::aep_losses`); a script or agent gets the refusal.
     let (project_paths, paths): (Vec<String>, Vec<String>) = paths.into_iter().partition(|x| super::import_project::is_project_path(x));

@@ -1,5 +1,5 @@
 //! Text animation: Animation ▸ Animate Text / Add Text Selector, the Timeline's "Animate:" and
-//! "Add:" pop-ups, Enable Per-character 3D, and EffectCraft's own text animator presets.
+//! "Add:" pop-ups, Enable Per-character 3D, and Lens Kinema's own text animator presets.
 
 use kinema_fx_keyframe::{Keyframe, Value as KV};
 use kinema_fx_project::build::{self, Ids};

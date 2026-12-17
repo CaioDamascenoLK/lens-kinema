@@ -58,7 +58,7 @@ impl EffectcraftApp {
 
 impl EffectcraftApp {
     /// Input an agent queued that no UI pass has applied yet doesn't apply once agents may no
-    /// longer use EffectCraft, or the agent folders changed: only the agent's own events are
+    /// longer use Lens Kinema, or the agent folders changed: only the agent's own events are
     /// dropped (the person's queued input stays), and the agent's replies are answered with why.
     /// A gesture an applied batch started keeps its release, so no button stays down. The gate
     /// stays until that release and any batch already handed to egui have been applied.
@@ -77,7 +77,7 @@ impl EffectcraftApp {
         self.synthetic.drain(keep..end);
         self.agent_pending = keep;
         for waiter in self.agent_waiters.drain(..) {
-            let _ = waiter.send(serde_json::json!({"ok": false, "error": "agents may no longer use EffectCraft: the queued input was not applied"}));
+            let _ = waiter.send(serde_json::json!({"ok": false, "error": "agents may no longer use Lens Kinema: the queued input was not applied"}));
         }
         if keep == 0 && !self.agent_in_flight {
             self.agent_input = None;

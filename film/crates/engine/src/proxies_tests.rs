@@ -1294,7 +1294,7 @@ fn create_proxies_rebuilds_a_stale_proxy() {
 /// copy of the file it was made from that kept its time (Finder, `cp -p`), a current proxy stays
 /// current, now made from the copy, so the copy edited in place later makes it stale; a copy of
 /// another date (`cp` without `-p`) proves nothing, and the proxy is stale on it. Linked to another
-/// file, or to the file at its own path written over since FilmCraft last read it (automatic
+/// file, or to the file at its own path written over since Lens Kinema last read it (automatic
 /// refresh off), it is stale; and a stale proxy stays stale.
 #[test]
 fn reconnecting_full_resolution_media_keeps_a_proxy_as_current_as_it_was() {
@@ -1363,7 +1363,7 @@ fn a_copy_or_a_hard_link_of_an_original_edited_in_place_keeps_its_proxy_stale() 
     }
 }
 
-/// A file written over the original that won't open as media (bad bytes, media FilmCraft can't
+/// A file written over the original that won't open as media (bad bytes, media Lens Kinema can't
 /// read): the item records what the watcher saw of it all the same, so the proxy made from the old
 /// file is stale and the monitors stand down from it, as export already does.
 #[test]
@@ -1717,9 +1717,9 @@ fn run_hook(hook: &Hook) {
     }
 }
 
-/// The file system, as other apps and the host change it around FilmCraft's reads: it runs
+/// The file system, as other apps and the host change it around Lens Kinema's reads: it runs
 /// `before` and `after` just before and just after the next reader it opens (another app saving
-/// over a file the moment FilmCraft opens it), counts the reads of each file's content by the
+/// over a file the moment Lens Kinema opens it), counts the reads of each file's content by the
 /// file's name, and stats the file `untimed` names, while it names one, and opens readers of it,
 /// without the time it was last written (a host that can't tell).
 #[derive(Default)]
@@ -1975,7 +1975,7 @@ fn each_output_of_a_job_attaches_with_the_record_of_its_own_copy() {
 }
 
 /// An import's read of a file is the latest at its path, and it is the imported item's: another
-/// item on the file keeps its own record and source until FilmCraft reads the file for it. With the
+/// item on the file keeps its own record and source until Lens Kinema reads the file for it. With the
 /// item's file written over and imported again before the watcher first looked at it, the
 /// watcher's first look reads the file again for the item imported before, whose own record no
 /// longer matches the file; and an undo of the import gives that item the newer read, so it lets go
@@ -3008,7 +3008,7 @@ fn job_proxy_current_before_the_read(t: &mut Session, item: ItemId) {
 /// A proxy job's own copy lands as the read anew a project's open asked for, and the job reads
 /// the file anew itself only after. When the original is replaced between the copy opening and
 /// that read, the job's read tells of a newer file than the copy did: it lands, the item records
-/// it, and the proxy made from the copy is stale, not current for a file FilmCraft hasn't read.
+/// it, and the proxy made from the copy is stale, not current for a file Lens Kinema hasn't read.
 #[test]
 fn a_read_anew_of_a_file_replaced_after_a_jobs_copy_still_lands() {
     let Proxied { mut s, item, root, a, b, .. } = proxied("read-after-copy");
@@ -3110,7 +3110,7 @@ fn a_proxy_carries_a_start_modify_timecode_set_until_the_file_is_read_anew() {
 /// A proxy job's own copy lands as the read anew the open asked for, then the original is
 /// replaced by another file at the copy's very stamp: whether the job's own read of the file is
 /// before or after the copy can't be known from what either tells. The read is taken too: a
-/// proxy left stale by mistake is read again, one left current for a file FilmCraft never read
+/// proxy left stale by mistake is read again, one left current for a file Lens Kinema never read
 /// is not.
 #[test]
 fn a_read_at_the_stats_stamp_with_another_identity_than_the_copy_still_lands() {

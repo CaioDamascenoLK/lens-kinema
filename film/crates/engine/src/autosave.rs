@@ -5,7 +5,7 @@
 //! project as `<name>-YYYY-MM-DD_HH-MM-SS.fcproj`, keeping at most *Maximum Project Versions* files.
 //! Optionally the project file itself is saved too.
 //!
-//! **Recovery journal** (FilmCraft addition): while the project has unsaved changes, a snapshot is
+//! **Recovery journal** (Lens Kinema addition): while the project has unsaved changes, a snapshot is
 //! written to `<data dir>/Recovery/<session>/snapshot.fcproj` shortly after each change (debounced,
 //! and at least every *N* seconds while edits keep coming). Each running app holds an OS lock on
 //! `<session>/lock`; when the process dies (crash, `kill -9`, power cut) the lock is released, so on
@@ -105,8 +105,8 @@ pub struct PlaybackPrefs {
     /// a paused frame. Off by default.
     pub draft_decode: bool,
     /// "Hardware decoding": `auto` (default: the system's hardware decoder for streams it
-    /// supports, e.g. VideoToolbox H.264 / HEVC on macOS, falling back to FilmCraft's own decoder)
-    /// or `off` (always FilmCraft's own decoders). Media already open keeps its decoder until it
+    /// supports, e.g. VideoToolbox H.264 / HEVC on macOS, falling back to Lens Kinema's own decoder)
+    /// or `off` (always Lens Kinema's own decoders). Media already open keeps its decoder until it
     /// is reopened.
     pub hardware_decoding: String,
 }
@@ -240,7 +240,7 @@ impl Default for Preferences {
 
 /// Settings ▸ AI Integrations: the framework's agent settings, saved flat in the `integrations`
 /// section (`allowAgentControl`, `controlPort`, `readRoot`, `writeRoot`, `whenAppClosed`), and
-/// FilmCraft's own consent, `connectAgents`, as PhotoCraft saves them.
+/// Lens Kinema's own consent, `connectAgents`, as PhotoCraft saves them.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Integrations {
@@ -600,7 +600,7 @@ pub fn data_dir_override() -> Option<&'static Path> {
 /// The data directory. A selected private root ([`set_data_dir_override`]) wins; otherwise
 /// `FILMCRAFT_DATA_DIR` overrides; a portable install ([`PORTABLE_MARKER`] next to the executable)
 /// uses `<exe dir>/data`; otherwise the per-user directory:
-/// macOS `~/Library/Application Support/FilmCraft`, Windows `%APPDATA%\FilmCraft`,
+/// macOS `~/Library/Application Support/Lens Kinema`, Windows `%APPDATA%\Lens Kinema`,
 /// elsewhere `$XDG_DATA_HOME/filmcraft` or `~/.local/share/filmcraft`.
 pub fn default_data_dir() -> Option<PathBuf> {
     if let Some(root) = data_dir_override() {
@@ -614,10 +614,10 @@ pub fn default_data_dir() -> Option<PathBuf> {
         return Some(d);
     }
     if cfg!(target_os = "macos") {
-        return env("HOME").map(|h| h.join("Library/Application Support/FilmCraft"));
+        return env("HOME").map(|h| h.join("Library/Application Support/Lens Kinema"));
     }
     if cfg!(windows) {
-        return env("APPDATA").map(|h| h.join("FilmCraft"));
+        return env("APPDATA").map(|h| h.join("Lens Kinema"));
     }
     env("XDG_DATA_HOME").map(|d| d.join("filmcraft")).or_else(|| env("HOME").map(|h| h.join(".local/share/filmcraft")))
 }
@@ -727,7 +727,7 @@ pub fn scan_candidates(data_dir: &Path, skip: Option<&Path>) -> Vec<RecoveryCand
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-const CHECKPOINT: &[u8] = b"FilmCraft checkpoint 1\n";
+const CHECKPOINT: &[u8] = b"Lens Kinema checkpoint 1\n";
 
 #[cfg(not(target_arch = "wasm32"))]
 fn publish_pointer(path: &Path, pointer: &[u8], confirm: impl FnOnce() -> io::Result<()>) -> io::Result<()> {

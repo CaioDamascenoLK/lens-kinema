@@ -80,8 +80,8 @@ pub(crate) fn open(app: &mut FilmcraftApp, ctx: &egui::Context, menu_id: &str) -
                 "renderer",
                 tl!("Renderer"),
                 pairs(&[
-                    (kinema_film_engine::project_tools::RENDERER_GPU, tl!("FilmCraft GPU Acceleration (wgpu)")),
-                    (kinema_film_engine::project_tools::RENDERER_SOFTWARE, tl!("FilmCraft Software Only (CPU)")),
+                    (kinema_film_engine::project_tools::RENDERER_GPU, tl!("Lens Kinema GPU Acceleration (wgpu)")),
+                    (kinema_film_engine::project_tools::RENDERER_SOFTWARE, tl!("Lens Kinema Software Only (CPU)")),
                 ]),
                 &general["renderer"],
             ),

@@ -156,7 +156,7 @@ impl BridgeClient {
     /// program owns the port. The classic case is a different tool's server, which used to
     /// surface as a bare JSON parse error (#3313).
     fn wrong_server(addr: &str) -> String {
-        format!("{addr} is not a FilmCraft control server: something else is listening on this port")
+        format!("{addr} is not a Lens Kinema control server: something else is listening on this port")
     }
 
     /// A new connection to the app, not signed in yet ([`Self::sign_in`]).
@@ -182,7 +182,7 @@ impl BridgeClient {
     fn cannot_connect(&self, e: &std::io::Error) -> String {
         match self.auth {
             Auth::Handshake(_) => format!(
-                "cannot connect to FilmCraft on {} ({e}): it may have quit or stopped taking agents; open FilmCraft again and check that agents are on in its Settings ▸ AI Integrations (with the suite's AI-MCP flag: ArtCraft Launcher › Settings › AI agents)",
+                "cannot connect to Lens Kinema on {} ({e}): it may have quit or stopped taking agents; open Lens Kinema again and check that agents are on in its Settings ▸ AI Integrations (with the suite's AI-MCP flag: ArtCraft Launcher › Settings › AI agents)",
                 self.addr
             ),
             Auth::Token(_) => format!(
@@ -198,7 +198,7 @@ impl BridgeClient {
     /// that quit learns nothing.
     async fn handshake(&self, conn: &mut Conn, token: &str) -> Result<(), AutomationError> {
         use craft::automation::security::{AUTH_METHOD, CHALLENGE_METHOD, ProofRole, generate_nonce, handshake_proof, proof_matches};
-        let refused = |why: &str| AutomationError::Bridge(format!("FilmCraft on {} refused the agent connection: {why}", self.addr));
+        let refused = |why: &str| AutomationError::Bridge(format!("Lens Kinema on {} refused the agent connection: {why}", self.addr));
         let client_nonce = generate_nonce().map_err(|e| AutomationError::Bridge(e.to_string()))?;
         let challenge = self.auth_frame(conn, CHALLENGE_METHOD, json!({"clientNonce": client_nonce})).await?;
         if challenge.get("ok") != Some(&Value::Bool(true)) {
@@ -208,7 +208,7 @@ impl BridgeClient {
         let (server_nonce, server_proof) = (field("serverNonce"), field("serverProof"));
         if !proof_matches(token, ProofRole::Server, &client_nonce, &server_nonce, &server_proof) {
             return Err(AutomationError::Bridge(format!(
-                "the program on {} did not prove it is the FilmCraft that published the agent connection; start FilmCraft again",
+                "the program on {} did not prove it is the Lens Kinema that published the agent connection; start Lens Kinema again",
                 self.addr
             )));
         }
@@ -477,7 +477,7 @@ pub(crate) mod tests {
         addr
     }
 
-    /// A non-FilmCraft reply used to surface as `bad reply: …` (a JSON parse error) or a bare
+    /// A non-Lens Kinema reply used to surface as `bad reply: …` (a JSON parse error) or a bare
     /// `app: error`; the port's real owner is named instead (#3313).
     #[tokio::test]
     async fn a_reply_from_another_program_is_named() {
@@ -492,7 +492,7 @@ pub(crate) mod tests {
             let b = BridgeClient::new(addr.clone()).unwrap();
             let e = b.call("ui.inspect", json!({})).await.unwrap_err();
             let e = e.to_string();
-            assert!(e.contains("not a FilmCraft control server") && e.contains(&addr), "{reply}: {e}");
+            assert!(e.contains("not a Lens Kinema control server") && e.contains(&addr), "{reply}: {e}");
         }
     }
 
@@ -648,7 +648,7 @@ pub(crate) mod tests {
     }
 
     /// An agent connection that can't be reached (the app quit after publishing it) points to
-    /// opening FilmCraft and the launcher's switch, not to `--control` and its token.
+    /// opening Lens Kinema and the launcher's switch, not to `--control` and its token.
     #[tokio::test]
     async fn a_lost_agent_connection_says_to_open_filmcraft() {
         let listener = tokio::net::TcpListener::bind(("127.0.0.1", 0)).await.unwrap();

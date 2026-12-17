@@ -1,5 +1,5 @@
 //! Premiere Pro projects through `file.import`: the user's path from the document on disk to a
-//! saved FilmCraft project that opens again, with the media the project names linked.
+//! saved Lens Kinema project that opens again, with the media the project names linked.
 
 use kinema_film_media::DemoScene;
 use kinema_film_project::ItemId;

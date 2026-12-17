@@ -1,7 +1,7 @@
 //! OS media integration (layer L5): hardware video decoding and encoding through the operating
 //! system's codecs.
 //!
-//! [`register`] puts the platform's hardware decoder factory in front of FilmCraft's own decoders
+//! [`register`] puts the platform's hardware decoder factory in front of Lens Kinema's own decoders
 //! (`kinema_film_codecs::register_video_decoder`). Today that is VideoToolbox on macOS for H.264
 //! (`avcC`) and HEVC (`hvcC`) streams, 8- and 10-bit, 4:2:0 and 4:2:2, and VP9 (`vpcC`) / AV1
 //! (`av1C`) at 4:2:0; Media Foundation / DXVA on
@@ -82,7 +82,7 @@ pub enum Availability {
 
 /// Register the platform's hardware video decoders and scale the default GOP frame budget
 /// with physical RAM (call once at startup; repeated calls are harmless). Streams they do not
-/// take, and every stream while hardware decoding is Off, keep using FilmCraft's own decoders.
+/// take, and every stream while hardware decoding is Off, keep using Lens Kinema's own decoders.
 pub fn register() -> Availability {
     static MEM_BUDGET_INIT: std::sync::Once = std::sync::Once::new();
     MEM_BUDGET_INIT.call_once(|| {

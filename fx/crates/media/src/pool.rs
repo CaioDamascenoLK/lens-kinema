@@ -723,10 +723,10 @@ impl AuxFootage {
     }
 }
 
-/// Decodes footage for the renderer: stills, image sequences and movies (FilmCraft codecs), plus
+/// Decodes footage for the renderer: stills, image sequences and movies (Lens Kinema codecs), plus
 /// audio. Thread-safe and cheap to clone (clones share decoders and cache).
 ///
-/// - One decoder per movie: FilmCraft's GOP cache keeps it positioned, so sequential frames
+/// - One decoder per movie: Lens Kinema's GOP cache keeps it positioned, so sequential frames
 ///   decode without re-seeking, and a seek decodes forward from the preceding sync sample.
 /// - Converted frames live in an LRU cache bounded by a byte budget ([`DEFAULT_BUDGET`]).
 /// - Sequential playback reads one frame ahead on a worker thread (native builds), so decoding
@@ -1123,7 +1123,7 @@ impl MediaPool {
 
     /// [`MediaPool::audio_samples`] straight from the decoder. The source is read at its own
     /// rate and resampled here (linear, by absolute sample position, so a range comes out the
-    /// same however it is split into reads). FilmCraft's MP4 reader, asked for another rate,
+    /// same however it is split into reads). Lens Kinema's MP4 reader, asked for another rate,
     /// applied the edit list's priming offset twice and ramped the start of every read: AAC
     /// footage not at the mix rate stuttered in previews and exports (#274).
     fn decode_audio(&self, footage: &Footage, start: Tick, frames: usize, rate: u32) -> Vec<f32> {
@@ -1385,7 +1385,7 @@ impl Inner {
                 let rate = footage.frame_rate;
                 let n = Self::frame_count(rate, footage.duration);
                 let i = Self::frame_index(rate, t, n, footage.loop_count);
-                // A quarter into the frame in the file's own timing: FilmCraft rounds a request to
+                // A quarter into the frame in the file's own timing: Lens Kinema rounds a request to
                 // the track's nearest timestamp unit (halves up), so the middle of a frame would
                 // land on the next one when the timescale is the frame rate; a quarter still
                 // tolerates timestamps rounded either way.
@@ -2116,7 +2116,7 @@ impl FootageSource for MediaPool {
 }
 
 /// `frames` stereo sample frames (interleaved) of `src` from sample `s0` at `rate` Hz, which
-/// FilmCraft serves as decoded when it is the source's own rate. Mono is duplicated to both
+/// Lens Kinema serves as decoded when it is the source's own rate. Mono is duplicated to both
 /// channels, multichannel sources (channels in `order`) are downmixed ([`crate::downmix`]); silence before the start. An error where decoding fails.
 fn read_stereo(src: &MediaSource, order: &Order, s0: i64, frames: usize, rate: u32) -> std::result::Result<Vec<f32>, String> {
     let mut out = vec![0.0; frames * 2];
@@ -2893,7 +2893,7 @@ mod tests {
     }
 
     /// #4195: the shared decoders poll `craft_media_source::cancel`; `cancellable` must install
-    /// that context too (FilmCraft re-exports the same flag, so this guards the aliasing).
+    /// that context too (Lens Kinema re-exports the same flag, so this guards the aliasing).
     #[test]
     fn cancellable_sets_the_shared_decoder_cancel_context() {
         let pool = MediaPool::new();

@@ -1,6 +1,6 @@
 //! Effects & Presets: search (matches highlighted), the contents menu (colour-depth / GPU
 //! filters, animation presets on/off, categories or alphabetical, refresh), Favorites (star an
-//! effect), Recently Used, "* Animation Presets" (EffectCraft's own text animation and transition
+//! effect), Recently Used, "* Animation Presets" (Lens Kinema's own text animation and transition
 //! presets and the user's `.ecpreset` files) and the effect categories. Double-click applies to the
 //! selected layers; dragging an effect or an animation preset onto a layer (timeline, viewer,
 //! Effect Controls) applies it there.
@@ -27,7 +27,7 @@ pub struct PresetFile {
     pub path: String,
 }
 
-/// Where user presets live: `$EC_PRESETS_DIR`, else `~/Documents/EffectCraft/Presets`.
+/// Where user presets live: `$EC_PRESETS_DIR`, else `~/Documents/Lens Kinema/Presets`.
 ///
 /// A Nightly session keeps its presets in its private profile (`<profile>/Presets`): an inherited
 /// `EC_PRESETS_DIR` or the stable Documents folder would let two channels write each other's files.
@@ -45,7 +45,7 @@ fn presets_dir_for(profile: Option<&std::path::Path>, env_presets: Option<std::p
     if let Some(dir) = env_presets {
         return Some(dir);
     }
-    home.map(|h| h.join("Documents").join("EffectCraft").join("Presets"))
+    home.map(|h| h.join("Documents").join("Lens Kinema").join("Presets"))
 }
 
 /// The `.ecpreset` files in `dir`, sorted by name.
@@ -922,7 +922,7 @@ mod tests {
         let inherited = std::path::PathBuf::from("/home/someone/stable-presets");
         assert_eq!(super::presets_dir_for(Some(profile), Some(inherited.clone()), Some(stable_docs)), Some(profile.join("Presets")));
         assert_eq!(super::presets_dir_for(None, Some(inherited.clone()), Some(stable_docs)), Some(inherited));
-        assert_eq!(super::presets_dir_for(None, None, Some(stable_docs)), Some(stable_docs.join("Documents/EffectCraft/Presets")));
+        assert_eq!(super::presets_dir_for(None, None, Some(stable_docs)), Some(stable_docs.join("Documents/Lens Kinema/Presets")));
         assert_eq!(super::presets_dir_for(None, None, None), None);
     }
 }

@@ -298,7 +298,7 @@ pub fn run_checks(exe: &Path) -> bool {
     );
     drop(h);
 
-    // A helper that doesn't fit this EffectCraft is not used, and the message names its version.
+    // A helper that doesn't fit this Lens Kinema is not used, and the message names its version.
     for scenario in ["hello_video_v2", "hello_old_app", "hello_no_video"] {
         let r = start(exe, scenario, 20_000);
         all &= check(

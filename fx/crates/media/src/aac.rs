@@ -1,7 +1,7 @@
-//! The AudioSpecificConfig of the AAC track FilmCraft plays from a movie, from the containers that carry
+//! The AudioSpecificConfig of the AAC track Lens Kinema plays from a movie, from the containers that carry
 //! it outside the audio frames: MP4 / MOV (`esds`), Matroska (`CodecPrivate`) and LATM in MPEG
-//! TS / PS (its StreamMuxConfig). FilmCraft's other AAC is ADTS (in MPEG TS / PS or a raw `.aac`),
-//! whose channel configurations FilmCraft decodes (1 to 7) its channel count tells apart
+//! TS / PS (its StreamMuxConfig). Lens Kinema's other AAC is ADTS (in MPEG TS / PS or a raw `.aac`),
+//! whose channel configurations Lens Kinema decodes (1 to 7) its channel count tells apart
 //! ([`crate::downmix::Order::Aac`]).
 
 use std::io;
@@ -13,7 +13,7 @@ use craft_media::ByteSource;
 /// far as this, not through the whole file.
 const MPEG_HEAD: u64 = 8 << 20;
 
-/// The configuration of the audio track FilmCraft plays, if it is AAC: from an MP4 / MOV `header`
+/// The configuration of the audio track Lens Kinema plays, if it is AAC: from an MP4 / MOV `header`
 /// (its ftyp and moov, or the whole file) and `file`, or else from `file`, read as Matroska or
 /// MPEG TS / PS.
 pub(crate) fn config(header: Option<&[u8]>, file: Option<&dyn ByteSource>) -> Option<AudioSpecificConfig> {
@@ -29,7 +29,7 @@ pub(crate) fn config(header: Option<&[u8]>, file: Option<&dyn ByteSource>) -> Op
     AudioSpecificConfig::parse(&asc).ok()
 }
 
-/// The track FilmCraft's MP4 source plays: the first audio track with samples, a sample
+/// The track Lens Kinema's MP4 source plays: the first audio track with samples, a sample
 /// description and a timescale, read from the whole file as it is (a fragmented movie's samples
 /// are in its fragments, not the `moov`).
 fn mp4(header: &[u8], file: Option<&dyn ByteSource>) -> Option<Vec<u8>> {
@@ -48,7 +48,7 @@ fn mp4(header: &[u8], file: Option<&dyn ByteSource>) -> Option<Vec<u8>> {
     }
 }
 
-/// The track FilmCraft's Matroska source plays: the first audio track with frames, found by
+/// The track Lens Kinema's Matroska source plays: the first audio track with frames, found by
 /// indexing the clusters as that source does.
 fn matroska(file: &dyn ByteSource) -> Option<Vec<u8>> {
     let mkv = craft_media::matroska::open(Head(file, file.len())).ok()?;
@@ -58,7 +58,7 @@ fn matroska(file: &dyn ByteSource) -> Option<Vec<u8>> {
     }
 }
 
-/// The configuration of the stream FilmCraft's MPEG source plays: the first audio stream whose
+/// The configuration of the stream Lens Kinema's MPEG source plays: the first audio stream whose
 /// first unit it can read. Only AAC is asked about, so the streams before that one were refused
 /// whatever their codec, and an ADTS stream played has no configuration outside its frames.
 fn latm(file: &dyn ByteSource) -> Option<Vec<u8>> {

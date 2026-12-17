@@ -71,7 +71,7 @@ pub fn import(
     if depth > MAX_DEPTH {
         return Err(Error::TooDeep(MAX_DEPTH));
     }
-    // FilmCraft's parser expands internal entities without a node limit (#2129); Final Cut Pro
+    // Lens Kinema's parser expands internal entities without a node limit (#2129); Final Cut Pro
     // and FCPXML exports never declare any.
     if matches!(format, TimelineFormat::Fcp7Xml | TimelineFormat::Fcpxml) && bytes.windows(8).any(|w| w == b"<!ENTITY") {
         return Err(Error::XmlEntities);
@@ -121,11 +121,11 @@ pub fn import(
     Ok(im.res)
 }
 
-/// The start of the note FilmCraft's EDL reader adds when source timecodes look like real
+/// The start of the note Lens Kinema's EDL reader adds when source timecodes look like real
 /// timecode (an hour or more) and it has kept them as media time.
 const EDL_MEDIA_TIME_NOTE: &str = "EDL source timecodes were imported as media time";
 
-/// An EDL's source times are its source timecodes, which FilmCraft's reader keeps as media time.
+/// An EDL's source times are its source timecodes, which Lens Kinema's reader keeps as media time.
 /// The largest start timecode, in frames, a file may have: a day at 1000 fps.
 const MAX_FILE_TIMECODE: i64 = 24 * 3600 * 1000;
 
@@ -160,7 +160,7 @@ fn guessed_outside(project: &fp::Project, base_dir: Option<&str>) -> HashSet<Str
     guessed
 }
 
-/// Put the clips of each file that has a start timecode on the file's own time, as FilmCraft does
+/// Put the clips of each file that has a start timecode on the file's own time, as Lens Kinema does
 /// when it links the media of an imported EDL. Returns the names of the media that stay on
 /// timecode though their clips use an hour or more of it (the file is missing or has none).
 fn rebase_to_file_timecode(project: &mut fp::Project, probe: &mut dyn FnMut(&str) -> Option<Footage>) -> Vec<String> {
@@ -215,7 +215,7 @@ struct Importer<'a> {
     /// Folder of each source item (from the bins).
     bins: HashMap<fp::ItemId, ItemId>,
     /// Probe media the reader flags offline too. An EDL line without `SOURCE FILE` names its clip and
-    /// FilmCraft guesses the path beside the list; other readers flag media offline for other reasons
+    /// Lens Kinema guesses the path beside the list; other readers flag media offline for other reasons
     /// (an OTIO missing reference also gets a guessed path), and a same-named file there is not
     /// the intended clip.
     probe_offline: bool,
@@ -714,7 +714,7 @@ fn interp_in(k: Keyframe, i: fp::Interpolation) -> Keyframe {
     }
 }
 
-/// Copy a FilmCraft parameter (static value or clip-time keyframes) to a property.
+/// Copy a Lens Kinema parameter (static value or clip-time keyframes) to a property.
 fn set_prop(
     dp: &mut Property,
     p: &fp::Param,

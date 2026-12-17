@@ -103,6 +103,8 @@ fn edit_floor(cc: &eframe::CreationContext<'_>, panels: craft::dialogs::service:
         }
     }
     let mut app = FilmcraftApp::new(session, &cc.egui_ctx).with_file_panels(panels);
+    // The upstream release feed would replace Lens Kinema with FilmCraft.
+    app.disable_updates();
     if app.ui.mode == kinema_film_ui_egui::state::Mode::Home {
         app.ui.mode = kinema_film_ui_egui::state::Mode::Edit;
     }
@@ -133,6 +135,8 @@ fn motion_floor(cc: &eframe::CreationContext<'_>) -> (EffectcraftApp, shell::Mot
     session.load_settings();
     let recovery = session.begin_recovery();
     let mut app = EffectcraftApp::new(session);
+    // The upstream release feed would replace Lens Kinema with EffectCraft.
+    app.disable_updates();
     let gpu_failures = kinema_fx_ui_egui::gpu_failure::GpuFailureBridge::new(&cc.egui_ctx);
     app.set_gpu_failure_bridge(gpu_failures);
     if let Some(r) = recovery {

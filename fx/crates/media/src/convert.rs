@@ -158,7 +158,7 @@ impl<'a> From<&'a crate::stream::DecodedFrame> for FrameView<'a> {
     }
 }
 
-/// Convert a FilmCraft frame to an [`Image`].
+/// Convert a Lens Kinema frame to an [`Image`].
 #[cfg(test)]
 pub(crate) fn frame_to_image<'a>(f: impl Into<FrameView<'a>>, op: AlphaOp) -> Image {
     frame_to_image_in(f, op, Vec::new()).expect("CPU pixels")
@@ -265,7 +265,7 @@ pub(crate) fn turned(img: Image, turn: image::metadata::Orientation) -> Image {
     Image { width: tw as u32, height: th as u32, data }
 }
 
-/// A FilmCraft frame for a render that shows it at `w` × `h`, at most half its size each way:
+/// A Lens Kinema frame for a render that shows it at `w` × `h`, at most half its size each way:
 /// what `resample(&frame_to_image(f, op), w, h)` makes, converting a quarter of the pixels.
 /// Opaque 4:2:0 Y'CbCr is box-filtered to half size before conversion (each 2×2 block of luma,
 /// and the [1 6 1]/8 neighbourhood of its chroma sample: the mean of the upsampled chroma its

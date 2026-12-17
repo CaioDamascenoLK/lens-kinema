@@ -1,7 +1,7 @@
 //! Lottie JSON import and export.
 //!
 //! The format itself (the document model, property and keyframe encoding, paths, gradients,
-//! embedded images) is `craft-lottie`; this crate maps it onto EffectCraft's project.
+//! embedded images) is `craft-lottie`; this crate maps it onto Lens Kinema's project.
 //!
 //! **Export** ([`export_comp`]) turns a composition into a Lottie document: nested compositions
 //! become precomp assets, still footage becomes embedded base64 image assets, and shape, solid,
@@ -15,7 +15,7 @@
 //!
 //! **Import** ([`import`]) is the inverse mapping into a new composition.
 //!
-//! Keyframe times in Lottie are frames of the layer's local time, which is EffectCraft's layer
+//! Keyframe times in Lottie are frames of the layer's local time, which is Lens Kinema's layer
 //! time; layer `ip`/`op`/`st` are composition frames and `sr` is the stretch factor.
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]

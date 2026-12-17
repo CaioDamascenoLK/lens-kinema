@@ -90,7 +90,7 @@ fn two_paragraphs() {
 #[test]
 fn automatic_leading_imports_as_automatic_leading() {
     // 400: 387's "A" CR "B" with Auto Leading switched on (After Effects then sets the second
-    // baseline 120 px below the first, 1.2 x the size 100): EffectCraft's automatic leading is the
+    // baseline 120 px below the first, 1.2 x the size 100): Lens Kinema's automatic leading is the
     // same 120 % rule, so no explicit leading is set (the stored 0.01 is not used).
     let d = skip!(lossless("400-text-autoleading-on.aep"));
     assert_eq!((d.text.as_str(), d.size, d.para_count()), ("A\rB", 100.0, 2));

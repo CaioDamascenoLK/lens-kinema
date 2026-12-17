@@ -1,4 +1,4 @@
-//! File ▸ Import ▸ File… and Multiple Files…: EffectCraft's import file browser (#4709, #4710).
+//! File ▸ Import ▸ File… and Multiple Files…: Lens Kinema's import file browser (#4709, #4710).
 //!
 //! The system's file dialog can't carry options of our own, so numbered stills used to ask about
 //! the image sequence after the pick, in a second dialog. This browser lists the folder and has
@@ -144,7 +144,7 @@ pub fn open(app: &mut EffectcraftApp, id: &str, params: &Value) -> bool {
     true
 }
 
-/// Projects File ▸ Import ▸ File… takes besides media (After Effects and EffectCraft projects).
+/// Projects File ▸ Import ▸ File… takes besides media (After Effects and Lens Kinema projects).
 const PROJECTS: [&str; 4] = ["aep", "aepx", "ecproj", "ecprojx"];
 
 /// The lowercase extension of a path.

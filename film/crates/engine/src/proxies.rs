@@ -746,7 +746,7 @@ pub fn poll(s: &mut Session) {
 /// started, and the records prove that the copy `out` was encoded from is the file the item records
 /// now ([`FileRecord::describes`]). It compares those states only, from the project: an item linked
 /// away and back to the same, unchanged file passes, and so does one whose original went missing
-/// while the job ran, as nothing read it since; a file written over that FilmCraft hasn't read
+/// while the job ran, as nothing read it since; a file written over that Lens Kinema hasn't read
 /// again since is not seen.
 pub(crate) fn unchanged_since_start(p: &Project, out: &JobOutput, started: &[(ItemId, String, Tick)]) -> bool {
     let Some((_, path, dur)) = started.iter().find(|(i, ..)| *i == out.item) else { return true };

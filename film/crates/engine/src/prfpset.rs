@@ -5,7 +5,7 @@
 //! names an effect (`FilterMatchName`) and points at a `VideoFilterComponent` /
 //! `AudioFilterComponent` carrying the parameter values and keyframes.
 //!
-//! FilmCraft has no plugin API, so this reader maps Premiere effects and parameters onto the
+//! Lens Kinema has no plugin API, so this reader maps Premiere effects and parameters onto the
 //! built-in ones:
 //!
 //! * effects: known match names first, then a normalised comparison with the built-in display
@@ -14,7 +14,7 @@
 //! * parameters: stable Premiere parameter ids where we know them, otherwise parameter names in
 //!   English and Spanish (and common synonyms), so localised presets work too.
 //!
-//! A preset whose effects have no FilmCraft counterpart is *skipped*, not fatal: the import
+//! A preset whose effects have no Lens Kinema counterpart is *skipped*, not fatal: the import
 //! reports which effects were missing (Premiere itself refuses to apply a preset when a third-party
 //! plugin is not installed). Parameters the target effect does not have are reported per preset.
 //!
@@ -44,7 +44,7 @@ const MAX_TOTAL_EFFECTS: usize = 10_000;
 const MAX_TOTAL_KEYFRAMES: usize = 250_000;
 const DEFAULT_DURATION: i64 = 5 * TICKS_PER_SECOND;
 
-/// One preset whose effects FilmCraft cannot reproduce.
+/// One preset whose effects Lens Kinema cannot reproduce.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SkippedPreset {
     pub name: String,
@@ -155,12 +155,12 @@ pub fn parse_prfpset(text: &str) -> Result<PrfpsetImport, String> {
             if !unsupported.is_empty() {
                 let shown = unsupported.iter().take(6).cloned().collect::<Vec<_>>().join(", ");
                 let more = if unsupported.len() > 6 { format!(" and {} more", unsupported.len() - 6) } else { String::new() };
-                out.warnings.push(format!("{}: effects not supported by FilmCraft: {shown}{more}", preset.name));
+                out.warnings.push(format!("{}: effects not supported by Lens Kinema: {shown}{more}", preset.name));
             }
             if !dropped.is_empty() {
                 let shown = dropped.iter().take(6).cloned().collect::<Vec<_>>().join(", ");
                 let more = if dropped.len() > 6 { format!(" and {} more", dropped.len() - 6) } else { String::new() };
-                out.warnings.push(format!("{}: parameters not supported by FilmCraft: {shown}{more}", preset.name));
+                out.warnings.push(format!("{}: parameters not supported by Lens Kinema: {shown}{more}", preset.name));
             }
         }
     }
@@ -397,7 +397,7 @@ fn parse_item<'a, 'input>(
 
     if effects.is_empty() {
         let reason =
-            if unsupported.is_empty() { "the preset has no effect data".to_string() } else { "none of its effects are supported by FilmCraft".to_string() };
+            if unsupported.is_empty() { "the preset has no effect data".to_string() } else { "none of its effects are supported by Lens Kinema".to_string() };
         return Err(SkippedPreset { name: name.to_string(), effects: unsupported, reason });
     }
 
@@ -444,7 +444,7 @@ fn unsupported_name(match_name: &str, display: &str) -> String {
 
 // ---------------------------------------------------------------- components
 
-/// Parse a Premiere component node into a FilmCraft `EffectInstance`.
+/// Parse a Premiere component node into a Lens Kinema `EffectInstance`.
 fn parse_component<'a, 'input>(
     effect_id: &str,
     match_name: &str,
@@ -527,7 +527,7 @@ impl RawParam {
 
 // ---------------------------------------------------------------- effect mapping
 
-/// Resolve a Premiere match name or display name to a FilmCraft effect ID.
+/// Resolve a Premiere match name or display name to a Lens Kinema effect ID.
 fn resolve_effect(match_name: &str, display: &str) -> Option<&'static str> {
     if let Some(id) = explicit_effect(match_name)
         && let Some(def) = find_effect(id).filter(|d| !is_layer_id(d.id))
@@ -698,7 +698,7 @@ fn resolve_param(
         }
     }
     // Lens Distortion's unnamed parameters follow the reference's order, which has Prism FX at 3 and 4
-    // (not in FilmCraft: dropped) before Fill Alpha at 5 and Fill Color at 6.
+    // (not in Lens Kinema: dropped) before Fill Alpha at 5 and Fill Color at 6.
     if key.is_empty() && effect_id == "lens_distortion" {
         let target = match index {
             0 => "curvature",
@@ -913,7 +913,7 @@ fn param_by_premiere_id(effect_id: &str, id: i32) -> Option<&'static str> {
         "lighting_effects" => {
             // Five lights of eight controls each: type, colour, centre, major/minor radius,
             // angle, intensity, focus. The group headers and hidden separators in between do
-            // not exist as FilmCraft parameters.
+            // not exist as Lens Kinema parameters.
             for (i, ids) in LIGHT_IDS.iter().enumerate() {
                 let base = 2 + i as i32 * 10;
                 if id >= base && id < base + 8 {
@@ -1005,7 +1005,7 @@ fn param_synonyms(effect_id: &str, key: &str) -> Vec<&'static str> {
 
 // ---------------------------------------------------------------- values
 
-/// Parse and convert a raw parameter into a typed FilmCraft `Param`.
+/// Parse and convert a raw parameter into a typed Lens Kinema `Param`.
 fn parse_param(pdef: &ParamDef, effect_id: &str, premiere_id: i32, raw: &RawParam, anchor_in: i64) -> Option<Param> {
     let static_text = raw.static_value();
     let raw_keys = raw.keyframes.as_deref().map(raw_keyframes).unwrap_or_default();
@@ -1081,7 +1081,7 @@ fn parse_param(pdef: &ParamDef, effect_id: &str, premiere_id: i32, raw: &RawPara
         }
         ParamKind::Bool => {
             let base = static_text.map(parse_bool).or_else(|| pdef.default.as_bool()).unwrap_or(false);
-            // Premiere stores "Use Composition's Shutter Angle"; FilmCraft stores the opposite.
+            // Premiere stores "Use Composition's Shutter Angle"; Lens Kinema stores the opposite.
             let base = if effect_id == "transform" && premiere_id == 9 { !base } else { base };
             Some(Param::new(ParamValue::Bool(base)))
         }
@@ -1110,7 +1110,7 @@ fn finish_param(mut base: ParamValue, mut keys: Vec<Keyframe>) -> Option<Param> 
     Some(Param { value: base, keyframes: keys })
 }
 
-/// Unit conversions between Premiere's stored ranges and FilmCraft's.
+/// Unit conversions between Premiere's stored ranges and Lens Kinema's.
 fn convert_float(effect_id: &str, premiere_id: i32, value: f64) -> f64 {
     if !value.is_finite() {
         return 0.0;
@@ -1120,7 +1120,7 @@ fn convert_float(effect_id: &str, premiere_id: i32, value: f64) -> f64 {
         return (value * 100.0 / 255.0).clamp(0.0, 100.0);
     }
     if effect_id == "vr_glow" && premiere_id == 2 {
-        // VR Glow shows the luminance threshold as 0..1; FilmCraft stores it as a percentage.
+        // VR Glow shows the luminance threshold as 0..1; Lens Kinema stores it as a percentage.
         return (value * 100.0).clamp(0.0, 100.0);
     }
     value
@@ -1133,7 +1133,7 @@ fn choice_index(effect_id: &str, param: &str, value: f64) -> u32 {
     }
     let n = value as u32;
     // Premiere's opacity blend-mode enum numbers Normal as 18; the rest of the list is not
-    // guaranteed to match FilmCraft's, so only the common default is translated.
+    // guaranteed to match Lens Kinema's, so only the common default is translated.
     if effect_id == "opacity" && param == "blend" && n == 18 {
         return 0;
     }
@@ -1247,7 +1247,7 @@ fn parse_usize(text: &str) -> Option<usize> {
     text.trim().parse::<usize>().ok()
 }
 
-/// Map Premiere keyframe interpolation codes to FilmCraft `Interpolation` enum.
+/// Map Premiere keyframe interpolation codes to Lens Kinema `Interpolation` enum.
 fn parse_interp(code: Option<&str>) -> Interpolation {
     match code.map(str::trim) {
         Some("0") => Interpolation::Linear,

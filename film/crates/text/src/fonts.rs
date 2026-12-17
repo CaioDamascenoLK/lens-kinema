@@ -754,7 +754,7 @@ mod tests {
     fn a_fetched_font_must_parse_and_cover_its_sample() {
         assert!(!font_bytes_cover(b"not a font", "中文"));
         assert!(!font_bytes_cover(INTER_REGULAR, "中文"));
-        assert!(font_bytes_cover(INTER_REGULAR, "FilmCraft"));
+        assert!(font_bytes_cover(INTER_REGULAR, "Lens Kinema"));
     }
 
     #[test]

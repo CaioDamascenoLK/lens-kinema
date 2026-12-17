@@ -1,4 +1,4 @@
-//! Apply Color LUT (`ADBE Apply Color LUT2`, #3314) arrives as EffectCraft's Apply Color LUT with
+//! Apply Color LUT (`ADBE Apply Color LUT2`, #3314) arrives as Lens Kinema's Apply Color LUT with
 //! the LUT the file embeds: an ICC device link profile in the instance's `sdat`, built here into
 //! `synthetic.aep` in place of its Glow (the values are made up; the layout is the one the issue
 //! reads from a project of After Effects 2026: a 28-byte header ending in the profile's size, then

@@ -646,7 +646,7 @@ impl Session {
                 .and_then(|s| std::path::Path::new(s).parent())
                 .map(|d| if d.as_os_str().is_empty() { std::path::PathBuf::from(".") } else { d.to_path_buf() })
         });
-        // Unsaved project: ~/Movies, else the home folder (as FilmCraft's exports do). The working directory
+        // Unsaved project: ~/Movies, else the home folder (as Lens Kinema's exports do). The working directory
         // is `/` for an app started from the macOS Finder, where nothing can be written (#446).
         let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(std::path::PathBuf::from);
         let base = base.or_else(|| default_output_base(home));

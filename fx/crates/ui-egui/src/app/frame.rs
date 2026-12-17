@@ -61,7 +61,7 @@ impl EffectcraftApp {
             if let Some(scope) = &req.agent
                 && self.agents.as_ref().is_some_and(|a| !a.still_allows(scope))
             {
-                let _ = req.reply.send(json!({"ok": false, "error": "agents may no longer use EffectCraft: the request was not run"}));
+                let _ = req.reply.send(json!({"ok": false, "error": "agents may no longer use Lens Kinema: the request was not run"}));
                 continue;
             }
             // Input another agent scope queued runs first, under its own gate: a request with other

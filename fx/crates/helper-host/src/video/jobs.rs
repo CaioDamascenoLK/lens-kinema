@@ -1,4 +1,4 @@
-//! The receiver table of `docs/video-helper-protocol.md` ("What EffectCraft does with each
+//! The receiver table of `docs/video-helper-protocol.md` ("What Lens Kinema does with each
 //! reply") as plain logic, with no process and no I/O. The caller asks [`Jobs`] before it sends
 //! and hands it every reply ([`Jobs::receive`]); the answer is one [`Verdict`].
 
@@ -221,7 +221,7 @@ impl Jobs {
                 return Verdict::Cancelled { job };
             }
             return if self.open.contains_key(&job) {
-                Verdict::Break(format!("job {job} was cancelled, but EffectCraft did not cancel it"))
+                Verdict::Break(format!("job {job} was cancelled, but Lens Kinema did not cancel it"))
             } else {
                 Verdict::Dropped
             };

@@ -1,8 +1,8 @@
-//! The shared dock and FilmCraft panel body paint the same surface in each theme.
+//! The shared dock and Lens Kinema panel body paint the same surface in each theme.
 //!
 //! Production pins the craft suite's surfaces to its own palette (#5395) so a pane and its body
 //! don't show a card inside a card. The port's panels draw with the framework's tokens under
-//! FilmCraft's themes, so there is nothing to pin; the behaviour, one surface from the dock frame
+//! Lens Kinema's themes, so there is nothing to pin; the behaviour, one surface from the dock frame
 //! to the body, is what this guards.
 
 use crate::support::{Drive, Launch, builder, demo_session, driver, painted_rects};

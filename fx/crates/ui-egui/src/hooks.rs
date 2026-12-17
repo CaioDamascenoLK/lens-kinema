@@ -9,7 +9,7 @@ pub type SystemThemeFn = Box<dyn Fn(&egui::Context) -> Option<egui::Theme>>;
 pub enum FileDialog {
     /// Files to open or import with these extensions; several when `many`.
     Open { exts: Vec<String>, many: bool },
-    /// An EffectCraft project to open.
+    /// An Lens Kinema project to open.
     OpenProject,
     /// A folder.
     Folder,
@@ -75,7 +75,7 @@ pub struct Hooks {
     /// a drag over the window (#511), and on Linux a blocking desktop-portal dialog never pumps
     /// events, so the compositor marks the window as not responding (#1275).
     pub file_dialog_async: Option<Box<dyn Fn(FileDialog, DialogDone)>>,
-    /// File ▸ Import ▸ File… and Multiple Files… open EffectCraft's import file browser
+    /// File ▸ Import ▸ File… and Multiple Files… open Lens Kinema's import file browser
     /// (`panels::import_dialog`) instead of the pickers above, unless Settings ▸ Import ▸ Use
     /// System File Dialog for Import is on. Set by the desktop app, which browses the local disk.
     pub import_browser: bool,

@@ -1,4 +1,4 @@
-//! Apply Color LUT (`ADBE Apply Color LUT2`) to EffectCraft's Apply Color LUT (`ec.utility.applylut`).
+//! Apply Color LUT (`ADBE Apply Color LUT2`) to Lens Kinema's Apply Color LUT (`ec.utility.applylut`).
 //!
 //! The effect has no value parameters: `parT` holds a group start (named `<LUT not set>`, a static
 //! label) and its end. The LUT itself is embedded in the instance's sequence data (`sdat`, a child

@@ -1,4 +1,4 @@
-//! Native project files and test footage generated here with FilmCraft's own writer and codecs.
+//! Native project files and test footage generated here with Lens Kinema's own writer and codecs.
 
 use std::path::Path;
 use std::sync::Arc;
@@ -313,7 +313,7 @@ fn an_invalid_native_project_reports_the_file_and_leaves_the_current_project_alo
     let original = target.project.clone();
     let revision = target.revision;
     let error = target.execute("file.import", json!({"paths":[path]})).unwrap_err().to_string();
-    assert!(error.contains("invalid.fcproj") && error.contains("newer version of FilmCraft"), "{error}");
+    assert!(error.contains("invalid.fcproj") && error.contains("newer version of Lens Kinema"), "{error}");
     assert_eq!(*target.project, *original);
     assert_eq!(target.revision, revision);
 }

@@ -382,7 +382,7 @@ pub struct ExportSettings {
     pub adaptive_bitrate: Option<f32>,
     /// Frames between keyframes (None = 2 seconds).
     pub keyframe_distance: Option<u32>,
-    /// Render at Maximum Depth. FilmCraft always composites in 32-bit float, so this changes
+    /// Render at Maximum Depth. Lens Kinema always composites in 32-bit float, so this changes
     /// nothing; it is kept so presets round-trip.
     pub render_at_max_depth: bool,
     /// Use Maximum Render Quality: render at full size and scale with an area filter.
@@ -562,7 +562,7 @@ impl ExportSettings {
         Ok(())
     }
 
-    /// Matroska carries the video codecs FilmCraft writes for it, and AAC, FLAC or PCM audio. A
+    /// Matroska carries the video codecs Lens Kinema writes for it, and AAC, FLAC or PCM audio. A
     /// Matroska request on any other format is refused (not turned into another container); MP3
     /// has no Matroska mapping here. Both are found before any file is created.
     fn validate_multiplexer(&self) -> Result<()> {
@@ -642,7 +642,7 @@ impl ExportSettings {
         self.validate_audio_settings()?;
         self.validate_multiplexer()?;
         if self.field_order != FieldOrder::Progressive && self.has_video() {
-            return Err(ExportError::Unsupported(format!("{} field order: FilmCraft's encoders write progressive frames", self.field_order.label())));
+            return Err(ExportError::Unsupported(format!("{} field order: Lens Kinema's encoders write progressive frames", self.field_order.label())));
         }
         if self.effects.image_overlay.enabled && self.effects.image_overlay.path.trim().is_empty() {
             return Err(ExportError::Unsupported("image overlay: no image file chosen".into()));

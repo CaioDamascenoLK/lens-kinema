@@ -1,4 +1,4 @@
-//! YCbCr TIFF still adapter. Codec/colour conversion lives in craft-tiff; FilmCraft
+//! YCbCr TIFF still adapter. Codec/colour conversion lives in craft-tiff; Lens Kinema
 //! retains its classic-TIFF compatibility and upright-image policy.
 use super::Raster;
 use crate::{MediaError, Result};

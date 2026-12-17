@@ -1,6 +1,6 @@
 //! The header in the title bar under each frame the main window can open with: over a macOS full-size content view
 //! (the inset frame) Home and the mode tabs start after the traffic lights' room, as production's header reserved it.
-//! In a frame FilmCraft draws itself, the bar's Close button closes the window the way File ▸ Exit does.
+//! In a frame Lens Kinema draws itself, the bar's Close button closes the window the way File ▸ Exit does.
 
 use std::sync::{Arc, mpsc::channel};
 
@@ -82,7 +82,7 @@ fn the_header_starts_at_the_edge_without_the_inset_frame() {
     }
 }
 
-/// #5683: where FilmCraft draws the window's caption buttons (Windows, and Linux desktops that leave the frame to the
+/// #5683: where Lens Kinema draws the window's caption buttons (Windows, and Linux desktops that leave the frame to the
 /// app), Close asks the window to close, and the close it asks for keeps the window open while unsaved changes ask.
 #[test]
 fn the_close_button_of_an_integrated_frame_closes_the_window_through_the_save_prompt() {

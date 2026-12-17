@@ -131,7 +131,7 @@ fn a_renamed_label_shows_as_typed_in_a_translated_menu() {
         let item = items.iter().find(|i| i.id == id).unwrap();
         assert_eq!(item.label, "Music", "{id}");
     }
-    // with the "Roles" preset selected, its name for Blue is one FilmCraft ships, so it is translated
+    // with the "Roles" preset selected, its name for Blue is one Lens Kinema ships, so it is translated
     let roles = kinema_film_engine::settings::LabelPreset::builtins().into_iter().find(|p| p.name == "Roles").expect("the Roles preset ships");
     roles.apply(&mut d.harness.state_mut().session.prefs.labels);
     let items = menu_model::list(&menu_model::build(d.app()));

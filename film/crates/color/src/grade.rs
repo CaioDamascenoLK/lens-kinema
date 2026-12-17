@@ -13,7 +13,7 @@
 //! - **PQ** (SMPTE ST 2084): `signal = PQ⁻¹(nits / 10000) / PQ⁻¹(white / 10000)`.
 //! - **HLG** (ITU-R BT.2100): the inverse OOTF of a display with peak `white`, then the HLG OETF;
 //!   so 203 cd/m² (BT.2408 HDR reference white) is signal 0.75 with HDR White = 1000 cd/m². The
-//!   OOTF is craft-libs' [`Ootf`] of that display, the one FilmCraft's HLG input and export use
+//!   OOTF is craft-libs' [`Ootf`] of that display, the one Lens Kinema's HLG input and export use
 //!   (monitoring an HLG sequence runs craft-libs' OOTFs too, but only with the default HLG → SDR
 //!   conversion), so its system gamma is [`hlg_system_gamma`]`(white)`: 1.2 at 1000 cd/m², and
 //!   Report ITU-R BT.2390's extended model across the whole HDR White range.
@@ -171,7 +171,7 @@ mod tests {
     const HLG_WHITES: [f32; 6] = [100.0, 400.0, 1000.0, 2000.0, 4000.0, 10_000.0];
 
     /// The grading signal is the HLG signal of a display at HDR White with the system gamma the
-    /// rest of FilmCraft uses for that display: a grey of display light `Fd` (relative to HDR
+    /// rest of Lens Kinema uses for that display: a grey of display light `Fd` (relative to HDR
     /// White) is the scene light `E` with `E^γ = Fd`, whatever HDR White is.
     #[test]
     fn the_hlg_grading_signal_has_the_shared_system_gamma_of_a_display_at_hdr_white() {

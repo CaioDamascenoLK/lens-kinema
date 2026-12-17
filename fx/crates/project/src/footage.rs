@@ -44,7 +44,7 @@ impl FieldOrder {
     }
 }
 
-/// File extensions of the movie containers footage is imported from (FilmCraft reads them). The
+/// File extensions of the movie containers footage is imported from (Lens Kinema reads them). The
 /// import and proxy file dialogs, the Media Browser and `kinema_fx_media::is_importable` all go
 /// by this list.
 pub const VIDEO_EXTENSIONS: &[&str] = &["mp4", "m4v", "mov", "mkv", "webm", "mxf", "avi"];

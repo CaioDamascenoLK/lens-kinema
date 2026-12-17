@@ -422,14 +422,14 @@ pub(crate) fn load_oriented(bytes: &[u8], fmt: Option<image::ImageFormat>) -> im
 /// The rotation an MP4/MOV movie is shown with (a phone held upright records sideways frames and
 /// says so in its video track's header): the quarter turn nearest the track's rotation. Only the
 /// rotation counts; any mirroring, scaling or offset in the header is ignored, and other
-/// containers have none. FilmCraft turns the frames of a pure 0/90/180/270° header itself, so this
+/// containers have none. Lens Kinema turns the frames of a pure 0/90/180/270° header itself, so this
 /// is only the quarter turn nearest to a header it does not turn.
 pub(crate) fn video_turn(bytes: &[u8]) -> Orientation {
     let Ok(file) = craft_media::isobmff::open(bytes) else { return Orientation::NoTransforms };
     let Some(track) = file.tracks.iter().find(|t| t.kind == craft_media::isobmff::TrackKind::Video) else {
         return Orientation::NoTransforms;
     };
-    // A pure rotation is already applied by FilmCraft's decoder (frames and size come out
+    // A pure rotation is already applied by Lens Kinema's decoder (frames and size come out
     // upright); only the headers it leaves as stored (mirrored, scaled, sheared) are turned here.
     if track.display_rotation().is_some() {
         return Orientation::NoTransforms;

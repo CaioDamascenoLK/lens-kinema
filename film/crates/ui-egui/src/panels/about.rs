@@ -1,4 +1,4 @@
-//! Help ▸ About FilmCraft: the framework's About dialog over FilmCraft's name, version, ArtCraft
+//! Help ▸ About Lens Kinema: the framework's About dialog over Lens Kinema's name, version, ArtCraft
 //! links and the contributor and model credits baked in at build time (`build.rs`). The dialog
 //! opens its own links (`Cx::open_url`); its automation ids are `AboutDialog`'s.
 
@@ -108,7 +108,7 @@ pub(crate) fn info() -> AboutInfo {
     .community(AboutLink::new(tl!("Join the ArtCraft Discord").to_owned(), links::DISCORD).icon(IconId::new("chat")))
     .links([
         AboutLink::new("getartcraft.com", links::WEBSITE).icon(globe()),
-        AboutLink::new(tl!("FilmCraft on getartcraft.com").to_owned(), links::APP_PAGE).icon(globe()),
+        AboutLink::new(tl!("Lens Kinema on getartcraft.com").to_owned(), links::APP_PAGE).icon(globe()),
         AboutLink::new(tl!("Source code on GitHub").to_owned(), links::GITHUB).icon(code()),
         AboutLink::new(tl!("Report an issue").to_owned(), links::ISSUES).icon(code()),
     ])

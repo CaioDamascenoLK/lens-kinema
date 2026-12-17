@@ -583,7 +583,7 @@ mod tests {
         });
     }
 
-    /// #6205: the current reference names find the closest FilmCraft effects — "Color Mixer"
+    /// #6205: the current reference names find the closest Lens Kinema effects — "Color Mixer"
     /// finds Channel Mix and "Motion Tile" finds Clone — once each, in any case, while the
     /// existing names keep working and related-but-different effects are not conflated.
     #[test]

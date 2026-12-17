@@ -97,7 +97,7 @@ impl LabelPrefs {
     pub fn name(&self, l: Label) -> String {
         self.colors.get(&label_id(l)).map(|c| c.name.trim()).filter(|n| !n.is_empty()).unwrap_or(l.name()).to_string()
     }
-    /// Whether label `l`'s name is one FilmCraft ships (so it is shown translated): its built-in
+    /// Whether label `l`'s name is one Lens Kinema ships (so it is shown translated): its built-in
     /// name, or the name the selected built-in preset gives it ([`is_shipped_label_name`]).
     pub fn is_shipped_name(&self, l: Label) -> bool {
         is_shipped_label_name(l, &self.name(l), &self.preset)
@@ -126,7 +126,7 @@ impl LabelPrefs {
     }
 }
 
-/// The label colour preset FilmCraft ships with: the labels' own names and colours.
+/// The label colour preset Lens Kinema ships with: the labels' own names and colours.
 pub const DEFAULT_LABEL_PRESET: &str = "Default";
 
 /// The folder of label colour presets, beside `preferences.json`.
@@ -205,7 +205,7 @@ const BUILTIN_LABEL_PRESETS: [(&str, [(&str, &str); 16]); 2] = [
     ),
 ];
 
-/// Whether `name` is a name FilmCraft ships for label `l` while the preset `preset` is selected: its
+/// Whether `name` is a name Lens Kinema ships for label `l` while the preset `preset` is selected: its
 /// built-in name, or the name that built-in preset gives it ("Music" for label 9 in "Roles"). A
 /// shipped name has a translation; a name the user typed is shown as typed (#5569). Only the
 /// selected preset counts, so "Music" typed on label 9 under another preset stays as typed.

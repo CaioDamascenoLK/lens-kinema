@@ -1,5 +1,5 @@
 //! A running video helper and the encode jobs on it. Everything the helper does wrong ends the
-//! helper, never EffectCraft: a crash, a hang or a broken reply stops it and fails the export
+//! helper, never Lens Kinema: a crash, a hang or a broken reply stops it and fails the export
 //! with a message; a refused job ends that job only.
 
 use std::collections::{HashMap, VecDeque};

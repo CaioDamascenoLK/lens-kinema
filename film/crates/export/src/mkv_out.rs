@@ -215,7 +215,7 @@ impl MkvMux {
         } else {
             (!name.is_empty()).then(|| name.to_string())
         };
-        let mut opts = MuxOptions { doc_type: "matroska".into(), writing_app: "FilmCraft".into(), title, ..MuxOptions::default() };
+        let mut opts = MuxOptions { doc_type: "matroska".into(), writing_app: "Lens Kinema".into(), title, ..MuxOptions::default() };
         opts.lacing = LacingMode::None;
         // every refusal is above: a refused export must not truncate the file already at the path
         let out = Out::create(settings)?;

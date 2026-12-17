@@ -343,7 +343,7 @@ fn frames_never_end_in_a_superframe_marker() {
         }
     }
     let Some((w, h, q, frames, recon)) = padded else { panic!("no frame needed the padding: widen the search") };
-    // The padded frames decode exactly, with FilmCraft's decoder and with ffmpeg.
+    // The padded frames decode exactly, with Lens Kinema's decoder and with ffmpeg.
     let mut d = Decoder::with_threads(1);
     for (t, (f, r)) in frames.iter().zip(&recon).enumerate() {
         let mut pics = d.decode(f, t as i64).unwrap_or_else(|e| panic!("{w}x{h} q{q} frame {t}: {e:?}"));

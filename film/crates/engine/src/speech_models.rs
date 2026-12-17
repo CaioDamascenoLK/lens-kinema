@@ -1,10 +1,10 @@
-//! FilmCraft's speech-model folder: what is on disk for a craft-asr catalogue model, removing it,
+//! Lens Kinema's speech-model folder: what is on disk for a craft-asr catalogue model, removing it,
 //! the licences the download notice discloses, and the download job's fetch with byte progress and
 //! Cancel.
 //!
 //! The catalogue, the consent gate and the verified download are craft-asr's
 //! ([`craft_asr::transcribe::models`], [`craft_asr::download_with`]). The model folder is
-//! FilmCraft's: `<data dir>/models/<id>/`, as [`crate::transcript::models_dir`] names it.
+//! Lens Kinema's: `<data dir>/models/<id>/`, as [`crate::transcript::models_dir`] names it.
 
 use std::path::Path;
 

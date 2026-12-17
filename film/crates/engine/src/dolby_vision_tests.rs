@@ -69,7 +69,7 @@ fn movie(format: &[u8; 4], dv: Option<DolbyVisionConfig>) -> Vec<u8> {
 }
 
 /// A fragmented MP4 whose first video track declares profile 5 and gets no frames, and whose
-/// second, plain HEVC, has them all: the one FilmCraft plays.
+/// second, plain HEVC, has them all: the one Lens Kinema plays.
 fn fragmented_behind_an_empty_profile_5_track() -> Vec<u8> {
     let mut w = FragmentedWriter::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4));
     w.add_track(TrackConfig::new(hevc_entry(b"dvh1", dv(5, 0)), 30)).unwrap();
@@ -82,7 +82,7 @@ fn fragmented_behind_an_empty_profile_5_track() -> Vec<u8> {
 
 /// A Matroska file of one 64×36 HEVC track per entry of `tracks`, each with that Dolby Vision
 /// configuration as its block addition mapping; only the last gets frames (two, at 30 fps), so it
-/// is the one FilmCraft plays.
+/// is the one Lens Kinema plays.
 fn matroska(tracks: &[Option<DolbyVisionConfig>]) -> Vec<u8> {
     let specs = tracks
         .iter()
@@ -105,7 +105,7 @@ fn matroska(tracks: &[Option<DolbyVisionConfig>]) -> Vec<u8> {
 /// 30 fps.
 const FRAME_NS: u64 = 33_333_333;
 
-/// A profile 5 movie in each container FilmCraft reads the configuration from.
+/// A profile 5 movie in each container Lens Kinema reads the configuration from.
 fn profile_5_files() -> [(&'static str, Vec<u8>); 2] {
     [("p5.mov", movie(b"dvh1", dv(5, 0))), ("p5.mkv", matroska(&[dv(5, 0)]))]
 }
@@ -205,9 +205,9 @@ fn reopened(dir: &Path, name: &str, dv: Option<DolbyVisionConfig>) -> (Session, 
     (s, item)
 }
 
-/// A project item whose file is now profile 5 (imported before FilmCraft refused it, or the file
+/// A project item whose file is now profile 5 (imported before Lens Kinema refused it, or the file
 /// was replaced) shows the unreadable slate instead of its picture, in the monitors and in
-/// background jobs, and says why as soon as it is opened, as a picture FilmCraft can't decode does.
+/// background jobs, and says why as soon as it is opened, as a picture Lens Kinema can't decode does.
 /// Its sound still plays and exports as the same clip's does from a profile 8.1 file.
 #[test]
 fn a_project_item_of_profile_5_renders_offline_and_says_why() {
@@ -242,7 +242,7 @@ fn a_project_item_of_profile_5_renders_offline_and_says_why() {
 /// picture is refused as a file opened anew is: the clip says why at once and shows the unreadable
 /// slate, in the monitors and in background jobs, instead of the source of the file that was there
 /// before, which no longer describes what is on disk. Its sound plays, and its information
-/// describes the new file. A movie FilmCraft shows, written over it in turn, is read again.
+/// describes the new file. A movie Lens Kinema shows, written over it in turn, is read again.
 #[test]
 fn a_watched_file_replaced_by_profile_5_is_refused_not_served_from_the_old_source() {
     let dir = tmp_dir("dolby-vision-watched");
@@ -311,7 +311,7 @@ fn a_kept_source_does_not_make_the_replaced_clip_unreadable_again() {
 
 /// A background job reads the files its own copy of the project names, and can open one only once
 /// its clip was linked to another file: a proxy job waits for the ones before it. If the old file
-/// is one FilmCraft can't show by then, the job shows the slate and says so, and the clip, which no
+/// is one Lens Kinema can't show by then, the job shows the slate and says so, and the clip, which no
 /// longer reads that file, stays readable.
 #[test]
 fn a_job_opening_the_file_a_clip_was_linked_away_from_does_not_make_the_clip_unreadable() {
@@ -350,7 +350,7 @@ fn a_replaced_pool_frees_the_sources_it_cached() {
     assert!(freed.upgrade().is_none(), "the replaced pool kept its cached source alive");
 }
 
-/// A clip isn't linked to a file FilmCraft can't show, by a checked relink or a forced one, and the
+/// A clip isn't linked to a file Lens Kinema can't show, by a checked relink or a forced one, and the
 /// error says why. Nor does such a file stand in for the clip as its proxy: attaching one is
 /// refused, and one attached past the check is passed over for the clip's own file.
 #[test]
@@ -382,7 +382,7 @@ fn profile_5_is_refused_as_a_clip_s_new_file_and_as_its_proxy() {
     assert_eq!(s.media.audio_source_path(&s.project, item, &*s.services), Some(plain), "the clip's own file plays");
 }
 
-/// A timeline document whose media FilmCraft can't show keeps the clip linked, as a project opened
+/// A timeline document whose media Lens Kinema can't show keeps the clip linked, as a project opened
 /// again does, so its sound plays and the clip says why its picture doesn't. The import reports the
 /// file with the ones that are offline, not among those it linked.
 #[test]
@@ -402,7 +402,7 @@ fn a_timeline_import_reports_media_it_can_t_show_as_offline() {
     }
 }
 
-/// Taking a file into use refuses one FilmCraft can't show; looking at it does not: Get Media File
+/// Taking a file into use refuses one Lens Kinema can't show; looking at it does not: Get Media File
 /// Properties for ▸ File…, the Media Browser and `filmcraft-cli probe` still read the file and say
 /// what it is.
 #[test]

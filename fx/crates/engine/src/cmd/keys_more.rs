@@ -194,7 +194,7 @@ pub fn parse_camera(text: &str, rate: kinema_fx_time::FrameRate, comp_w: f64) ->
 }
 
 /// Animation ▸ Keyframe Assistant ▸ RPF Camera Import: a camera layer keyed from camera data.
-/// RPF/RLA files carry their camera in an undocumented block, so EffectCraft reads the same data
+/// RPF/RLA files carry their camera in an undocumented block, so Lens Kinema reads the same data
 /// from JSON or CSV exports (see `docs/preferences.md` ▸ RPF Camera Import). One undo step.
 fn rpf_camera_import(s: &mut Session, p: &Value) -> Result<Value> {
     let path = str_p(p, "path").ok_or_else(|| bad("keys.rpfCameraImport", "missing `path` (.json or .csv camera data)"))?;

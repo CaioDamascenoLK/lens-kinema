@@ -1,4 +1,4 @@
-// Original work for EffectCraft; the maths follows the Hugging Face `transformers` SAM 2 implementation
+// Original work for Lens Kinema; the maths follows the Hugging Face `transformers` SAM 2 implementation
 // (Sam2TwoWayTransformer, Sam2MaskDecoder; Apache-2.0, see NOTICE).
 //! The mask decoder on the GPU: the two-way transformer between the prompt tokens and the image embedding, the two
 //! transposed convolutions that scale the embedding up (each one matrix product and a pixel shuffle), the

@@ -84,7 +84,7 @@ fn worker_cap() -> usize {
     std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, MAX_WORKERS)
 }
 
-/// Process-wide counters for the shared decoder routes, added to the FilmCraft counters by
+/// Process-wide counters for the shared decoder routes, added to the Lens Kinema counters by
 /// [`crate::gop_stats`].
 pub(crate) mod stats {
     use std::sync::atomic::{AtomicU64, Ordering};
@@ -253,7 +253,7 @@ pub(crate) fn open_bytes(name: &str, bytes: Arc<[u8]>) -> Option<Result<SharedSo
 }
 
 /// Open a YUV4MPEG2 stream through the shared indexed source. A stream the shared source reports
-/// as unsupported keeps the FilmCraft route, so a file that opened before still opens.
+/// as unsupported keeps the Lens Kinema route, so a file that opened before still opens.
 fn open_y4m(name: &str, source: SharedBytes) -> Option<Result<SharedSource>> {
     match craft_media_source::y4m::Y4mSource::open(name, source) {
         Ok(y4m) => Some(Ok(Arc::new(y4m))),
@@ -1024,7 +1024,7 @@ fn open_isobmff_with_workers(name: &str, source: SharedBytes, workers: usize) ->
             None
         };
         let mut container_color = video_track.video().and_then(|v| v.color.as_ref()).map(color_from_isobmff);
-        // Match FilmCraft's MP4 reader. An explicit full-range apvC overrides
+        // Match Lens Kinema's MP4 reader. An explicit full-range apvC overrides
         // limited nclx range without replacing the container's other tags.
         if let Some(isobmff::CodecConfig::Apv(cfg)) = video_track.codec()
             && cfg.color_description_present
@@ -1148,7 +1148,7 @@ fn open_matroska(name: &str, source: SharedBytes) -> Option<Result<SharedSource>
             return None;
         }
         // Native FFV1 without CodecPrivate cannot initialize the shared v3 decoder.
-        // Keep FilmCraft's metadata at open; an unsupported read stays a playback error.
+        // Keep Lens Kinema's metadata at open; an unsupported read stays a playback error.
         if video_track.codec_private.is_empty() && matches!(&video_track.codec, matroska::Codec::Other(id) if id == "V_FFV1") {
             return None;
         }
@@ -1157,7 +1157,7 @@ fn open_matroska(name: &str, source: SharedBytes) -> Option<Result<SharedSource>
             return None;
         }
         let v_meta = video_track.video.as_ref();
-        // WebM/Matroska alpha_mode == 1 stores alpha in BlockAdditional; fall back to FilmCraft.
+        // WebM/Matroska alpha_mode == 1 stores alpha in BlockAdditional; fall back to Lens Kinema.
         if v_meta.is_some_and(|v| v.alpha_mode == 1) {
             return None;
         }
@@ -1333,7 +1333,7 @@ fn mxf_start_timecode(tc: mxf::Timecode, rate: Option<FrameRate>) -> i64 {
         return tc.start;
     };
     let denominator = tc_num * i128::from(rate.den);
-    // Match FilmCraft's nearest-frame rounding for recorded nonnegative labels.
+    // Match Lens Kinema's nearest-frame rounding for recorded nonnegative labels.
     // Keep the shared reader's existing truncation for negative counts.
     let round_up = numerator >= 0 && numerator % denominator >= denominator - denominator / 2;
     let converted = numerator / denominator + i128::from(round_up);
@@ -1380,7 +1380,7 @@ fn open_parsed_mxf(name: &str, source: SharedBytes, file: mxf::MxfFile) -> Optio
         return None;
     }
 
-    // Fall back to FilmCraft for compressed MXF sound until MXF compressed audio is wired.
+    // Fall back to Lens Kinema for compressed MXF sound until MXF compressed audio is wired.
     let mut audio_tracks = Vec::new();
     let mut audio_infos = Vec::new();
     for &idx in &sound_indices {
@@ -1662,7 +1662,7 @@ fn clean_ts_packet_index<S: ByteSource + ?Sized>(file: &mpegts::File, source: &S
     source.read_at(0, prefix).is_ok() && (0..5).all(|i| prefix.get(i * packet_size + sync_offset) == Some(&0x47))
 }
 
-/// Whether the demuxer names a stream that neither this route nor FilmCraft's reader plays. Nothing
+/// Whether the demuxer names a stream that neither this route nor Lens Kinema's reader plays. Nothing
 /// decodes MPEG-4 Part 2. Opus puts several packets under one timestamp and carries its own start
 /// and end trims, which the audio timeline doesn't read: most of the sound would be lost.
 fn unplayed_mpeg_stream(stream: &mpegts::Stream) -> bool {
@@ -1699,7 +1699,7 @@ fn open_mpeg(name: &str, fmt: mpegts::Format, source: SharedBytes) -> Option<Res
         file.streams.iter().enumerate().filter(|(_, s)| plays(s, mpegts::Kind::Audio)).map(|(idx, s)| (idx, s.units.len(), s.codec_params(), 0)).collect();
 
     if video_idx.is_none() && audio_candidates.is_empty() {
-        // FilmCraft's reader would open such a file as a picture of no size or as silence.
+        // Lens Kinema's reader would open such a file as a picture of no size or as silence.
         let unplayed = file.streams.iter().find(|s| unplayed_mpeg_stream(s))?;
         return Some(Err(MediaError::Unsupported(format!("{} in {}", unplayed.codec.name(), fmt.name()))));
     }
@@ -1750,7 +1750,7 @@ fn open_mpeg(name: &str, fmt: mpegts::Format, source: SharedBytes) -> Option<Res
 
     let omitted = mpeg_omission_note(name, &file.streams);
     let opened = finish_container_source(name, fmt.name(), source, ContainerFile::Mpeg { file: Box::new(file), origin_pts }, video, duration, audio_candidates);
-    // The note belongs to a file this route takes: when it declines, FilmCraft's reader gets
+    // The note belongs to a file this route takes: when it declines, Lens Kinema's reader gets
     // the whole file, so nothing was left out and nothing is noted.
     if let Some(note) = omitted.filter(|_| matches!(opened, Some(Ok(_)))) {
         crate::probe::note_left_out(note);
@@ -4015,7 +4015,7 @@ mod tests {
             .video_frame(kinema_film_media::FrameRequest { time: kinema_film_time::Tick::ZERO, scale: 1.0 })
             .err()
             .map(crate::MediaError::from)
-            .expect("FilmCraft does not play FFV1");
+            .expect("Lens Kinema does not play FFV1");
         assert!(matches!(&legacy_error, crate::MediaError::Unsupported(message) if message.contains("no decoder")));
 
         let missing_probe = crate::probe(&missing_path).expect("public probe preserves metadata without config");
@@ -4518,7 +4518,7 @@ mod tests {
         assert_eq!(demuxed.tracks[track].edit_offset, 20);
         let params = demuxed.tracks[track].codec_params();
         let crate::stream::MediaSource::Craft(source) = crate::stream::open_bytes("serial.mov", bytes.into()).expect("MOV opener") else {
-            panic!("generated ProRes cannot fall back to FilmCraft");
+            panic!("generated ProRes cannot fall back to Lens Kinema");
         };
         assert!(source.info().video.as_ref().expect("video").has_alpha);
 
@@ -4649,7 +4649,7 @@ mod tests {
             let file = mxf::open(bytes.as_ref()).expect("demux fixture");
             assert_eq!(file.tracks[0].picture.as_ref().expect("picture descriptor").aspect_ratio, dar);
             let footage = crate::probe::probe_bytes("aspect.mxf", bytes.clone()).expect("public probe");
-            // The FilmCraft backend labels the same essence "Apple ProRes 422 HQ".
+            // The Lens Kinema backend labels the same essence "Apple ProRes 422 HQ".
             assert_eq!(footage.codec, "ProRes", "must use the shared MXF route");
             assert_eq!(footage.pixel_aspect, f64::from(expected.0) / f64::from(expected.1));
 

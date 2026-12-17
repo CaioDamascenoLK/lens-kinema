@@ -72,12 +72,12 @@ impl MediaSource {
     }
 }
 
-/// A source the shared route opened, or FilmCraft's reader of the same file (`film`) when the
-/// shared route would place its Vorbis sound at container times and FilmCraft's reader shows the
+/// A source the shared route opened, or Lens Kinema's reader of the same file (`film`) when the
+/// shared route would place its Vorbis sound at container times and Lens Kinema's reader shows the
 /// file's picture: that reader places the packets back to back. A picture only the shared route
 /// decodes, such as FFV1, keeps the file there.
 ///
-/// FilmCraft's reader is opened and tried as if the request were not cancelled: the pool keeps the
+/// Lens Kinema's reader is opened and tried as if the request were not cancelled: the pool keeps the
 /// source it opens for every later request, so a cancelled request opening the file must not keep
 /// it on the shared route.
 fn preferring_film_for_vorbis(craft: craft_media_source::SharedSource, film: impl FnOnce() -> Option<kinema_film_media::SharedSource>) -> MediaSource {
@@ -334,7 +334,7 @@ mod tests {
             DecodedFrame::Film(frame) => Some(frame),
             DecodedFrame::Craft(_) => None,
         }
-        .ok_or("the MJPEG baseline must use FilmCraft")?;
+        .ok_or("the MJPEG baseline must use Lens Kinema")?;
         assert_eq!((frame.width, frame.height), (u32::from(WIDTH), u32::from(HEIGHT)));
         let rgba = match &frame.data {
             PixelData::Rgba8(rgba) => Some(rgba),

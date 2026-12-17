@@ -425,7 +425,7 @@ fn rtl_paragraph_carets_run_right_to_left() {
 /// as if they had been set as variations; axes set on the text itself keep their values.
 #[test]
 fn named_instance_sets_the_base_variations() {
-    const FAMILY: &str = "EffectCraft Layout Instance Test";
+    const FAMILY: &str = "Lens Kinema Layout Instance Test";
     fonts::add_font_data(crate::sfnt::test_font::variable(FAMILY, &[("Light", 300.0, None), ("Black", 900.0, None)], true));
     let st =
         |style: &str, variations: Vec<(String, f32)>| TextStyle { family: FAMILY.into(), style: style.into(), size: 50.0, variations, ..Default::default() };
@@ -442,7 +442,7 @@ fn named_instance_sets_the_base_variations() {
 
 /// After Effects 2026 (case 818): box text's first baseline is the `d` height (in whole
 /// thousandths of an em) below the box top, at the nominal size also for superscript, whose
-/// glyphs are then raised. EffectCraft used the font ascent of the drawn size (plus the
+/// glyphs are then raised. Lens Kinema used the font ascent of the drawn size (plus the
 /// superscript rise): 89.1 px instead of 69.5 for Times New Roman at 100 px, and the
 /// superscript glyphs 15.8 px low.
 #[test]

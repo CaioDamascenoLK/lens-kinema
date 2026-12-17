@@ -1,6 +1,6 @@
 //! FCPXML (1.9–1.11) import/export.
 //!
-//! Mapping between FilmCraft's track model and FCPXML's magnetic model:
+//! Mapping between Lens Kinema's track model and FCPXML's magnetic model:
 //! - V1 is the primary storyline (`spine`): clips, `gap`s and `transition`s.
 //! - Other video tracks become connected clips with `lane = track index` (V2 → lane 1); audio-only
 //!   items on audio track n become connected clips on lane `-n`. A V1/V2… clip whose linked audio
@@ -134,7 +134,7 @@ const MAX_REIMPORTS: usize = 4096;
 
 /// Deepest storyline/element nesting a hostile file may walk. The FCPXML structure can nest
 /// connected clips and secondary storylines without limit, and layout recurses once per level
-/// (audit: FilmCraft F3).
+/// (audit: Lens Kinema F3).
 const MAX_XML_DEPTH: usize = 128;
 
 struct Imp<'a, 'i, 'r> {
@@ -1230,7 +1230,7 @@ impl Exp<'_, '_> {
                 }
                 s.push_str(&format!("</{tag}>"));
             }
-            self.report.info(format!("effect \"{n}\" written as an FCPXML filter reference (FilmCraft-specific)"));
+            self.report.info(format!("effect \"{n}\" written as an FCPXML filter reference (Lens Kinema-specific)"));
             children.push(s);
         }
         if !primary || kind == TrackKind::Audio {

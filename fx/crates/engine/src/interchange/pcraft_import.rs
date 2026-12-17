@@ -168,7 +168,7 @@ fn build_comp(project: &mut Project, ctx: &mut Context, name: &str, layers: &[In
             comp.layers.push(layer);
         }
     }
-    // PhotoCraft stores bottom first; EffectCraft stores the top layer first. Reverse
+    // PhotoCraft stores bottom first; Lens Kinema stores the top layer first. Reverse
     // after visiting the source so preorder pixel indexes still address the original tree.
     comp.layers.reverse();
     if let Some(item) = project.item_mut(id) {

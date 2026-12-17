@@ -402,7 +402,7 @@ fn grading_keeps_its_interchange_name() {
 }
 
 /// #6340: FCP7 XML and FCPXML hold the reference's Pan direction. A VR Projection saved before
-/// FilmCraft took it (no `reference_sign` flag, Pan keyframed) and a new one both come back turned
+/// Lens Kinema took it (no `reference_sign` flag, Pan keyframed) and a new one both come back turned
 /// the way they were. FCPXML carries static values only.
 #[test]
 fn vr_projection_pan_direction_survives_xml_round_trips() {
@@ -439,7 +439,7 @@ fn vr_projection_pan_direction_survives_xml_round_trips() {
 }
 
 /// #6510: FCP7 XML and FCPXML hold the reference's Curvature direction. A Lens Distortion saved before
-/// FilmCraft took it (no `reference_sign` flag, Curvature keyframed) and a new one both come back turned
+/// Lens Kinema took it (no `reference_sign` flag, Curvature keyframed) and a new one both come back turned
 /// the way they were. FCPXML carries static values only.
 #[test]
 fn lens_distortion_curvature_direction_survives_xml_round_trips() {
@@ -606,7 +606,7 @@ fn saved_lens_distortion_deep_in_a_nested_chain_warns() {
 }
 
 /// #6331: FCP7 XML and FCPXML hold the reference's X and Y tilt. A 3D Rotate saved before
-/// FilmCraft took it (no `reference_sign` flag, X Rotation keyframed) and a new one both come back
+/// Lens Kinema took it (no `reference_sign` flag, X Rotation keyframed) and a new one both come back
 /// tilted the way they were. FCPXML carries static values only.
 #[test]
 fn rotate_3d_tilt_survives_xml_round_trips() {

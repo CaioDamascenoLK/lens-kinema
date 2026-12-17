@@ -101,7 +101,7 @@ impl BridgeClient {
                 let port = self.addr.rsplit_once(':').and_then(|(_, p)| p.parse::<u16>().ok()).unwrap_or(0);
                 let Some(found) = app.client_token(port, None) else {
                     return Err(Error::Bridge(format!(
-                        "no control token for port {port}: EffectCraft writes one when started with `effectcraft --control {port}` by this user (or set EFFECTCRAFT_CONTROL_TOKEN for both)"
+                        "no control token for port {port}: Lens Kinema writes one when started with `effectcraft --control {port}` by this user (or set EFFECTCRAFT_CONTROL_TOKEN for both)"
                     )));
                 };
                 self.sign_in(&mut conn, &found.token, "control token").map_err(|e| match e {
@@ -126,11 +126,11 @@ impl BridgeClient {
             return Err(Error::Bridge(format!("{} answered the challenge without a proof; the {what} was not used", self.addr)));
         };
         if !security::proof_matches(token, ProofRole::Server, &client_nonce, &server_nonce, &server_proof) {
-            return Err(Error::Bridge(format!("{} could not prove it holds EffectCraft's {what}; nothing was sent to it", self.addr)));
+            return Err(Error::Bridge(format!("{} could not prove it holds Lens Kinema's {what}; nothing was sent to it", self.addr)));
         }
         let proof = security::handshake_proof(token, ProofRole::Client, &client_nonce, &server_nonce).map_err(failed)?;
         round_trip(conn, security::AUTH_METHOD, json!({"proof": proof}))?
-            .map_err(|e| Error::Bridge(format!("unauthorized: EffectCraft refused the {what}: {e}")))?;
+            .map_err(|e| Error::Bridge(format!("unauthorized: Lens Kinema refused the {what}: {e}")))?;
         Ok(())
     }
 

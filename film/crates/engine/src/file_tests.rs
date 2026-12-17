@@ -72,7 +72,7 @@ fn legacy_project_opens_and_first_save_keeps_a_backup() {
     v["schema_version"] = json!(kinema_film_format::SCHEMA_VERSION + 1);
     std::fs::write(&path, serde_json::to_vec(&v).unwrap()).unwrap();
     let e = Session::default().execute("file.open", json!({"path": p})).unwrap_err().to_string();
-    assert!(e.contains("newer version of FilmCraft"), "{e}");
+    assert!(e.contains("newer version of Lens Kinema"), "{e}");
     let _ = std::fs::remove_dir_all(&d);
 }
 
@@ -108,7 +108,7 @@ fn failed_save_as_keeps_the_project_name() {
     let _ = std::fs::remove_dir_all(&d);
 }
 
-/// A bounded read refuses an oversize file before its bytes are read (audit: FilmCraft F1).
+/// A bounded read refuses an oversize file before its bytes are read (audit: Lens Kinema F1).
 #[test]
 fn bounded_read_refuses_a_file_over_the_limit() {
     let d = temp_dir("bounded-read");
@@ -400,7 +400,7 @@ fn open_demo_project_clears_saved_path_so_save_does_not_overwrite() {
 }
 
 /// The Demo Project's name, which its auto-save versions are named after.
-const DEMO: &str = "FilmCraft – Demo Project";
+const DEMO: &str = "Lens Kinema – Demo Project";
 
 fn snapshot_session(tag: &str) -> (Session, std::path::PathBuf) {
     let d = std::env::temp_dir().join(format!("fc-{tag}-{}", std::process::id()));
@@ -679,7 +679,7 @@ fn a_snapshot_and_an_auto_save_in_the_same_second_both_survive() {
     s.execute("file.openDemoProject", json!({})).unwrap();
     s.execute("sequence.addEdit", json!({"seconds": 1.0})).unwrap();
     let replaced = (*s.project).clone();
-    // a project of the same name, so both write `FilmCraft Demo-<second>`
+    // a project of the same name, so both write `Lens Kinema Demo-<second>`
     let snap = s.execute("file.newProject", json!({"name": DEMO})).unwrap()["snapshot"].as_str().unwrap().to_string();
     s.execute("file.newSequence", json!({"name": "S", "width": 1280, "height": 720, "fps": 24})).unwrap();
     let worker = s.execute("file.autoSaveNow", json!({})).unwrap()["path"].as_str().expect("the worker wrote a version").to_string();

@@ -1,10 +1,10 @@
-//! Layer styles (`ADBE Layer Styles`, docs `aep-format.md` 3.14) into EffectCraft's `layerStyles`
+//! Layer styles (`ADBE Layer Styles`, docs `aep-format.md` 3.14) into Lens Kinema's `layerStyles`
 //! group, through the shared table [`crate::style_map`].
 //!
 //! A style is imported when its switch group is applied (`tdsb` 1). Every parameter starts at
-//! After Effects' default (not EffectCraft's: Use Global Light is off there), then the stored
+//! After Effects' default (not Lens Kinema's: Use Global Light is off there), then the stored
 //! records, keys and expressions are applied. Global Light Angle / Altitude are one setting per
-//! composition in EffectCraft: they land on the layer's Blending Options and the composition
+//! composition in Lens Kinema: they land on the layer's Blending Options and the composition
 //! adopts them afterwards ([`kinema_fx_project::styles::sync_comp`]). Not imported, reported:
 //! gradients (`GCst`, not decoded), Pattern Overlay, keys on popups and
 //! checkboxes, and styles on layers that take none here (adjustment layers, cameras, lights).
@@ -23,7 +23,7 @@ use crate::import::props::{Kind, import_expression, import_keys, sane};
 use crate::import::report::{Collector, LossCategory};
 use crate::import::time::TimeMap;
 
-/// A stored style value as an EffectCraft value; `None` when it does not fit the conversion.
+/// A stored style value as an Lens Kinema value; `None` when it does not fit the conversion.
 pub(crate) fn value(conv: StyleConv, c: &[f64]) -> Option<Value> {
     let g = |i: usize| c.get(i).copied().filter(|v| v.is_finite());
     let v = match conv {
@@ -56,7 +56,7 @@ fn key_kind(conv: StyleConv) -> Option<Kind> {
 fn import_param(spec: &StyleParam, full: &str, node: Option<PropNode<'_, '_>>, prop: &mut EcProp, tm: &TimeMap, what: &str, col: &mut Collector) {
     if spec.conv == StyleConv::Gradient {
         if node.is_some() {
-            col.lose_with(LossCategory::LayerStyles, || format!("{what}: {full} (gradient colours are not decoded, EffectCraft's default gradient kept)"));
+            col.lose_with(LossCategory::LayerStyles, || format!("{what}: {full} (gradient colours are not decoded, Lens Kinema's default gradient kept)"));
         }
         return;
     }

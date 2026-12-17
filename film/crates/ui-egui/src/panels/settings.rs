@@ -737,7 +737,7 @@ impl<'a> SettingsModel<'a> {
                     ui,
                     &tlf!("Decoded frames held for the monitors and thumbnails: {used} of {budget}.", used = mb(used as u64), budget = mb(budget as u64)),
                 );
-                text_line(ui, tl!("FilmCraft keeps the rest of the RAM free for other applications."));
+                text_line(ui, tl!("Lens Kinema keeps the rest of the RAM free for other applications."));
             }
             "mediaCacheInfo" => {
                 if self.draft.cache_info.is_null() {
@@ -918,7 +918,7 @@ impl PreferencesDraft for SettingsModel<'_> {
 }
 
 impl SettingsModel<'_> {
-    /// Settings ▸ AI Integrations: without the suite's `AI-MCP` flag FilmCraft's own consent
+    /// Settings ▸ AI Integrations: without the suite's `AI-MCP` flag Lens Kinema's own consent
     /// (`integrations.connectAgents`), then the shared Agents page (`craft::automation::ui::agents`)
     /// over the `integrations` section of the draft. OK saves them with [`apply_agent_settings`]; a
     /// change control input made is marked, and OK puts it back ([`person_only_agent_settings`]).
@@ -932,11 +932,11 @@ impl SettingsModel<'_> {
             text_line(
                 ui,
                 tl!(
-                    "This Nightly window can't take AI agents. Use the stable FilmCraft for them, or plain filmcraft-cli mcp --headless, which works without a window."
+                    "This Nightly window can't take AI agents. Use the stable Lens Kinema for them, or plain filmcraft-cli mcp --headless, which works without a window."
                 ),
             );
         } else if !mcp_flag {
-            // Without the flag FilmCraft's own consent lets agents in (`integrations.connectAgents`, off by
+            // Without the flag Lens Kinema's own consent lets agents in (`integrations.connectAgents`, off by
             // default, as PhotoCraft's); the shared page below then shows Allow Agent Control and Control
             // Port. This checkbox, a line on what it does and where the link stands come first.
             let key = "integrations.connectAgents";
@@ -957,7 +957,7 @@ impl SettingsModel<'_> {
             if status.launch_flags {
                 text_line(ui, words.managed.as_str());
             } else if let Some(problem) = &status.problem {
-                text_line(ui, &words.problem(problem, "FilmCraft"));
+                text_line(ui, &words.problem(problem, "Lens Kinema"));
             } else if let Some(port) = status.port {
                 text_line(ui, &words.listening.fill(&[("port", &port.to_string())]));
             }
@@ -971,7 +971,7 @@ impl SettingsModel<'_> {
         if out.changed
             && let Some(values) = draft.to::<Value>()
         {
-            // The shared page knows only the framework's keys: FilmCraft's `connectAgents` stays as set.
+            // The shared page knows only the framework's keys: Lens Kinema's `connectAgents` stays as set.
             let connect = self.draft.values[AGENTS].get("connectAgents").cloned();
             self.draft.values[AGENTS] = values[AGENTS].clone();
             if let (Some(connect), Some(section)) = (connect, self.draft.values[AGENTS].as_object_mut()) {
@@ -1083,7 +1083,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut Ui) -> bool {
     state.selected = draft.page.clone();
     let mut model = SettingsModel::new(app, ui.ctx().clone(), draft);
     // Production's Preferences stood Cancel and the accented OK at the end edge, round-ended 82 by 30 buttons, and
-    // dimmed the window behind it (black at 100), where FilmCraft's other dialogs leave it clear.
+    // dimmed the window behind it (black at 100), where Lens Kinema's other dialogs leave it clear.
     let output = craft::ui::runtime::env::with_env(
         ui,
         |overrides| {

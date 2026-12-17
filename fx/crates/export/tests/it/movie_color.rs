@@ -1,5 +1,5 @@
 //! H.264, HEVC and AV1 MP4s describe the frames the render path made (#2879): the `colr` box, read
-//! back with FilmCraft's demuxer, and the bitstream's own colour description (the SPS VUI, AV1's
+//! back with Lens Kinema's demuxer, and the bitstream's own colour description (the SPS VUI, AV1's
 //! `color_config`), which ffprobe reports for the first frame of the bare elementary stream when
 //! ffmpeg can copy it out and decode it.
 

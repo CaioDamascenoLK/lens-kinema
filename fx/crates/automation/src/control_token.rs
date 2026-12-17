@@ -17,7 +17,7 @@ pub const DEFAULT_PORT: u16 = 9877;
 /// The token folder of a settings folder that isn't the platform's own ([`app`]).
 static MOVED_FOLDER: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
 
-/// EffectCraft's control-channel files: `<settings folder>/control/<port>.token`, moved by
+/// Lens Kinema's control-channel files: `<settings folder>/control/<port>.token`, moved by
 /// `EFFECTCRAFT_CONTROL_DIR`; `EFFECTCRAFT_CONTROL_TOKEN` sets the token itself, for both the app
 /// and its clients (test harnesses, sandboxes whose settings folder the client can't see).
 /// `settings` is the settings folder (`kinema_fx_host::config_dir`); `platform_folder`: it is the
@@ -29,7 +29,7 @@ pub fn app(settings: fn() -> Option<PathBuf>, platform_folder: bool) -> App {
     if !platform_folder {
         let _ = MOVED_FOLDER.set(settings().map(|dir| dir.join("control")));
     }
-    App { name: "EffectCraft", data_dir: settings, env, utc, default_port: DEFAULT_PORT }
+    App { name: "Lens Kinema", data_dir: settings, env, utc, default_port: DEFAULT_PORT }
 }
 
 /// The token a launch on `port` serves with: `EFFECTCRAFT_CONTROL_TOKEN` when it is set, else a

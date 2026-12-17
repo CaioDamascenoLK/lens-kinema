@@ -1,6 +1,6 @@
 # filmcraft-color
 
-Colour science for FilmCraft (layer L0, no workspace dependencies): Y'CbCr matrices, transfer
+Colour science for Lens Kinema (layer L0, no workspace dependencies): Y'CbCr matrices, transfer
 functions, camera log curves, RGB gamuts, colour-managed input/output transforms with tone and
 gamut mapping, and LUT files.
 
@@ -161,7 +161,7 @@ else the mastering peak, clamped to 203…10 000 cd/m²; without metadata 1000 c
   coordinates in each of the six Kuhn tetrahedra, solved with a 3×3 inverse) on random points for
   sizes 2–33, check exactness on affine LUTs and at grid nodes, and round-trip both formats.
 
-FilmCraft ships no LUT files. Its built-in looks and camera conversions are generated from code
+Lens Kinema ships no LUT files. Its built-in looks and camera conversions are generated from code
 (`filmcraft-render`), and are written to disk only when the user exports them.
 
 ## Tests

@@ -1,5 +1,5 @@
 //! ProRes `colr` atom (#2801): it describes the frames the render path made, read back with
-//! FilmCraft's demuxer and, when installed, ffprobe as an external oracle. A PQ or HLG render
+//! Lens Kinema's demuxer and, when installed, ffprobe as an external oracle. A PQ or HLG render
 //! read back into a managed project has the colours it was rendered from (#2849).
 
 use std::path::Path;

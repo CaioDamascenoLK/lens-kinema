@@ -431,7 +431,7 @@ fn about(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
     let mut cmd: Option<&str> = None;
     let tab_id = egui::Id::unique("about_tab");
     // Wide enough for every Contributors column at its natural width, and resizable by its corner.
-    modal_resizable(ctx, "About EffectCraft", vec2(900.0, 560.0), vec2(560.0, 360.0), t, |ui, body_h| {
+    modal_resizable(ctx, "About Lens Kinema", vec2(900.0, 560.0), vec2(560.0, 360.0), t, |ui, body_h| {
         let mut tab = ui.data_mut(|d| d.get_temp::<usize>(tab_id)).unwrap_or(0);
         ui.horizontal(|ui| {
             for (i, (label, id)) in ABOUT_TABS.iter().enumerate() {
@@ -505,7 +505,7 @@ fn about_main(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut
     let links: [(Icon, &str, &str, &'static str); 4] = [
         (Icon::Chat, "Join the ArtCraft Discord", kinema_fx_engine::links::DISCORD, "help.discord"),
         (Icon::Globe, "ArtCraft website", kinema_fx_engine::links::WEBSITE, "help.website"),
-        (Icon::Sparkle, "EffectCraft home page", kinema_fx_engine::links::APP_PAGE, "help.appPage"),
+        (Icon::Sparkle, "Lens Kinema home page", kinema_fx_engine::links::APP_PAGE, "help.appPage"),
         (Icon::Code, "Source code on GitHub", kinema_fx_engine::links::GITHUB, "help.github"),
     ];
     for (icon, label, url, c) in links {

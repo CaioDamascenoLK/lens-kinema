@@ -40,11 +40,11 @@ impl Prefs {
         Some((purge, room))
     }
 
-    /// The memory EffectCraft's caches share (Settings ▸ Memory & CPU): the layer cache, the
+    /// The memory Lens Kinema's caches share (Settings ▸ Memory & CPU): the layer cache, the
     /// footage frames, the decoded OpenEXR planes and the RAM preview frames together, kept within
     /// it by the memory accountant (`kinema_fx_render::memory::Accountant`), which decides
     /// what each holds. It is [`MEMORY_HEADROOM_PERCENT`] of the installed RAM left after **RAM
-    /// Reserved for Other Applications** (the rest is room for EffectCraft's own working memory),
+    /// Reserved for Other Applications** (the rest is room for Lens Kinema's own working memory),
     /// halved while the system is low on memory (`low`) when **Reduce Cache Size When System Is
     /// Low on Memory** is on, and never below [`MIN_MEMORY_BUDGET`]. `mem` = the system's memory
     /// (`None` = unknown: [`FALLBACK_MEMORY_BUDGET`], in the browser [`WEB_MEMORY_BUDGET`]).
@@ -164,7 +164,7 @@ impl Prefs {
 
 /// The most the layer cache holds in the browser, inside the common budget. A wasm32 page
 /// addresses at most 4 GiB, which these caches share with the app and with the decoders' own
-/// decoded frames (FilmCraft keeps up to 384 MB per open movie): with 1 GB of layers, eight
+/// decoded frames (Lens Kinema keeps up to 384 MB per open movie): with 1 GB of layers, eight
 /// stacked 1080p clips ran the page out of memory a few seconds into playback. On the desktop
 /// no cache has a limit of its own.
 pub const WEB_LAYER_CACHE: u64 = 512 << 20;
@@ -184,8 +184,8 @@ pub const HEADLESS_MEDIA_CACHE: u64 = 1 << 30;
 pub const PROCESS_PURGE_PERCENT: u64 = 95;
 
 /// The part (percent) of the installed RAM left after **RAM Reserved for Other Applications**
-/// that EffectCraft's caches share ([`Prefs::memory_budget`]). The rest is headroom for
-/// EffectCraft's own working memory (decoders, render buffers, undo, GPU staging, the interface),
+/// that Lens Kinema's caches share ([`Prefs::memory_budget`]). The rest is headroom for
+/// Lens Kinema's own working memory (decoders, render buffers, undo, GPU staging, the interface),
 /// so that does not eat into the memory reserved for other applications.
 pub const MEMORY_HEADROOM_PERCENT: u64 = 80;
 
@@ -208,7 +208,7 @@ pub const WEB_PREVIEW_CACHE: u64 = 3 << 30;
 /// the smallest budget one cache had before they became one.
 pub const MIN_MEMORY_BUDGET: u64 = 192 << 20;
 
-/// The memory EffectCraft's caches share (see [`Prefs::memory_budget`]).
+/// The memory Lens Kinema's caches share (see [`Prefs::memory_budget`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub struct MemoryBudget {
     /// The budget in bytes.

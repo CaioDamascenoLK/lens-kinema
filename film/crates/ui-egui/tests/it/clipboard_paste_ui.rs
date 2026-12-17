@@ -203,7 +203,7 @@ fn paste_image_event_writes_straight_alpha_rgba() {
     assert_eq!(decoded.get_pixel(1, 1).0, [255, 0, 0, 128]);
 }
 
-/// With nothing but clips copied in FilmCraft, Ctrl+V pastes the clips as before, also when the
+/// With nothing but clips copied in Lens Kinema, Ctrl+V pastes the clips as before, also when the
 /// system clipboard holds no text at all. A plain V press and release (the Selection tool) pastes
 /// nothing and doesn't read the clipboard.
 #[test]

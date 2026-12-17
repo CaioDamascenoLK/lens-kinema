@@ -1,6 +1,6 @@
 //! Settings ▸ Media ▸ Automatically refresh growing files: media files that change on disk while
 //! the project is open are read again, whether they are still being written (a recording, an
-//! ingest) or were replaced (a render from EffectCraft or After Effects written over the file a
+//! ingest) or were replaced (a render from Lens Kinema or After Effects written over the file a
 //! clip uses).
 //!
 //! Each file media item's file is compared by size and modification time with what it was when
@@ -25,7 +25,7 @@
 //! project was saved with, where the path still reaches that file): a file changed since an item
 //! read it is read again, at the first look too, and though a read made for another item came after
 //! the change. A path with no read yet is only remembered at its first look. A file that can't be
-//! opened (still being written, or not media FilmCraft reads) keeps its new stamp, and is tried
+//! opened (still being written, or not media Lens Kinema reads) keeps its new stamp, and is tried
 //! again only once its stamp changes again, not on every look: a file that becomes readable
 //! without a new size or modification time is read again only by a relink, or, for an item with a
 //! proxy, by the project opened again. Meanwhile each item on it records the stamp it was seen with
@@ -62,7 +62,7 @@ use crate::{MediaPool, Result, Services, Session};
 /// A file's size and modification time.
 pub type Stamp = kinema_film_project::FileStamp;
 
-/// What FilmCraft last saw of a media file, by the path its items name ([`Session::media_stamps`]).
+/// What Lens Kinema last saw of a media file, by the path its items name ([`Session::media_stamps`]).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Seen {
     /// The stamp the watcher last took as seen (a change only made-offline media could read is
@@ -522,7 +522,7 @@ impl Session {
     /// copy of the file the stat names, at its stamp, opened since, which lands in its place and
     /// keeps the path awaiting until the read asked for last comes. That read lands too where it
     /// differs, even when a copy landed first and its order against the copy can't be known: a
-    /// proxy left stale by mistake is read again, one left current for a file FilmCraft hasn't
+    /// proxy left stale by mistake is read again, one left current for a file Lens Kinema hasn't
     /// read is not. Each landed read lets go of the source opened under the record it replaces, as
     /// the watcher's reads do ([`Self::give_reads`]). An older read lands nowhere, and so does any
     /// read where a read made since (the watcher's, an import's, a link's) took the record
@@ -650,7 +650,7 @@ impl Session {
     /// on the path without an undo step, and an edit's own read (an import, a link) is no less true
     /// once the edit is undone. So the project a history change
     /// brings back (undo, redo, a revert, a roll-back) takes it too: no history change brings back
-    /// a record older than what FilmCraft has read of the file since.
+    /// a record older than what Lens Kinema has read of the file since.
     ///
     /// Here, and where a read anew lands, an item's record changes without the read that changes it
     /// opening a source for it, so an item whose record changes lets go of the sources opened under

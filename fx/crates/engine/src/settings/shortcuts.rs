@@ -4,7 +4,7 @@
 //! lists, is *bindable*: it has a binding key
 //! (the command id, plus its bound parameters for entries such as `app.settings
 //! {"page":"general"}`), a scope (application-wide or a panel) and default keys. The built-in
-//! preset "EffectCraft Default" is After Effects' default keyboard layout and is read-only; custom
+//! preset "Lens Kinema Default" is After Effects' default keyboard layout and is read-only; custom
 //! presets store only their differences from it. Editing the default preset first duplicates it
 //! (as After Effects asks you to "Save As" a custom set). The shortcut dispatcher and the menus
 //! read the active preset through [`ShortcutTable`].
@@ -24,7 +24,7 @@ use serde_json::{Value, json};
 /// Preset file in the config store.
 pub const SHORTCUTS_FILE: &str = "shortcuts.json";
 /// The built-in (read-only) preset.
-pub const DEFAULT_PRESET: &str = "EffectCraft Default";
+pub const DEFAULT_PRESET: &str = "Lens Kinema Default";
 /// Scope of application-wide shortcuts.
 pub const APP_SCOPE: &str = "Application";
 

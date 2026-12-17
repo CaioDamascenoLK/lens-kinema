@@ -200,7 +200,7 @@ fn export_dialog_and_install_round_trip() {
     assert!(used.as_array().unwrap().iter().any(|f| f["family"] == "Noto Serif"), "{used}");
 }
 
-/// #611: installing a file FilmCraft refuses (a ZIP — EffectCraft's template package renamed
+/// #611: installing a file Lens Kinema refuses (a ZIP — Lens Kinema's template package renamed
 /// to .fcgt) from the Browse panel must say why on the status bar, not do nothing.
 #[test]
 fn install_refused_shows_the_reason_on_the_status_bar() {

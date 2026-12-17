@@ -47,7 +47,7 @@ pub enum Item {
     },
     /// Read-only information line.
     Note(&'static str),
-    /// Memory & CPU: how much RAM EffectCraft's caches may use, of the installed RAM
+    /// Memory & CPU: how much RAM Lens Kinema's caches may use, of the installed RAM
     /// (`Prefs::memory_budget`, `Session::memory_budget`).
     MemoryUse,
     /// The browser's storage manager (web app only, `storage.*`): usage and quota, persistent
@@ -103,7 +103,7 @@ pub fn pages() -> Vec<Page> {
                 s("general.expressionPickWhipCompact", "Expression Pick Whip Writes Compact English", B, true),
                 s("general.createSplitLayersAbove", "Create Split Layers Above Original Layer", B, true),
                 s("general.useSystemColorPicker", "Use System Color Picker", B, false),
-                Note("EffectCraft always uses its own colour picker (the same on every platform and the web)."),
+                Note("Lens Kinema always uses its own colour picker (the same on every platform and the web)."),
             ],
         },
         Page {
@@ -115,7 +115,7 @@ pub fn pages() -> Vec<Page> {
                 s("startup.offerCrashRecovery", "Offer to Open the Latest Auto-Save After a Crash", B, true),
                 s("startup.windowGraphics", "Window Graphics", Kind::Choice(WINDOW_GRAPHICS), true),
                 Note(
-                    "Window Graphics applies from the next launch. When the graphics driver stops EffectCraft as its window opens, the next launch switches to OpenGL.",
+                    "Window Graphics applies from the next launch. When the graphics driver stops Lens Kinema as its window opens, the next launch switches to OpenGL.",
                 ),
                 Section("Repair"),
                 Button { label: "Reset Settings", command: "prefs.reset", params: "{}" },
@@ -458,7 +458,7 @@ pub fn pages_json() -> Value {
                     Item::Labels => json!({"labels": "labels.N.name / labels.N.color (N = 0..15)"}),
                     Item::AudioDevices { key } => json!({"type": "device", "key": key, "label": "Default Output"}),
                     Item::Note(t) => json!({"note": t}),
-                    Item::MemoryUse => json!({"memoryUse": "help.systemInfo → caches.budget / caches.inUse (what EffectCraft's caches may use, and use now)"}),
+                    Item::MemoryUse => json!({"memoryUse": "help.systemInfo → caches.budget / caches.inUse (what Lens Kinema's caches may use, and use now)"}),
                     Item::BrowserStorage => json!({"browserStorage": "storage.info / storage.persist / storage.clear (web app)"}),
                     Item::PluginLibrary => json!({"pluginLibrary": "library.list / library.refresh / library.install / library.update / library.uninstall"}),
                     Item::Models(task) => {

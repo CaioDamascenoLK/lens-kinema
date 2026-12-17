@@ -316,13 +316,13 @@ impl FilmcraftMcp {
     /// Why a tool that needs the open window has none in this session.
     fn no_window(&self) -> String {
         match &*self.backend {
-            Backend::Live(_) => "this tool needs the open FilmCraft window, and this MCP session works without one: agents aren't turned on \
-                 for FilmCraft (Settings ▸ AI Integrations, or with the suite's AI-MCP flag the ArtCraft Launcher's AI agents switch), \
-                 or FilmCraft was closed and Settings ▸ AI Integrations ▸ When FilmCraft \
+            Backend::Live(_) => "this tool needs the open Lens Kinema window, and this MCP session works without one: agents aren't turned on \
+                 for Lens Kinema (Settings ▸ AI Integrations, or with the suite's AI-MCP flag the ArtCraft Launcher's AI agents switch), \
+                 or Lens Kinema was closed and Settings ▸ AI Integrations ▸ When Lens Kinema \
                  Is Closed is set to work without a window (or `--when-closed headless`). The session stays without a window; start a new \
-                 MCP session once FilmCraft is open"
+                 MCP session once Lens Kinema is open"
                 .into(),
-            _ => "this tool needs the open FilmCraft window: turn on agents in FilmCraft's Settings ▸ AI Integrations (with the suite's \
+            _ => "this tool needs the open Lens Kinema window: turn on agents in Lens Kinema's Settings ▸ AI Integrations (with the suite's \
                  AI-MCP flag: ArtCraft Launcher › Settings › AI agents) and run plain `filmcraft-cli mcp` (without --headless)"
                 .into(),
         }
@@ -597,7 +597,7 @@ impl FilmcraftMcp {
 
     #[tool(
         title = "Agent folders",
-        description = "Where FilmCraft opens and saves files for agents. Put files FilmCraft should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually FilmCraft's agent folder in Documents/ArtCraft/Agents; the person may have set others in Settings > AI Integrations. null means there is no such folder now. `confined` says whether FilmCraft holds agents to these folders.",
+        description = "Where Lens Kinema opens and saves files for agents. Put files Lens Kinema should open in read_folder (or a folder below it) and find what it saves in write_folder. Both are usually Lens Kinema's agent folder in Documents/ArtCraft/Agents; the person may have set others in Settings > AI Integrations. null means there is no such folder now. `confined` says whether Lens Kinema holds agents to these folders.",
         annotations(read_only_hint = true, destructive_hint = false, idempotent_hint = true, open_world_hint = false)
     )]
     async fn agent_folders(&self) -> Result<CallToolResult, McpError> {
@@ -623,12 +623,12 @@ fn headless_folders(f: &craft::control::agents::HeadlessFolders) -> craft::contr
     folders
 }
 
-/// `agent_folders`' answer: the folders, and that FilmCraft does not hold agents to them yet, so the
+/// `agent_folders`' answer: the folders, and that Lens Kinema does not hold agents to them yet, so the
 /// agent is not told a limit is enforced that isn't.
 fn folders_reply(mut folders: Value) -> Value {
     folders["confined"] = json!(false);
     folders["note"] = json!(
-        "Use these folders for the files you give FilmCraft and the files you ask it to save. FilmCraft does not yet refuse paths outside them, so stay inside them yourself."
+        "Use these folders for the files you give Lens Kinema and the files you ask it to save. Lens Kinema does not yet refuse paths outside them, so stay inside them yourself."
     );
     folders
 }
@@ -658,7 +658,7 @@ impl FilmcraftMcp {
             }
             Err(_) => bytes,
         };
-        Ok(png_result(&bytes, "screenshot of the live FilmCraft window"))
+        Ok(png_result(&bytes, "screenshot of the live Lens Kinema window"))
     }
 }
 
@@ -674,7 +674,7 @@ impl FilmcraftMcp {
     }
 }
 
-const INSTRUCTIONS: &str = "FilmCraft video editor (Premiere Pro-class). Every edit is an engine command: `command_list` to discover ids/params, `command_run` to execute (undoable; `command_batch` runs several). `doc_inspect` (or `project_inspect`/`sequence_inspect`) returns ids you can pass to commands; `render_preview` shows the result; `agent_folders` tells where to put files for FilmCraft and where it saves. With the open app the `ui_*` tools drive its window: `ui_elements` lists clickable ids, `ui_click`/`ui_drag`/`ui_key` operate it, `ui_screenshot` shows it. Time is in ticks: 254016000000 per second (commands also accept `seconds`, `frame` or `timecode`).";
+const INSTRUCTIONS: &str = "Lens Kinema video editor (Premiere Pro-class). Every edit is an engine command: `command_list` to discover ids/params, `command_run` to execute (undoable; `command_batch` runs several). `doc_inspect` (or `project_inspect`/`sequence_inspect`) returns ids you can pass to commands; `render_preview` shows the result; `agent_folders` tells where to put files for Lens Kinema and where it saves. With the open app the `ui_*` tools drive its window: `ui_elements` lists clickable ids, `ui_click`/`ui_drag`/`ui_key` operate it, `ui_screenshot` shows it. Time is in ticks: 254016000000 per second (commands also accept `seconds`, `frame` or `timecode`).";
 
 /// Resources: the project (as `doc_inspect`) and the command catalog (as `command_list`).
 const DOCUMENT_URI: &str = "filmcraft://document";

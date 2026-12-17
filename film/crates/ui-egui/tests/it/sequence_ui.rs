@@ -789,7 +789,7 @@ fn shared_picker_preserves_exact_hex_and_incomplete_input_until_confirmation() {
     let original_color = marker_draft(&d).custom;
     d.click("markerProperties.addColor");
     d.frames(12);
-    assert_eq!(element_value(&mut d, "markerColor.hex"), "#010203", "FilmCraft writes the # in the field (HexPrefix::Hash)");
+    assert_eq!(element_value(&mut d, "markerColor.hex"), "#010203", "Lens Kinema writes the # in the field (HexPrefix::Hash)");
     d.set_text("markerColor.hex", "01");
     d.frames(12);
     assert_eq!(element_value(&mut d, "markerColor.hex"), "01");
@@ -1543,7 +1543,7 @@ fn new_sequence_opens_its_dialog() {
 }
 
 /// Video Previews' Configure… follows the preview file format and Reset the preview height, on their rows, and both
-/// refuse while FilmCraft has no preview codec options or separate preview size: disabled, as their rows are.
+/// refuse while Lens Kinema has no preview codec options or separate preview size: disabled, as their rows are.
 #[test]
 fn sequence_settings_preview_buttons_sit_on_their_rows_and_refuse() {
     let mut d = Driver::demo();

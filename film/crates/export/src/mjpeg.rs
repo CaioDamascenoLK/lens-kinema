@@ -1,4 +1,4 @@
-//! Software MJPEG packets use the shared baseline JPEG encoder. FilmCraft keeps its existing
+//! Software MJPEG packets use the shared baseline JPEG encoder. Lens Kinema keeps its existing
 //! full-resolution chroma (4:4:4), quality scale and RGBA-to-RGB admission policy.
 
 pub(super) fn encode(rgba: &[u8], width: u32, height: u32, quality: u8) -> Result<Vec<u8>, String> {

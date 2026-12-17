@@ -15,10 +15,13 @@ pub trait MotionSide {
     /// The active composition's name, if a composition is open.
     fn active_comp_name(&self) -> Option<String>;
     /// Adds the active composition to the render queue with `output` as its file and starts the
-    /// render without waiting. Returns the queue item's id.
-    fn start_render(&mut self, output: &Path) -> Result<u64, String>;
+    /// render without waiting, holding back the other queued items so only this one renders.
+    /// Returns the new item's id and the ids of the items held back.
+    fn start_render(&mut self, output: &Path) -> Result<(u64, Vec<u64>), String>;
     /// Where the render of `item` stands.
     fn render_state(&mut self, item: u64) -> RenderState;
+    /// After the render: takes `item` out of the queue and queues the `held` items again.
+    fn finish_render(&mut self, item: u64, held: &[u64]);
 }
 
 /// What the bridge needs from the Edit engine.
@@ -83,11 +86,13 @@ impl Status {
 pub struct Bridge {
     pub status: Status,
     render_dir: PathBuf,
+    /// The render queue items held back while the bridge renders, queued again when it ends.
+    held: Vec<u64>,
 }
 
 impl Bridge {
     pub fn new(render_dir: PathBuf) -> Self {
-        Self { status: Status::Idle, render_dir }
+        Self { status: Status::Idle, render_dir, held: Vec::new() }
     }
 
     /// Starts sending the active composition. Does nothing while a send is running.
@@ -105,7 +110,10 @@ impl Bridge {
         }
         let output = self.render_dir.join(format!("{}-{stamp}.mov", file_stem(&comp)));
         self.status = match motion.start_render(&output) {
-            Ok(item) => Status::Rendering { item, comp, progress: Some(0.0) },
+            Ok((item, held)) => {
+                self.held = held;
+                Status::Rendering { item, comp, progress: Some(0.0) }
+            }
             Err(e) => Status::Failed(e),
         };
     }
@@ -122,10 +130,12 @@ impl Bridge {
                 true
             }
             RenderState::Failed(why) => {
+                motion.finish_render(item, &std::mem::take(&mut self.held));
                 self.status = Status::Failed(why);
                 false
             }
             RenderState::Done(file) => {
+                motion.finish_render(item, &std::mem::take(&mut self.held));
                 self.status = match edit.import_and_place(&file) {
                     Ok(placed) => Status::Sent { comp, placed },
                     Err(e) => Status::Failed(e),
@@ -153,18 +163,23 @@ mod tests {
         started: Vec<PathBuf>,
         states: Vec<RenderState>,
         fail_start: bool,
+        held: Vec<u64>,
+        finished: Vec<(u64, Vec<u64>)>,
     }
 
     impl MotionSide for FakeMotion {
         fn active_comp_name(&self) -> Option<String> {
             self.comp.clone()
         }
-        fn start_render(&mut self, output: &Path) -> Result<u64, String> {
+        fn start_render(&mut self, output: &Path) -> Result<(u64, Vec<u64>), String> {
             if self.fail_start {
                 return Err("sem composi\u{e7}\u{e3}o".into());
             }
             self.started.push(output.to_path_buf());
-            Ok(7)
+            Ok((7, self.held.clone()))
+        }
+        fn finish_render(&mut self, item: u64, held: &[u64]) {
+            self.finished.push((item, held.to_vec()));
         }
         fn render_state(&mut self, item: u64) -> RenderState {
             assert_eq!(item, 7);
@@ -196,6 +211,7 @@ mod tests {
         let mut m = FakeMotion {
             comp: Some("Título: Abertura!".into()),
             states: vec![RenderState::Running(Some(0.5)), RenderState::Done(done.clone())],
+            held: vec![3, 4],
             ..Default::default()
         };
         let mut e = FakeEdit::default();
@@ -205,7 +221,9 @@ mod tests {
         assert!(b.status.is_busy());
         assert!(b.poll(&mut m, &mut e));
         assert_eq!(b.status, Status::Rendering { item: 7, comp: "Título: Abertura!".into(), progress: Some(0.5) });
+        assert!(m.finished.is_empty(), "the queue stays held while rendering");
         assert!(!b.poll(&mut m, &mut e));
+        assert_eq!(m.finished, vec![(7, vec![3, 4])], "the held items are queued again");
         assert_eq!(e.imported, vec![done]);
         assert_eq!(b.status, Status::Sent { comp: "Título: Abertura!".into(), placed: Placed::Timeline });
         assert!(b.status.label().unwrap().contains("timeline"));
@@ -232,11 +250,12 @@ mod tests {
     #[test]
     fn render_and_import_failures_are_reported() {
         let mut b = bridge();
-        let mut m = FakeMotion { comp: Some("A".into()), states: vec![RenderState::Failed("disco cheio".into())], ..Default::default() };
+        let mut m = FakeMotion { comp: Some("A".into()), states: vec![RenderState::Failed("disco cheio".into())], held: vec![9], ..Default::default() };
         let mut e = FakeEdit::default();
         b.send(&mut m, 1);
         b.poll(&mut m, &mut e);
         assert_eq!(b.status, Status::Failed("disco cheio".into()));
+        assert_eq!(m.finished, vec![(7, vec![9])], "a failed render gives the queue back too");
         assert!(e.imported.is_empty());
 
         let mut m = FakeMotion { comp: Some("A".into()), states: vec![RenderState::Done("x.mov".into())], ..Default::default() };

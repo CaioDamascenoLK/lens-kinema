@@ -3,7 +3,7 @@
 //! imports at its true rate, a comp made from it (New Comp from Selection takes the footage's
 //! rate) renders every source frame once, and the H.264 output has that rate and frame count.
 //!
-//! The fixtures are written here with FilmCraft's own encoder and muxer: 128×32 frames showing
+//! The fixtures are written here with Lens Kinema's own encoder and muxer: 128×32 frames showing
 //! their index in binary (eight bars, white for a set bit).
 
 use std::path::Path;

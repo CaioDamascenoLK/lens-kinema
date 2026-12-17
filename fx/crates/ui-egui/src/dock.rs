@@ -1,6 +1,6 @@
-//! EffectCraft's panels and built-in workspaces in craft-ui's shared docking model
+//! Lens Kinema's panels and built-in workspaces in craft-ui's shared docking model
 //! ([`craft_ui::docking`]): splits, tab groups, After Effects' stacked panels and floating
-//! windows. craft-ui owns the layout model, its validation and every transaction; EffectCraft
+//! windows. craft-ui owns the layout model, its validation and every transaction; Lens Kinema
 //! owns the panel ids, the built-in workspaces and the viewer locks in its group headers.
 
 use egui::{Align2, Rect, Sense, pos2, vec2};
@@ -399,7 +399,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
     }
 }
 
-/// Queries on a workspace that EffectCraft's menus, commands and panels ask.
+/// Queries on a workspace that Lens Kinema's menus, commands and panels ask.
 pub trait WorkspaceExt {
     /// `p` is in the docked tree.
     fn is_docked(&self, p: PanelKind) -> bool;

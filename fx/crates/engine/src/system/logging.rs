@@ -5,12 +5,12 @@
 //! terminal, so that file is what a bug report can attach. The last few hundred warnings and
 //! errors are also kept in memory for the System Compatibility Report.
 //!
-//! Levels by default ([`DEFAULT_FILTER`]): `info` for EffectCraft's own crates, `warn` for
+//! Levels by default ([`DEFAULT_FILTER`]): `info` for Lens Kinema's own crates, `warn` for
 //! everything else (wgpu and naga are chatty). `RUST_LOG` replaces that (a level such as `debug`, or per target:
 //! `effectcraft=debug,wgpu=warn`).
 //!
 //! Help ▸ Enable Logging ([`set_enabled`], the `help.enableLogging` command) additionally appends
-//! every EffectCraft record to `Logs/EffectCraft Log.txt`, across launches.
+//! every Lens Kinema record to `Logs/Lens Kinema Log.txt`, across launches.
 //!
 //! Frontends call [`install`] (or [`install_with`] for another default, as the CLI does with `warn`)
 //! once at startup and the desktop app [`attach_session_log_with_header`] once the settings folder is known; records logged before that are kept (up to [`MAX_PENDING`]) and
@@ -202,7 +202,7 @@ pub fn log_dir(config_dir: Option<&Path>) -> PathBuf {
 
 /// Help ▸ Enable Logging's file inside `config_dir` (the settings folder), or the temporary folder.
 pub fn log_path(config_dir: Option<&Path>) -> PathBuf {
-    log_dir(config_dir).join("EffectCraft Log.txt")
+    log_dir(config_dir).join("Lens Kinema Log.txt")
 }
 
 fn numbered(dir: &Path, n: usize) -> PathBuf {

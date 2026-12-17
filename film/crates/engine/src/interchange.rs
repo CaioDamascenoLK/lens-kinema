@@ -159,7 +159,7 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, bin: Op
     let mut linked_count = 0;
     for (id, (mpath, src)) in linked {
         s.media.insert_file(id, &mpath, src);
-        // A file whose picture FilmCraft can't show stays linked, so its sound plays, but its clips
+        // A file whose picture Lens Kinema can't show stays linked, so its sound plays, but its clips
         // show the slate: it is reported with the files that do.
         match s.media.offline_status(id) {
             Some(why) => {

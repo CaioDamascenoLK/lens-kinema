@@ -1,17 +1,17 @@
-//! Plain `filmcraft-cli mcp`: tools go to the open FilmCraft window while agents may use it (Settings
+//! Plain `filmcraft-cli mcp`: tools go to the open Lens Kinema window while agents may use it (Settings
 //! ▸ AI Integrations; with the suite's `AI-MCP` flag the ArtCraft Launcher's switch), found through
 //! the connection file the app publishes in its data folder, and otherwise to a session without a
 //! window, as `mcp` always did (`--headless` forces that). The file is read again on every tool call, so the app may start,
 //! quit or move to another port while the MCP client stays connected; the client's configuration
 //! holds no port and no token.
 //!
-//! While agents may use the app but it is closed, Settings ▸ AI Integrations ▸ When FilmCraft Is
+//! While agents may use the app but it is closed, Settings ▸ AI Integrations ▸ When Lens Kinema Is
 //! Closed (or `--when-closed`) decides: start the app and wait for it, work without a window, or an
 //! error that says what to do. A session that went headless stays headless for the rest of the MCP
 //! session, so the project doesn't move under the agent.
 //!
 //! The lookup is the framework's, shared by every Craft app (`craft::control::agents::Live`); this
-//! module supplies FilmCraft's parts: where its settings are, its window client
+//! module supplies Lens Kinema's parts: where its settings are, its window client
 //! ([`BridgeClient::signed_in`]) and its headless session.
 
 use std::path::{Path, PathBuf};
@@ -28,11 +28,11 @@ use crate::BridgeClient;
 
 pub use craft::control::agents::{LAUNCH_TIMEOUT, LaunchFn, mcp_flag};
 
-/// The id the ArtCraft Launcher's app list names FilmCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names Lens Kinema by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "filmcraft";
 /// The app's name in the lookup's messages and in its default agent folder,
-/// `Documents/ArtCraft/Agents/FilmCraft`.
-pub const APP_NAME: &str = "FilmCraft";
+/// `Documents/ArtCraft/Agents/Lens Kinema`.
+pub const APP_NAME: &str = "Lens Kinema";
 /// The desktop app's file name beside the CLI (without `.exe`).
 const APP_EXE: &str = "filmcraft";
 /// The preferences file in the data folder, where Settings ▸ AI Integrations is saved.
@@ -42,7 +42,7 @@ const PREFS_FILE: &str = "preferences.json";
 pub type OpenSessionFn = Box<dyn Fn() -> Result<Session, String> + Send + Sync>;
 
 /// Whether agents may use the open window now, with Settings ▸ AI Integrations as saved in the data
-/// folder: with the suite's `AI-MCP` flag the ArtCraft Launcher's switch; without it FilmCraft's own
+/// folder: with the suite's `AI-MCP` flag the ArtCraft Launcher's switch; without it Lens Kinema's own
 /// consent ([`Integrations::connect_agents`]), as the app decides.
 pub fn agents_allowed_now(integrations: &Integrations) -> bool {
     agents::agents_allowed(agents::mcp_flag(), agents::launcher_allows(LAUNCHER_APP_ID), integrations.connect_agents)
@@ -73,7 +73,7 @@ pub struct LiveConfig {
     pub allowed: fn(&Integrations) -> bool,
     /// The session a headless call works in.
     pub open_session: OpenSessionFn,
-    /// The default agent folder for an empty folder setting (`Documents/ArtCraft/Agents/FilmCraft`);
+    /// The default agent folder for an empty folder setting (`Documents/ArtCraft/Agents/Lens Kinema`);
     /// tests replace it.
     pub default_folder: Option<PathBuf>,
 }

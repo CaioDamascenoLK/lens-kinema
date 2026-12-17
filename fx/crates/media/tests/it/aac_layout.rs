@@ -257,9 +257,9 @@ fn adts_aac_layouts_mix_by_speaker() {
     }
 }
 
-/// Audio plays from the first track FilmCraft can play, so an audio track with no samples before
+/// Audio plays from the first track Lens Kinema can play, so an audio track with no samples before
 /// it lends it no configuration. Each case decodes in another order than the empty track's
-/// configuration would (FilmCraft reorders 12 to WAVE / SMPTE but not 7, and 11 but not a PCE).
+/// configuration would (Lens Kinema reorders 12 to WAVE / SMPTE but not 7, and 11 but not a PCE).
 #[test]
 fn an_empty_audio_track_lends_its_configuration_to_no_other() {
     for (name, empty) in [("config12", 7), ("pce61-centre-first", 11)] {
@@ -277,7 +277,7 @@ fn an_empty_audio_track_lends_its_configuration_to_no_other() {
 /// A transport stream plays its first audio stream and mixes by that stream's configuration,
 /// whatever follows it. ADTS of configuration 7 decodes in element order, LATM of configuration
 /// 12 reordered to WAVE / SMPTE; LATM of configuration 7 names 7 channels, which mix as
-/// configuration 7's rather than as 7 channels by count. (FilmCraft decodes LATM of configuration
+/// configuration 7's rather than as 7 channels by count. (Lens Kinema decodes LATM of configuration
 /// 12 as 12 channels, so it isn't played here.)
 #[test]
 fn mpeg_aac_mixes_by_the_stream_played() {

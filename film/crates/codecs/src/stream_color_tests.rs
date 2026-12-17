@@ -489,7 +489,7 @@ fn hdr(transfer: Transfer) -> ColorInfo {
     ColorInfo { matrix: Matrix::Bt2020Ncl, transfer, primaries: Primaries::Bt2020, range: Range::Limited }
 }
 
-/// A Dolby Vision movie's record names its base layer, which is the picture FilmCraft shows. It gives
+/// A Dolby Vision movie's record names its base layer, which is the picture Lens Kinema shows. It gives
 /// the colour that neither the container nor the stream states, to the decoded frames as to the
 /// stream's information: an iPhone recording (8.4) that lost its tags is HLG, not Rec. 709. What
 /// either of them states still wins, and a record with an SDR base layer changes nothing.
@@ -652,7 +652,7 @@ fn the_first_sample_is_read_only_where_it_can_state_what_nothing_else_does() {
         ("a description that says only the range", None, &says_range, Some(record(4)), true, pq),
         ("a container and a description that say it between them", Some(one_value_left), &says_no_transfer, Some(record(4)), false, no_transfer),
         ("a container that says it", Some(bt709), &silent, Some(record(4)), false, None),
-        ("a container that says it, the matrix one FilmCraft approximates", Some(constant_luminance), &silent, Some(record(4)), false, None),
+        ("a container that says it, the matrix one Lens Kinema approximates", Some(constant_luminance), &silent, Some(record(4)), false, None),
         ("a container that leaves one value unsaid", Some(one_value_left), &silent, Some(record(4)), true, pq),
         ("an SDR base layer", None, &says_range, Some(record(2)), false, range),
         ("no record", None, &says_range, None, false, range),
@@ -854,7 +854,7 @@ fn mp4_matrix_10_and_primaries_7_keep_their_import_fallbacks() {
     use kinema_film_color::ColorAssumed;
     use kinema_film_isobmff::ColorInfo::Nclx;
 
-    // FilmCraft approximates constant-luminance matrix 10 with BT.2020 NCL and skips
+    // Lens Kinema approximates constant-luminance matrix 10 with BT.2020 NCL and skips
     // primaries 7. Switching straight to craft-color would change both choices.
     let probe = |matrix, vui| {
         let colr = Nclx { primaries: 7, transfer: 2, matrix, full_range: false };

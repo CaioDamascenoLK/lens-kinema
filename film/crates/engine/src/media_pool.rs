@@ -15,7 +15,7 @@
 //!   ([`crate::media_watch`]) never caches the old file, or why it failed, over the new one.
 //! - Media that can't be opened (missing, unreadable) or was made offline renders the offline
 //!   slate ([`kinema_film_render::offline`]) instead of failing; the reason is kept for the UI. So
-//!   do the frames of a file that opens but whose picture FilmCraft cannot decode (a codec or
+//!   do the frames of a file that opens but whose picture Lens Kinema cannot decode (a codec or
 //!   profile without a decoder), and every frame of one whose picture it decodes but can't show
 //!   right (Dolby Vision profile 5, [`crate::dolby_vision::refusal`]), whose reason is kept as
 //!   the file is opened. The sound of both still plays. A frame of a source kept from before the
@@ -579,7 +579,7 @@ impl MediaPool {
     }
 
     /// `src` (opened from `path` for `item`) showing the unreadable slate for the frames it
-    /// cannot decode or FilmCraft can't show; the item's offline record that caching it writes
+    /// cannot decode or Lens Kinema can't show; the item's offline record that caching it writes
     /// ([`UnsupportedAsSlate::record`]); and its state, whose bound generation
     /// ([`SourceState::bound`]) caches bind through [`Self::replace`] and a source that opens
     /// without being taken into the cache binds to the generation its item had before it opened.
@@ -1071,7 +1071,7 @@ impl MediaPool {
                 Some(src)
             }
             Err(e) => {
-                // a missing proxy, or one whose picture FilmCraft can't show, falls back to the
+                // a missing proxy, or one whose picture Lens Kinema can't show, falls back to the
                 // full-resolution media
                 log::warn!("proxy offline: {path}: {e}");
                 None
@@ -1258,7 +1258,7 @@ impl MediaSource for SlateSource {
 
 /// A file's source whose picture shows the unreadable slate for each frame its decoder reports as
 /// unsupported (H.264 4:4:4, a codec without a decoder...), instead of no picture at all, and for
-/// every frame of a picture FilmCraft decodes but can't show right ([`crate::dolby_vision::refusal`]),
+/// every frame of a picture Lens Kinema decodes but can't show right ([`crate::dolby_vision::refusal`]),
 /// instead of wrong colours. It marks the item unreadable with the reason, so the monitors and the
 /// Project panel say why (#626). Its sound plays as before.
 ///
@@ -1271,7 +1271,7 @@ struct UnsupportedAsSlate {
     slate: SlateSource,
     item: ItemId,
     path: String,
-    /// Why no frame of the picture shows, when FilmCraft can't show it at all.
+    /// Why no frame of the picture shows, when Lens Kinema can't show it at all.
     refused: Option<String>,
     offline: Arc<RwLock<HashMap<ItemId, Option<OfflineStatus>>>>,
     /// The pool's cached sources, weak so that this wrapper — which that table owns when the pool
@@ -1356,7 +1356,7 @@ impl UnsupportedAsSlate {
         });
     }
 
-    /// A frame `decode` gives, or for a picture FilmCraft can't show, why: unsupported, as a frame
+    /// A frame `decode` gives, or for a picture Lens Kinema can't show, why: unsupported, as a frame
     /// its decoder can't decode is.
     fn decode<T>(&self, decode: impl FnOnce() -> kinema_film_media::Result<T>) -> kinema_film_media::Result<T> {
         match &self.refused {
@@ -1699,7 +1699,7 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
-    /// A file whose first frame decodes and whose later frames need a decoder FilmCraft lacks.
+    /// A file whose first frame decodes and whose later frames need a decoder Lens Kinema lacks.
     struct PartlyDecodable(MediaInfo);
     impl MediaSource for PartlyDecodable {
         fn info(&self) -> &MediaInfo {
@@ -1860,7 +1860,7 @@ mod tests {
         }
     }
 
-    /// #626 end to end: an H.264 profile FilmCraft does not decode yet (4:4:4) imports and shows
+    /// #626 end to end: an H.264 profile Lens Kinema does not decode yet (4:4:4) imports and shows
     /// the unreadable slate with the decoder's reason, instead of a black picture.
     #[test]
     fn ffmpeg_unsupported_h264_profile_shows_the_unreadable_slate() {

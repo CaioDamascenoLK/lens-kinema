@@ -193,8 +193,8 @@ pub(crate) fn webm_head(duration_ms: f64, video: &[u8], audio: &OpusTrack) -> (V
     let mut info = vec![];
     el_uint(&mut info, 0x2AD7B1, 1_000_000);
     el_float(&mut info, 0x4489, duration_ms);
-    el_str(&mut info, 0x4D80, "EffectCraft");
-    el_str(&mut info, 0x5741, "EffectCraft");
+    el_str(&mut info, 0x4D80, "Lens Kinema");
+    el_str(&mut info, 0x5741, "Lens Kinema");
     el(&mut head, INFO, &info);
     let mut tracks = vec![];
     el(&mut tracks, TRACK_ENTRY, video);

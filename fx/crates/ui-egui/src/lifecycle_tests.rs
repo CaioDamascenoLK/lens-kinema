@@ -346,7 +346,7 @@ fn restart_to_update_with_the_startup_prompt_open_leaves_the_window_open() {
     app.updates_rt.updater.offer(craft_update::Release {
         tag: "v99.0.0".into(),
         version: craft_update::parse_version("99.0.0"),
-        name: "EffectCraft 99.0.0".into(),
+        name: "Lens Kinema 99.0.0".into(),
         html_url: "https://github.com/storytold/effectcraft/releases/tag/v99.0.0".into(),
         ..Default::default()
     });
@@ -844,7 +844,7 @@ fn agents_turned_off(dir: &std::path::Path) -> crate::agents::Agents {
     settings.control_port = 0;
     crate::agents::Agents::new(
         Some(dir.to_path_buf()),
-        "EffectCraft test".into(),
+        "Lens Kinema test".into(),
         craft_automation::agents::AgentSwitch::fixed(true, false),
         settings,
         Box::new(|_| Ok(())),

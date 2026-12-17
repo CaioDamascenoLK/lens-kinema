@@ -239,7 +239,7 @@ fn channel_selection_is_static_and_says_what_is_read() {
 }
 
 /// #3271: a document that animated a channel selection (it can't come from After Effects, nor
-/// from EffectCraft now) opens with the first key's value as the static one, its keys and
+/// from Lens Kinema now) opens with the first key's value as the static one, its keys and
 /// expression dropped, and says so.
 #[test]
 fn a_keyed_channel_selection_opens_static() {

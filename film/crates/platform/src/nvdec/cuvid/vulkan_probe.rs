@@ -34,7 +34,7 @@ fn h264_4k_nvdec_feeds_vulkan_plane_textures_without_host_pixels() {
     assert!(vulkan::install(&device, &queue).is_some());
 
     let ffmpeg = kinema_film_testkit::ffmpeg().expect("ffmpeg required for the NVDEC oracle");
-    // FilmCraft-generated Rec.709 test pattern with two closed GOPs and B-pictures.
+    // Lens Kinema-generated Rec.709 test pattern with two closed GOPs and B-pictures.
     let path = fixtures::fixture(
         &ffmpeg,
         "nvdec_vulkan_4k.mp4",

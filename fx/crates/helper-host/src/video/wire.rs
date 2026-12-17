@@ -272,7 +272,7 @@ mod tests {
     fn other_output_is_ignored_and_oversized_or_unknown_lines_are_errors() {
         assert!(parse_reply("driver chatter").is_none());
         assert!(parse_reply(&format!("loading...{MAGIC}{{\"op\":\"encode.flushed\",\"job\":4}}")).unwrap().is_ok());
-        // An op or error code from another version does not parse (EffectCraft then stops the helper).
+        // An op or error code from another version does not parse (Lens Kinema then stops the helper).
         assert!(parse_reply(&format!("{MAGIC}{{\"op\":\"encode.rewind\",\"job\":1}}")).unwrap().is_err());
         assert!(parse_reply(&format!("{MAGIC}{{\"op\":\"error\",\"job\":1,\"code\":\"sulking\"}}")).unwrap().is_err());
         let long = format!("{MAGIC}{{\"op\":\"cancelled\",\"job\":1,\"pad\":\"{}\"}}", "x".repeat(MAX_LINE));

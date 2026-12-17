@@ -111,7 +111,7 @@ fn photocraft_composition_keeps_layer_names_visibility_opacity_and_blend() {
     assert_eq!(image.data[0], [0.0, 0.0, 1.0, 1.0]);
     let saved = s.project.to_json();
     let limits = craft_doc::Limits::default();
-    assert_eq!(craft_doc::info(saved.as_bytes(), &limits).unwrap().kind, craft_doc::Kind::EffectCraft);
+    assert_eq!(craft_doc::info(saved.as_bytes(), &limits).unwrap().kind, craft_doc::Kind::Lens Kinema);
     let written = craft_doc::outline(saved.as_bytes(), &limits).unwrap();
     assert!(written.pages.iter().any(|p| p.layers.iter().any(|l| l.name == "Hidden")));
     assert!(craft_doc::renditions(saved.as_bytes(), &limits).unwrap().is_empty());

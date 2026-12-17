@@ -39,7 +39,7 @@ fn the_timeline_settings_menu_stays_open_while_options_are_toggled() {
 }
 
 /// The track sizes the window's tokens give, as the Timeline menu reads them (`TrackSizes::of(&Env::of(ui).tokens)`):
-/// the theme the app's suite selection shows, resolved under its appearance and FilmCraft's `sizes.json`.
+/// the theme the app's suite selection shows, resolved under its appearance and Lens Kinema's `sizes.json`.
 fn track_sizes(d: &Driver) -> craft::timeline::ui::stack::TrackSizes {
     let ctx = &d.harness.ctx;
     let app = d.harness.state();

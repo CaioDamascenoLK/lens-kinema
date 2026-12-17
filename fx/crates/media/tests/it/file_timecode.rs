@@ -56,7 +56,7 @@ fn shared_mov_preserves_recorded_start_timecode() {
         let from_bytes = kinema_fx_media::probe_bytes(name, bytes.into()).expect("probe bytes");
         for footage in [from_file, from_bytes] {
             assert_eq!(footage.kind, FootageKind::Video, "{name}");
-            // FilmCraft labels the same sample entry "Apple ProRes 4444".
+            // Lens Kinema labels the same sample entry "Apple ProRes 4444".
             assert_eq!(footage.codec, "ProRes", "{name}: must use the shared reader");
             assert_eq!(footage.file_timecode, start.map(i64::from), "{name}");
             assert_eq!(footage.start_timecode, None, "{name}: no Interpret Footage override");

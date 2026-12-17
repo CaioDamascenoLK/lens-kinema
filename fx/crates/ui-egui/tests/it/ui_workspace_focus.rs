@@ -108,7 +108,7 @@ fn unreadable_native_workspace_is_preserved_after_later_layout_changes() {
 #[test]
 fn legacy_named_workspaces_migrate_once_and_survive_actual_app_restart() {
     let store = Arc::new(MemoryConfig::default());
-    // An unversioned record from an earlier EffectCraft: its Minimal layout saved as "Legacy".
+    // An unversioned record from an earlier Lens Kinema: its Minimal layout saved as "Legacy".
     let legacy = r#"{"floating":{},"workspaces":{"Legacy":{"Split":{"a":{"Tabs":{"active":0,"panels":["Composition"]}},"b":{"Tabs":{"active":0,"panels":["Timeline"]}},"size":{"Ratio":0.6000000238418579},"vertical":true}}}}"#;
     store.write("workspaces.json", legacy).unwrap();
     let saved = kinema_fx_ui_egui::dock::Workspace::new(kinema_fx_ui_egui::dock::workspace("Minimal"));

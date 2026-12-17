@@ -1,4 +1,4 @@
-//! EffectCraft's docking command vocabulary: `window.panel.*` and `ui.dock`, as the control
+//! Lens Kinema's docking command vocabulary: `window.panel.*` and `ui.dock`, as the control
 //! channel, the menus and the dock area's own changes write them. Each command becomes the
 //! craft-behavior layout actions it stands for on the current workspace.
 
@@ -404,7 +404,7 @@ impl DockCommand {
                     if before.is_some() {
                         return Err(DockError::InvalidPlacement);
                     }
-                    // Every EffectCraft panel moves and closes: no edge narrows to a protected canvas.
+                    // Every Lens Kinema panel moves and closes: no edge narrows to a protected canvas.
                     let anchor = layout.edge_anchor(false, &|_| false, &|p| members.contains(p)).ok_or(DockError::MissingTarget)?;
                     return one(unit.to(layout, *panel, Target::at(anchor, DockPlacement::Edge(zone))));
                 }

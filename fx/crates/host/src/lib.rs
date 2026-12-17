@@ -1,4 +1,4 @@
-//! A fully wired [`Session`]: footage decoding through `effectcraft-media` (FilmCraft's codecs),
+//! A fully wired [`Session`]: footage decoding through `effectcraft-media` (Lens Kinema's codecs),
 //! the media importer, the expression engine, JavaScript scripting (`effectcraft-script`) and
 //! Render Queue export through `effectcraft-export` (craft-libs' encoders). Frontends (desktop,
 //! CLI, MCP, web) start here.
@@ -191,8 +191,8 @@ pub fn stop_helpers() {
     kinema_fx_helper_host::stop_all();
 }
 
-/// The platform config directory for EffectCraft (`EFFECTCRAFT_CONFIG_DIR` overrides):
-/// `~/Library/Application Support/EffectCraft` (macOS), `%APPDATA%\EffectCraft` (Windows),
+/// The platform config directory for Lens Kinema (`EFFECTCRAFT_CONFIG_DIR` overrides):
+/// `~/Library/Application Support/Lens Kinema` (macOS), `%APPDATA%\Lens Kinema` (Windows),
 /// `$XDG_CONFIG_HOME/effectcraft` or `~/.config/effectcraft` (Linux and others). A `portable.txt`
 /// beside the executable puts it in `EffectCraftData` there instead ([`app_dirs`]). A Nightly launch
 /// uses the private profile root its launcher selected (`app_dirs::set_profile_root`).

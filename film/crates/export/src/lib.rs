@@ -174,7 +174,7 @@ pub struct Report {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub extra_files: Vec<String>,
     /// The video encoder that ran: the hardware encoder's name ("NVENC", "VideoToolbox"), or
-    /// "software" for FilmCraft's own. `None` for exports without one (audio, image sequences, GIF).
+    /// "software" for Lens Kinema's own. `None` for exports without one (audio, image sequences, GIF).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub encoder: Option<String>,
     /// A stable identifier of the encoder that wrote the stream: "software", "nvenc",

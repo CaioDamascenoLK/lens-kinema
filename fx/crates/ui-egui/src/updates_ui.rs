@@ -19,6 +19,8 @@ pub(crate) struct Runtime {
     #[cfg(not(target_arch = "wasm32"))]
     check_requested: bool,
     pub(crate) manual_window_open: bool,
+    /// Off in Lens Kinema until it has an update feed of its own ([`EffectcraftApp::disable_updates`]).
+    pub(crate) enabled: bool,
     #[cfg(target_arch = "wasm32")]
     pub(crate) status_message: Option<String>,
 }
@@ -33,6 +35,7 @@ impl Default for Runtime {
             #[cfg(not(target_arch = "wasm32"))]
             check_requested: false,
             manual_window_open: false,
+            enabled: true,
             #[cfg(target_arch = "wasm32")]
             status_message: None,
         }
@@ -44,6 +47,15 @@ impl EffectcraftApp {
     #[cfg(not(target_arch = "wasm32"))]
     pub fn set_startup_update_check(&mut self, on: bool) {
         self.updates_rt.startup_check = on;
+    }
+
+    /// Turns the updater off: no check at start and Check for Updates says where updates come from.
+    pub fn disable_updates(&mut self) {
+        self.updates_rt.enabled = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.updates_rt.startup_check = false;
+        }
     }
 }
 
@@ -68,6 +80,12 @@ pub(crate) fn restart_to_update(rt: &mut Runtime, ctx: &egui::Context, clean: bo
 }
 
 pub(crate) fn check(app: &mut EffectcraftApp) {
+    // Lens Kinema: the upstream release feed would replace this app with EffectCraft. Updates come
+    // from Lens Kinema's own GitHub Releases instead.
+    if !app.updates_rt.enabled {
+        app.ui.status = "Lens Kinema updates come from its GitHub Releases: https://github.com/CaioDamascenoLK/lens-kinema/releases".into();
+        return;
+    }
     // A Nightly session is replaced by ArtCraft Launcher, never by the stable release feed: a
     // "restart to update" there would install stable over the nightly build.
     if !crate::channel::stable_services_allowed() {

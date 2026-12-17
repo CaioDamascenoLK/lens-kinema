@@ -1,4 +1,4 @@
-//! Shared docking preserves FilmCraft document state and legacy workspace files.
+//! Shared docking preserves Lens Kinema document state and legacy workspace files.
 
 use crate::support::demo_session;
 use craft::behavior::dock::{Action, DockPlacement, Node, SplitSize, Target};
@@ -125,7 +125,7 @@ fn legacy_effects_workspace_drops_only_the_known_inactive_duplicate() {
     assert_eq!(dock::saved_docking(&prefs, "Historical Effects"), expected);
 }
 
-/// The frame tree as FilmCraft wrote it before its workspaces were craft-ui workspaces.
+/// The frame tree as Lens Kinema wrote it before its workspaces were craft-ui workspaces.
 fn legacy(node: &Node<PanelKind>) -> serde_json::Value {
     match node {
         Node::Tabs { panels, active, .. } => json!({"Tabs": {"panels": panels, "active": active}}),
@@ -450,7 +450,7 @@ fn a_panel_closed_while_floating_reopens_floating_where_it_was() {
     assert!(app.ui.closed_floating.iter().any(|(p, r)| *p == PanelKind::Info && *r == dock::array_of(rect)), "{:?}", app.ui.closed_floating);
 }
 
-/// craft-ui's `window.panel.*` commands and FilmCraft's own docking commands share one path.
+/// craft-ui's `window.panel.*` commands and Lens Kinema's own docking commands share one path.
 #[test]
 fn shared_dock_commands_and_filmcraft_names_move_panels() {
     let mut app = FilmcraftApp::new(Session::default(), &egui::Context::default());

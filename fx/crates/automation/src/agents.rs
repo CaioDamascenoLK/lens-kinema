@@ -1,14 +1,14 @@
-//! Agents in the open window: EffectCraft's side of the ArtCraft Launcher's switch.
+//! Agents in the open window: Lens Kinema's side of the ArtCraft Launcher's switch.
 //!
-//! While the launcher's *Settings › AI agents* switch names EffectCraft (behind the suite's
+//! While the launcher's *Settings › AI agents* switch names Lens Kinema (behind the suite's
 //! `AI-MCP` flag), the desktop app serves agents on loopback and publishes where in its settings
 //! folder (`craft_automation::agents::AgentLink`). Plain `effectcraft-cli mcp` reads that file on
 //! every tool call ([`live`], over the shared `craft_control::agents::Live`), so an MCP client's
 //! configuration holds no port and no token, and the app may start, quit or move to another port
-//! while the client stays connected. Adding EffectCraft to MCP clients is the launcher's job (one
-//! entry for every Craft app); EffectCraft writes no client configuration.
+//! while the client stays connected. Adding Lens Kinema to MCP clients is the launcher's job (one
+//! entry for every Craft app); Lens Kinema writes no client configuration.
 //!
-//! What is EffectCraft's here: its launcher id, its agent settings file ([`SETTINGS_FILE`], which
+//! What is Lens Kinema's here: its launcher id, its agent settings file ([`SETTINGS_FILE`], which
 //! the app writes and the CLI reads), the folders a session confines to ([`confinement_for`]) and
 //! the `agent_folders` answer ([`folders_answer`]).
 
@@ -23,10 +23,10 @@ use serde_json::{Value, json};
 use crate::confine::Confinement;
 use crate::{Backend, BridgeClient, Error, Result};
 
-/// The id the ArtCraft Launcher's app list names EffectCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names Lens Kinema by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "effectcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/EffectCraft`).
-pub const APP_NAME: &str = "EffectCraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/Lens Kinema`).
+pub const APP_NAME: &str = "Lens Kinema";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "effectcraft";
 /// The agent settings in the settings folder: `{"controlPort", "readRoot", "writeRoot",
@@ -75,8 +75,8 @@ pub fn write_settings(dir: &Path, settings: &AgentSettings) -> std::io::Result<(
     })
 }
 
-/// Whether the person lets agents use EffectCraft now: with the suite's `AI-MCP` flag, the
-/// launcher's switch. EffectCraft had no agent consent of its own before the switch, so without the
+/// Whether the person lets agents use Lens Kinema now: with the suite's `AI-MCP` flag, the
+/// launcher's switch. Lens Kinema had no agent consent of its own before the switch, so without the
 /// flag agents get a session without a window, as `mcp` always gave them.
 pub fn allowed_now() -> bool {
     shared::agents_allowed(shared::mcp_flag(), shared::launcher_allows(LAUNCHER_APP_ID), false)

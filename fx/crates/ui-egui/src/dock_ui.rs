@@ -1,8 +1,8 @@
-//! EffectCraft's panels in craft-ui's shared docking. craft-ui's `DockArea` draws the frames,
+//! Lens Kinema's panels in craft-ui's shared docking. craft-ui's `DockArea` draws the frames,
 //! tab strips (the Timeline's comp tabs included, as its panel's documents), stacked panels,
 //! floating windows, dividers and drop previews and owns the gestures (drag a tab onto a group to
 //! tab it there or split it off to a side; hold Cmd/Ctrl at the release, or drop outside every
-//! group, to float it). EffectCraft draws the panel bodies and the viewer lock and ≡ panel menu in
+//! group, to float it). Lens Kinema draws the panel bodies and the viewer lock and ≡ panel menu in
 //! each group header, and runs every layout change through its command path
 //! (`window.dockAction`), so pointer, menu and control-channel changes share one route.
 
@@ -72,7 +72,7 @@ pub(crate) fn route(app: &mut EffectcraftApp, ctx: &egui::Context, id: &str, par
         _ if DockCommand::IDS.contains(&id) => Some((|| {
             let mut params = if params.is_object() { params.clone() } else { json!({}) };
             if let Some(fields) = params.as_object_mut() {
-                // EffectCraft's panel names ("Effect Controls") as well as the serialized ids.
+                // Lens Kinema's panel names ("Effect Controls") as well as the serialized ids.
                 for key in ["panel", "anchor", "before"] {
                     if let Some(name) = fields.get(key).and_then(Value::as_str) {
                         let panel = PanelKind::from_name(name).ok_or(format!("unknown panel `{name}`"))?;
@@ -106,7 +106,7 @@ impl EffectcraftApp {
     }
 
     /// Run a docking command on the current workspace, all or nothing. Named workspaces and
-    /// Reset are EffectCraft's own (`window.workspace`, `window.resetWorkspace`).
+    /// Reset are Lens Kinema's own (`window.workspace`, `window.resetWorkspace`).
     pub(crate) fn run_dock_command(&mut self, ctx: &egui::Context, command: DockCommand) -> Result<(), String> {
         if let Some(action) = command.raw_action() {
             check_raw_action(action)?;
@@ -114,7 +114,7 @@ impl EffectcraftApp {
         if let DockCommand::Window { panel, native } = command {
             return self.set_panel_window(ctx, panel, native.or(Some(true))).map(drop);
         }
-        // A closed panel opens through EffectCraft's own path, which puts it in its usual place
+        // A closed panel opens through Lens Kinema's own path, which puts it in its usual place
         // and runs the viewer and ScriptUI lifecycles.
         if let Some(panel) = command.shown().filter(|panel| !self.ui.dock.is_open(*panel)) {
             self.show_panel(panel);
@@ -654,7 +654,7 @@ impl PanelSpecs<PanelKind> for DockSpecs {
     fn spec(&self, panel: &PanelKind) -> PanelSpec {
         let id = panel.id();
         let Some(row) = self.rows.iter().find(|row| row.panel == id) else { return PanelSpec::new(panel.title()).host_body() };
-        // Every panel body is EffectCraft's own egui code: the dock runs it with the window's style.
+        // Every panel body is Lens Kinema's own egui code: the dock runs it with the window's style.
         let mut spec = PanelSpec::new(row.label.clone()).host_body();
         if let Some(swatch) = row.swatch {
             spec = spec.swatch(swatch.map(srgba));
@@ -690,7 +690,7 @@ fn is_locked(app: &EffectcraftApp, panel: PanelKind) -> bool {
     }
 }
 
-/// EffectCraft's side of the dock area for one frame.
+/// Lens Kinema's side of the dock area for one frame.
 struct EffectPanels<'a> {
     app: &'a mut EffectcraftApp,
     tokens: Tokens,

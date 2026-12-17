@@ -1,4 +1,4 @@
-// Original work for EffectCraft (wgpu compute kernels); the maths follows the Hugging Face
+// Original work for Lens Kinema (wgpu compute kernels); the maths follows the Hugging Face
 // `transformers` SAM 2 implementation (Apache-2.0, see NOTICE).
 //! An optional GPU path for SAM 2 (the Hiera backbone, the neck, the memory attention, the mask
 //! decoder and the memory encoder), as wgpu compute kernels: it runs on AMD, NVIDIA and Intel alike,

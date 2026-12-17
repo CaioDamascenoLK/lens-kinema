@@ -1,4 +1,4 @@
-//! Effects: Tint, Gradient Ramp and Exposure arrive with every parameter and key in EffectCraft's
+//! Effects: Tint, Gradient Ramp and Exposure arrive with every parameter and key in Lens Kinema's
 //! units (cases 356-397, the values each case was made with), in stack order; other effects and
 //! parameters are reported.
 
@@ -143,7 +143,7 @@ fn default_tint_equals_effectcrafts_default() {
     assert_eq!(value(&g, "black"), Value::Color([0.0, 0.0, 0.0, 1.0]));
     assert_eq!(value(&g, "white"), Value::Color([1.0, 1.0, 1.0, 1.0]));
     assert_eq!(value(&g, "amount"), Value::Scalar(100.0));
-    // The file's pard defaults, converted, are EffectCraft's defaults.
+    // The file's pard defaults, converted, are Lens Kinema's defaults.
     let spec = kinema_fx_effects::find("ec.color.tint").unwrap();
     for ps in &spec.params {
         assert_eq!(value(&g, ps.id), kinema_fx_effects::default_value(ps, [1920.0, 1080.0]), "{}", ps.id);

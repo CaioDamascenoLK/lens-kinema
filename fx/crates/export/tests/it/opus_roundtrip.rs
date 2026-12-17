@@ -1,4 +1,4 @@
-//! Round trip of WebM export's Opus encoder (`craft_audio::opus::Encoder`) through FilmCraft's spec-derived Opus decoder, plus an
+//! Round trip of WebM export's Opus encoder (`craft_audio::opus::Encoder`) through Lens Kinema's spec-derived Opus decoder, plus an
 //! ffmpeg oracle (skipped when ffmpeg is not installed) reading an Ogg Opus file written here.
 
 use std::process::Command;

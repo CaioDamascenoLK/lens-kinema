@@ -8,7 +8,7 @@
 //!   (`window.scriptPanel`), running with `this` = the panel as in After Effects. A subfolder of
 //!   either folder (one level) is a submenu named after it; its scripts are named `Folder/File.jsx`.
 //! * **Startup and Shutdown scripts** in `Scripts/Startup/` and `Scripts/Shutdown/` run by
-//!   themselves, in alphabetical order: at launch (`file.runStartupScripts`) and as EffectCraft
+//!   themselves, in alphabetical order: at launch (`file.runStartupScripts`) and as Lens Kinema
 //!   quits, after the project is closed (`file.runShutdownScripts`).
 //! * **ScriptUI windows** (`scriptui.*`): list the open script windows, read their control
 //!   trees, click buttons and set values like a user, close them (see [`crate::scriptui`]).
@@ -26,7 +26,7 @@ use crate::{EngineError, Event, Result, Session, cmd, scriptui};
 /// The settings-store folders of installed scripts.
 pub const SCRIPTS_DIR: &str = "Scripts";
 pub const PANELS_DIR: &str = "Scripts/ScriptUI Panels";
-/// The settings-store folders whose scripts run at launch and as EffectCraft quits.
+/// The settings-store folders whose scripts run at launch and as Lens Kinema quits.
 pub const STARTUP_DIR: &str = "Scripts/Startup";
 pub const SHUTDOWN_DIR: &str = "Scripts/Shutdown";
 /// Commands that run script files or script code (a ScriptUI panel runs its script when it
@@ -43,7 +43,7 @@ const PANELS_FOLDER: &str = "ScriptUI Panels";
 /// Subfolders of Scripts that hold scripts the app runs itself (panels; launch and quit, as in
 /// After Effects): never listed as File ▸ Scripts submenus.
 const RESERVED_FOLDERS: [&str; 3] = [PANELS_FOLDER, "Startup", "Shutdown"];
-/// The ScriptUI panels open when EffectCraft last quit (settings store), reopened at launch.
+/// The ScriptUI panels open when Lens Kinema last quit (settings store), reopened at launch.
 pub const OPEN_PANELS_FILE: &str = "scriptui_panels.json";
 /// Scripts' `app.settings` in the settings store: `{section: {key: value}}`, as After Effects
 /// keeps them in its preferences.
@@ -117,8 +117,8 @@ fn settings_save(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(Value::Null)
 }
 
-/// Scripts that ship with EffectCraft (original work): (file name, ScriptUI panel, source, code).
-/// `sample`s show how to script EffectCraft; `extension`s (in `extensions/`) are optional tools
+/// Scripts that ship with Lens Kinema (original work): (file name, ScriptUI panel, source, code).
+/// `sample`s show how to script Lens Kinema; `extension`s (in `extensions/`) are optional tools
 /// built on the public scripting API, outside the core, like third-party scripts in After Effects.
 pub const BUNDLED: &[(&str, bool, &str, &str)] = &[
     ("Create Null at Selected Layers.jsx", false, "sample", include_str!("../../scripts/Create Null at Selected Layers.jsx")),
@@ -301,7 +301,7 @@ pub(crate) fn open_panel_names(s: &Session) -> Vec<String> {
     s.script_ui.windows.iter().filter(|w| w.kind == scriptui::WindowKind::Panel).map(|w| w.script.clone()).collect()
 }
 
-/// The panels open when EffectCraft last quit (`{"open": [names]}`); a missing or unreadable
+/// The panels open when Lens Kinema last quit (`{"open": [names]}`); a missing or unreadable
 /// file is none.
 fn remembered_panels(s: &Session) -> Vec<String> {
     let text = s.config.as_ref().and_then(|c| c.read(OPEN_PANELS_FILE)).unwrap_or_default();
@@ -333,7 +333,7 @@ pub(crate) fn forget_closed_panels(s: &Session, before: &[String]) {
     }
 }
 
-/// `window.restoreScriptPanels`: open the ScriptUI panels that were open when EffectCraft last
+/// `window.restoreScriptPanels`: open the ScriptUI panels that were open when Lens Kinema last
 /// quit (frontends call it once at launch). Panels whose script is gone or fails are reported
 /// and forgotten; the others still open.
 fn restore_panels(s: &mut Session, _: &Value) -> Result<Value> {
@@ -511,7 +511,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Restore ScriptUI Panels",
             [],
             None,
-            "{} → reopens the ScriptUI panels open when EffectCraft last quit (frontends call it at launch) → {opened: [name], failed: [{name, error}]}",
+            "{} → reopens the ScriptUI panels open when Lens Kinema last quit (frontends call it at launch) → {opened: [name], failed: [{name, error}]}",
             always,
             restore_panels
         ),

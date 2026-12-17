@@ -99,7 +99,7 @@ fn legacy_roto_keys_hash_the_0_24_blurriness_range() {
     assert_eq!(crate::analysis::frames_key::legacy::effect_text(blur, [0.0; 2]), format!("{as_0_24:?}"));
 }
 
-/// Add Grain, Match Grain and Remove Grain as EffectCraft wrote them before #4368 gave them
+/// Add Grain, Match Grain and Remove Grain as Lens Kinema wrote them before #4368 gave them
 /// After Effects' missing controls (their shape is unchanged since 0.24.1).
 const GRAIN_0_24: &str = include_str!("fixtures/grain-0.24.json");
 

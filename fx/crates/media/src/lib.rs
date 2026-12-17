@@ -1,4 +1,4 @@
-//! Footage import for EffectCraft (layer **L3**: it implements `kinema_fx_render::FootageSource`).
+//! Footage import for Lens Kinema (layer **L3**: it implements `kinema_fx_render::FootageSource`).
 //!
 //! - [`probe`] / [`probe_bytes`]: inspect a file and describe it as an [`kinema_fx_project::Footage`]
 //!   (video, still, image sequence or audio; size, rate, duration, streams, codec, alpha).
@@ -8,8 +8,8 @@
 //!   sequential playback. Also audio ([`MediaPool::audio_samples`]) and thumbnails.
 //!
 //! Video containers (MP4/MOV, Matroska/WebM, MXF OP1a / OP-Atom) and codecs (H.264, HEVC, VP9,
-//! AV1, ProRes, DNxHD, MPEG-2, MJPEG; AAC, Opus, PCM, MP3/FLAC/Vorbis) come from FilmCraft's pure-Rust crates (git dependency,
-//! pinned; `plan/adr/0001`). FilmCraft types never leave this crate. Stills use the `image` crate
+//! AV1, ProRes, DNxHD, MPEG-2, MJPEG; AAC, Opus, PCM, MP3/FLAC/Vorbis) come from Lens Kinema's pure-Rust crates (git dependency,
+//! pinned; `plan/adr/0001`). Lens Kinema types never leave this crate. Stills use the `image` crate
 //! (PNG, JPEG, GIF, WebP, TIFF, BMP, OpenEXR, Targa, Radiance HDR); Photoshop documents (merged image or one layer) come
 //! from `effectcraft-psd`, PhotoCraft composites and saved layer pixels from `craft-doc`, and SVG
 //! from `effectcraft-svg` (rasterised at any scale).
@@ -40,7 +40,7 @@ mod webp_anim;
 /// Video decoder counters (time in decoders, samples decoded, seeks, cache hits), for benchmarks.
 pub use kinema_film_codecs::GopStats;
 
-/// The FilmCraft and shared (`craft_source`) decoder counters together.
+/// The Lens Kinema and shared (`craft_source`) decoder counters together.
 pub fn gop_stats() -> GopStats {
     let film = kinema_film_codecs::gop_stats();
     let craft = craft_source::stats::snapshot();

@@ -896,7 +896,7 @@ fn avi_mjpeg_with_pcm_audio() {
     assert!((rms - 0.0625).abs() < 0.01, "rms {rms}");
 }
 
-/// An AVI whose video FilmCraft can't decode imports, and says why it shows no picture (as an
+/// An AVI whose video Lens Kinema can't decode imports, and says why it shows no picture (as an
 /// unsupported stream in any other container does), rather than failing as a broken file.
 #[test]
 fn avi_with_an_unsupported_codec_says_so() {
@@ -908,7 +908,7 @@ fn avi_with_an_unsupported_codec_says_so() {
     assert_eq!((f.kind, f.width, f.height), (FootageKind::Video, 320, 180));
     let pool = MediaPool::new();
     if pool.frame(ItemId(1), &f, Tick::ZERO).is_some() {
-        // FilmCraft decodes MPEG-4 Part 2 now: nothing to report
+        // Lens Kinema decodes MPEG-4 Part 2 now: nothing to report
         assert_eq!(pool.problem(&f), None);
         return;
     }
@@ -1520,7 +1520,7 @@ fn an_unsupported_stream_reports_why_it_shows_no_picture() {
     let pool = MediaPool::new();
     assert_eq!(pool.problem(&f), None, "nothing is wrong before a frame was asked for");
     if pool.frame(ItemId(1), &f, Tick::ZERO).is_some() {
-        // a decoder that handles 4:2:2 (FilmCraft's, or a hardware one): no notice
+        // a decoder that handles 4:2:2 (Lens Kinema's, or a hardware one): no notice
         assert_eq!(pool.problem(&f), None);
         return;
     }

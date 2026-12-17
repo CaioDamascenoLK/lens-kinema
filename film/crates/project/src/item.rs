@@ -86,7 +86,7 @@ pub struct MediaClip {
     /// checks a candidate against it. None for generators and projects from older builds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub identity: Option<MediaIdentity>,
-    /// The item's record of its original: the last read FilmCraft made of its file, whole (at
+    /// The item's record of its original: the last read Lens Kinema made of its file, whole (at
     /// import, a relink, the media watcher reading a changed file again, and, for an item with a
     /// proxy, opening the project where its record no longer describes the file). None for
     /// generators, and for projects from older builds until a read of this build.

@@ -73,7 +73,7 @@ fn with_vorbis_matroska(codec: &str, codec_private: Vec<u8>, picture: &[u8]) -> 
     writer.finish().unwrap().into_inner().into()
 }
 
-/// An FFV1 picture beside the [`vorbis_track`]: FilmCraft's reader has no FFV1 decoder, so only the
+/// An FFV1 picture beside the [`vorbis_track`]: Lens Kinema's reader has no FFV1 decoder, so only the
 /// shared route plays it.
 fn ffv1_with_vorbis_matroska() -> Arc<[u8]> {
     use craft_video::ffv1::{Colorspace, Encoder, EncoderConfig, Frame};

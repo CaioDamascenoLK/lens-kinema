@@ -326,7 +326,7 @@ fn holds_parameter_set(codec: &CodecConfig) -> bool {
     }
 }
 
-/// The colour of the base layer that a Dolby Vision record names, which is the picture FilmCraft
+/// The colour of the base layer that a Dolby Vision record names, which is the picture Lens Kinema
 /// shows: BT.2020 with HLG or PQ. `None` for an SDR base layer, which the defaults describe, and
 /// for one the record doesn't name.
 pub fn base_layer_color(record: DolbyVisionSummary) -> Option<ColorCodes> {
@@ -343,7 +343,7 @@ fn added_by_record(record: Option<DolbyVisionSummary>, sources: &[ColorCodes]) -
     record.and_then(base_layer_color).filter(|_| leave_unsaid(sources))
 }
 
-/// Whether `sources` leave the matrix, the transfer or the primaries unsaid. A matrix FilmCraft
+/// Whether `sources` leave the matrix, the transfer or the primaries unsaid. A matrix Lens Kinema
 /// approximates counts as assumed, but the sources do state it.
 fn leave_unsaid(sources: &[ColorCodes]) -> bool {
     let assumed = assumed(sources);
