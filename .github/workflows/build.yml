@@ -25,6 +25,9 @@ jobs:
       CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The whole history, so the cache step can tell which files changed since the cached build.
+          fetch-depth: 0
 
       - name: Rust toolchain
         run: |
@@ -42,11 +45,19 @@ jobs:
           key: windows-cargo-${{ hashFiles('Cargo.lock') }}
           restore-keys: windows-cargo-
 
+      - name: Let Cargo reuse the cache (only changed files look new)
+        shell: bash
+        run: python .github/scripts/cache_dates.py restore
+
       - name: Test the bridge
         run: cargo test -p kinema-bridge --locked
 
       - name: Build Lens Kinema
         run: cargo build -p lens-kinema --release --locked
+
+      - name: Record which commit the cache was built from
+        shell: bash
+        run: python .github/scripts/cache_dates.py record
 
       - name: Package
         shell: pwsh
