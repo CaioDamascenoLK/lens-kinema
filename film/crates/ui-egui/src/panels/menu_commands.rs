@@ -125,6 +125,10 @@ pub(crate) fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, param
             Some(app.session.execute(id, params.clone()).map_err(|e| e.to_string()).map(|v| {
                 for p in v["paths"].as_array().into_iter().flatten().filter_map(Value::as_str) {
                     let path = PathBuf::from(p);
+                    // Lens Kinema: the host may open it itself (a Motion composition's render).
+                    if !reveal && app.hooks.edit_original.as_mut().is_some_and(|take| take(&path)) {
+                        continue;
+                    }
                     request_open(ctx, if reveal { OpenRequest::Reveal(path) } else { OpenRequest::File(path) });
                 }
                 v

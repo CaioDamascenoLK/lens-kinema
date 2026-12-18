@@ -3,10 +3,9 @@
 
 use std::path::Path;
 
+use kinema_bridge::{Comp, EditSide, MotionSide, Pass, Placed, RenderState};
 use kinema_fx_project::render_queue::RenderStatus;
 use serde_json::{Value, json};
-
-use kinema_bridge::{EditSide, MotionSide, Placed, RenderState};
 
 /// The Motion floor's session, as the bridge sees it.
 pub struct Motion<'a>(pub &'a mut kinema_fx_engine::Session);
@@ -15,38 +14,45 @@ pub struct Motion<'a>(pub &'a mut kinema_fx_engine::Session);
 pub struct Edit<'a>(pub &'a mut kinema_film_engine::Session);
 
 impl MotionSide for Motion<'_> {
-    fn active_comp_name(&self) -> Option<String> {
+    fn active_comp(&self) -> Option<Comp> {
         let id = self.0.active_comp_id()?;
-        self.0.project.item(id).map(|item| item.name.clone())
+        self.0.project.item(id).map(|item| Comp { id: id.0, name: item.name.clone() })
     }
 
-    fn start_render(&mut self, output: &Path) -> Result<(u64, Vec<u64>), String> {
+    fn start_render(&mut self, comp: &Comp, output: &Path, pass: Pass) -> Result<(u64, Vec<u64>), String> {
         // Only this composition renders: the items the user had queued wait for it.
         let held: Vec<u64> = self.0.project.render_queue.iter().filter(|i| i.render && i.status == RenderStatus::Queued).map(|i| i.id).collect();
         if !held.is_empty() {
             self.0.execute("renderQueue.setRender", json!({"items": held, "render": false})).map_err(|e| e.to_string())?;
         }
-        let added = self.0
-            .execute("renderQueue.add", json!({"format": "prores", "output": output.to_string_lossy()}))
-            .map_err(|e| e.to_string())?;
+        let mut params = json!({"comp": comp.id, "format": "prores", "output": output.to_string_lossy()});
+        match pass {
+            // Half size, draft quality and ProRes Proxy: on the timeline in a fraction of the time.
+            Pass::Draft => {
+                params["resolution"] = json!("half");
+                params["quality"] = json!("draft");
+                params["proresProfile"] = json!("proxy");
+            }
+            // Full size, best quality, ProRes 4444 (keeps the alpha for titles over video).
+            Pass::Final => {
+                params["resolution"] = json!("full");
+                params["quality"] = json!("best");
+                params["proresProfile"] = json!("4444");
+            }
+        }
+        let added = match self.0.execute("renderQueue.add", params) {
+            Ok(added) => added,
+            Err(e) => {
+                self.finish_render(u64::MAX, &held);
+                return Err(e.to_string());
+            }
+        };
         let item = added.get("item").and_then(Value::as_u64).ok_or("a fila de render n\u{e3}o devolveu o item")?;
         if let Err(e) = self.0.execute("renderQueue.render", json!({"wait": false})) {
             self.finish_render(item, &held);
             return Err(e.to_string());
         }
         Ok((item, held))
-    }
-
-    fn finish_render(&mut self, item: u64, held: &[u64]) {
-        if let Err(e) = self.0.execute("renderQueue.remove", json!({"items": [item]})) {
-            log::warn!("bridge: render queue item {item} stays in the queue: {e}");
-        }
-        let still: Vec<u64> = held.iter().copied().filter(|id| self.0.project.render_queue.iter().any(|i| i.id == *id)).collect();
-        if !still.is_empty()
-            && let Err(e) = self.0.execute("renderQueue.setRender", json!({"items": still, "render": true}))
-        {
-            log::warn!("bridge: the held render queue items could not be queued again: {e}");
-        }
     }
 
     fn render_state(&mut self, item: u64) -> RenderState {
@@ -63,7 +69,8 @@ impl MotionSide for Motion<'_> {
             RenderStatus::UserStopped => RenderState::Failed("o render foi parado".into()),
             RenderStatus::Unqueued | RenderStatus::NeedsOutput => RenderState::Failed("o item n\u{e3}o est\u{e1} pronto pra renderizar".into()),
             RenderStatus::Queued | RenderStatus::Rendering => {
-                let progress = self.0
+                let progress = self
+                    .0
                     .execute("renderQueue.progress", json!({}))
                     .ok()
                     .and_then(|v| v.get("percent").and_then(Value::as_f64))
@@ -72,29 +79,66 @@ impl MotionSide for Motion<'_> {
             }
         }
     }
+
+    fn finish_render(&mut self, item: u64, held: &[u64]) {
+        if item != u64::MAX
+            && let Err(e) = self.0.execute("renderQueue.remove", json!({"items": [item]}))
+        {
+            log::warn!("bridge: render queue item {item} stays in the queue: {e}");
+        }
+        let still: Vec<u64> = held.iter().copied().filter(|id| self.0.project.render_queue.iter().any(|i| i.id == *id)).collect();
+        if !still.is_empty()
+            && let Err(e) = self.0.execute("renderQueue.setRender", json!({"items": still, "render": true}))
+        {
+            log::warn!("bridge: the held render queue items could not be queued again: {e}");
+        }
+    }
 }
 
 impl EditSide for Edit<'_> {
-    fn import_and_place(&mut self, file: &Path) -> Result<Placed, String> {
+    fn has_item(&self, item: u64) -> bool {
+        self.0.project.item(kinema_film_engine::project::ItemId(item)).is_some()
+    }
+
+    fn import(&mut self, file: &Path) -> Result<u64, String> {
         let imported = self.0.execute("file.import", json!({"paths": [file.to_string_lossy()]})).map_err(|e| e.to_string())?;
-        let item = imported
-            .get("items")
-            .and_then(Value::as_array)
-            .and_then(|items| items.first())
-            .and_then(Value::as_u64)
-            .ok_or_else(|| {
-                let errors = imported.get("errors").map(Value::to_string).unwrap_or_default();
-                format!("a importa\u{e7}\u{e3}o n\u{e3}o trouxe o clipe {errors}")
-            })?;
-        if self.0.active_sequence().is_none() {
-            return self.0
-                .execute("file.newSequenceFromClip", json!({"items": [item]}))
-                .map(|_| Placed::NewSequence)
-                .or_else(|e| Ok(Placed::BinOnly(e.to_string())));
-        }
-        Ok(match self.0.execute("timeline.place", json!({"item": item})) {
-            Ok(_) => Placed::Timeline,
-            Err(e) => Placed::BinOnly(e.to_string()),
+        imported.get("items").and_then(Value::as_array).and_then(|items| items.first()).and_then(Value::as_u64).ok_or_else(|| {
+            let errors = imported.get("errors").map(Value::to_string).unwrap_or_default();
+            format!("a importa\u{e7}\u{e3}o n\u{e3}o trouxe o clipe {errors}")
         })
+    }
+
+    fn place(&mut self, item: u64) -> Placed {
+        if self.0.active_sequence().is_none() {
+            return Placed::ProjectOnly("nenhuma sequ\u{ea}ncia aberta".into());
+        }
+        // At the playhead, on the targeted tracks of the open sequence.
+        match self.0.execute("timeline.place", json!({"item": item})) {
+            Ok(_) => Placed::Timeline,
+            Err(e) => Placed::ProjectOnly(e.to_string()),
+        }
+    }
+
+    fn relink(&mut self, item: u64, file: &Path) -> Result<(), String> {
+        // `force`: a new render may be longer or shorter than the last one.
+        self.0.execute("media.relink", json!({"item": item, "path": file.to_string_lossy(), "force": true})).map(|_| ()).map_err(|e| e.to_string())
+    }
+}
+
+/// Opens composition `comp` on the Motion floor: by id, or by name if the project was reopened.
+pub fn open_comp(session: &mut kinema_fx_engine::Session, comp: &Comp) -> Result<(), String> {
+    use kinema_fx_project::ItemId;
+    let by_id = ItemId(comp.id);
+    let id = if session.project.comp(by_id).is_some() {
+        Some(by_id)
+    } else {
+        session.project.items.values().find(|i| i.name == comp.name && session.project.comp(i.id).is_some()).map(|i| i.id)
+    };
+    match id {
+        Some(id) => {
+            session.open_comp(id);
+            Ok(())
+        }
+        None => Err(format!("a composi\u{e7}\u{e3}o \u{201c}{}\u{201d} n\u{e3}o est\u{e1} no projeto aberto do Motion", comp.name)),
     }
 }

@@ -89,10 +89,19 @@ fn create(cc: &eframe::CreationContext<'_>) -> Result<Box<dyn eframe::App>, Box<
     }
     EffectcraftApp::install_ime_reset_hooks(ctx);
 
-    let edit = edit_floor(cc, panels);
-    let (motion, dialog_errors) = motion_floor(cc);
     let renders = data_root().unwrap_or_else(std::env::temp_dir).join("Renders do Motion");
-    Ok(Box::new(shell::KinemaApp::new(edit, motion, bridge::Bridge::new(renders), dialog_errors)))
+    let (to_motion, edit_originals) = std::sync::mpsc::channel();
+    let mut edit = edit_floor(cc, panels);
+    // Edit Original on a clip the Motion floor rendered opens its composition there.
+    let owned = renders.clone();
+    edit.hooks.edit_original = Some(Box::new(move |path: &std::path::Path| {
+        if !kinema_bridge::is_under(&owned, path) {
+            return false;
+        }
+        to_motion.send(path.to_path_buf()).is_ok()
+    }));
+    let (motion, dialog_errors) = motion_floor(cc);
+    Ok(Box::new(shell::KinemaApp::new(edit, motion, bridge::Bridge::new(renders), dialog_errors, edit_originals)))
 }
 
 /// The Edit floor: the editing engine with auto-save, audio out and the GPU compositor.

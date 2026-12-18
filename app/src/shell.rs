@@ -7,7 +7,7 @@
 //! "Enviar pra Edição" renders the open composition and drops it on the timeline (see bridge.rs).
 
 use std::sync::mpsc::Receiver;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 use egui::{Color32, Margin, RichText};
 use kinema_film_ui_egui::FilmcraftApp;
@@ -51,6 +51,8 @@ pub struct KinemaApp {
     /// A one-line message under the floor switch (e.g. why the window did not close).
     notice: Option<String>,
     motion_dialogs: MotionDialogs,
+    /// Bridge renders the Edit floor's Edit Original asked to open: their compositions open here.
+    edit_originals: Receiver<std::path::PathBuf>,
 }
 
 /// The Motion floor's native file dialogs: their errors (shown in its status line) and, on macOS
@@ -61,8 +63,8 @@ pub struct MotionDialogs {
 }
 
 impl KinemaApp {
-    pub fn new(edit: FilmcraftApp, motion: EffectcraftApp, bridge: Bridge, motion_dialogs: MotionDialogs) -> Self {
-        Self { floor: Floor::Edit, edit, motion, bridge, notice: None, motion_dialogs }
+    pub fn new(edit: FilmcraftApp, motion: EffectcraftApp, bridge: Bridge, motion_dialogs: MotionDialogs, edit_originals: Receiver<std::path::PathBuf>) -> Self {
+        Self { floor: Floor::Edit, edit, motion, bridge, notice: None, motion_dialogs, edit_originals }
     }
 
     fn switch(&mut self, floor: Floor) {
@@ -139,8 +141,7 @@ impl KinemaApp {
             let response = theme::pill_button(ui, "Enviar pra Edi\u{e7}\u{e3}o", !busy)
                 .on_hover_text("Renderiza a composi\u{e7}\u{e3}o aberta e coloca na timeline, no ponto da agulha");
             if response.clicked() {
-                let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or_default();
-                self.bridge.send(&mut crate::engines::Motion(&mut self.motion.session), stamp);
+                self.bridge.send(&mut crate::engines::Motion(&mut self.motion.session));
             }
             ui.add_space(10.0);
         }
@@ -159,6 +160,20 @@ impl KinemaApp {
                 if theme::text_button(ui, "Ver na Edi\u{e7}\u{e3}o", theme::ACCENT).clicked() {
                     self.switch(Floor::Edit);
                 }
+            }
+        }
+    }
+
+    /// Edit Original on a Motion clip: open its composition on the Motion floor.
+    fn open_edit_originals(&mut self) {
+        while let Ok(path) = self.edit_originals.try_recv() {
+            let opened = match self.bridge.comp_for_file(&path) {
+                Some(comp) => crate::engines::open_comp(&mut self.motion.session, &comp),
+                None => Err("esse clipe veio do Motion, mas a composi\u{e7}\u{e3}o dele n\u{e3}o foi encontrada".into()),
+            };
+            match opened {
+                Ok(()) => self.switch(Floor::Motion),
+                Err(why) => self.notice = Some(why),
             }
         }
     }
@@ -187,6 +202,7 @@ impl eframe::App for KinemaApp {
 
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         self.guard_close(ctx);
+        self.open_edit_originals();
         // The bridge keeps polling whichever floor shows: the render runs on the Motion engine's
         // workers, the import lands in the Edit project.
         if self.bridge.poll(&mut crate::engines::Motion(&mut self.motion.session), &mut crate::engines::Edit(&mut self.edit.session)) {
