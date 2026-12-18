@@ -150,7 +150,7 @@ impl KinemaApp {
             theme::status_line(ui, &text, color);
             if matches!(self.bridge.status, Status::Sent { .. }) && self.floor == Floor::Motion {
                 ui.add_space(6.0);
-                if ui.link(RichText::new("Ver na Edi\u{e7}\u{e3}o").size(12.0).color(theme::ACCENT)).clicked() {
+                if theme::text_button(ui, "Ver na Edi\u{e7}\u{e3}o", theme::ACCENT).clicked() {
                     self.switch(Floor::Edit);
                 }
             }

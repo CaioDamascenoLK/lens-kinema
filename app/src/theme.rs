@@ -118,6 +118,19 @@ pub fn pill_button(ui: &mut Ui, text: &str, enabled: bool) -> Response {
     if enabled { response.on_hover_cursor(egui::CursorIcon::PointingHand) } else { response }
 }
 
+/// A text-only button (like a link), with its own click area so nothing else in the bar takes
+/// the press.
+pub fn text_button(ui: &mut Ui, text: &str, color: Color32) -> Response {
+    let font = FontId::proportional(12.0);
+    let galley = ui.painter().layout_no_wrap(text.to_string(), font, color);
+    let (rect, response) = ui.allocate_exact_size(galley.size() + Vec2::new(12.0, 8.0), Sense::click());
+    if response.hovered() {
+        ui.painter().rect_filled(rect, CornerRadius::same(5), Color32::from_white_alpha(14));
+    }
+    ui.painter().galley_with_override_text_color(rect.center() - galley.size() / 2.0, galley, color);
+    response.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
 /// A small status dot + text, for the bridge's progress.
 pub fn status_line(ui: &mut Ui, text: &str, color: Color32) {
     ui.horizontal(|ui| {
