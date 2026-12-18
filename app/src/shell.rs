@@ -206,6 +206,11 @@ impl eframe::App for KinemaApp {
             .resizable(false)
             .frame(egui::Frame::new().fill(theme::BAR_BG).inner_margin(Margin::symmetric(8, 0)))
             .show(ui, |ui| self.toolbar(ui));
+        // The floors lay themselves out over their Ui's whole `max_rect`, so each gets a child
+        // that holds only the room under the toolbar; otherwise they paint over it.
+        let room = ui.available_rect_before_wrap();
+        let mut floor_ui = ui.new_child(egui::UiBuilder::new().max_rect(room));
+        let ui = &mut floor_ui;
         match self.floor {
             Floor::Edit => self.edit.ui(ui, frame),
             Floor::Motion => {
