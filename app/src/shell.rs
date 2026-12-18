@@ -24,6 +24,9 @@ struct Tab {
     tip: &'static str,
 }
 
+/// Room left free at the toolbar's right end, where the runtime puts its caption-button hit test.
+const CAPTION_RESERVE: f32 = 180.0;
+
 const TABS: [Tab; 7] = [
     Tab { label: "Edi\u{e7}\u{e3}o", workspace: Some("Editing"), tip: "Cortar e montar: fonte, programa, projeto e timeline" },
     Tab { label: "Montagem", workspace: Some("Assembly"), tip: "Organizar o material bruto, com o projeto em destaque" },
@@ -125,7 +128,10 @@ impl KinemaApp {
         }
 
         // Right: the bridge.
-        let right = egui::Rect::from_min_max(egui::pos2(center.right() + 16.0, rect.top()), rect.right_bottom() - egui::vec2(10.0, 0.0));
+        // The UI runtime hit-tests the window's top-right corner as caption buttons (minimize,
+        // maximize, close) on Windows, even under the system title bar: a click there never
+        // reaches the bar. The bridge's controls stay clear of it.
+        let right = egui::Rect::from_min_max(egui::pos2(center.right() + 16.0, rect.top()), rect.right_bottom() - egui::vec2(CAPTION_RESERVE, 0.0));
         let mut right_ui = ui.new_child(egui::UiBuilder::new().max_rect(right).layout(egui::Layout::right_to_left(egui::Align::Center)));
         let ui = &mut right_ui;
         if self.floor == Floor::Motion {

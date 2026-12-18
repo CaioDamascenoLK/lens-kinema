@@ -42,8 +42,12 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: windows-cargo-${{ hashFiles('Cargo.lock') }}
-          restore-keys: windows-cargo-
+          # One cache per commit: a key that already exists is never saved again, so a key from the
+          # lock file alone kept restoring the first cache forever. The newest earlier one is restored.
+          key: windows-cargo-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            windows-cargo-${{ hashFiles('Cargo.lock') }}-
+            windows-cargo-
 
       - name: Let Cargo reuse the cache (only changed files look new)
         shell: bash
