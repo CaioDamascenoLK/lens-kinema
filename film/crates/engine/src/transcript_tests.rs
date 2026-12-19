@@ -949,3 +949,46 @@ impl MediaSource for UnsupportedVideoWithAudio {
         self.inner.audio(start, frames, sample_rate)
     }
 }
+
+/// Auto Captions (Legendar automaticamente): one command transcribes and lays the words out as
+/// captions, here (`wait`) or once the background job has stored the transcript.
+#[test]
+fn auto_captions_transcribe_then_make_a_caption_track() {
+    let (mut s, item, _) = session();
+    let r = s.execute("transcript.autoCaptions", json!({"items": [item.0], "captions": {"maxChars": 32}})).unwrap();
+    assert_eq!(r["captions"]["captions"], 2, "one caption per speaker, as Create Captions: {r}");
+    let q = s.active_sequence().unwrap();
+    assert_eq!(q.caption_tracks.len(), 1);
+    assert_eq!(q.caption_tracks[0].captions[0].text, "Hello um world.");
+    q.check().unwrap();
+
+    // in the background: nothing until the job finishes, then the track appears by itself
+    let (mut s, item, open) = gated_session();
+    let id = s.execute("transcript.autoCaptions", json!({"items": [item.0], "wait": false})).unwrap()["job"].as_u64().unwrap();
+    assert!(s.active_sequence().unwrap().caption_tracks.is_empty(), "no captions while it runs");
+    open.store(true, std::sync::atomic::Ordering::Release);
+    finish_job(&mut s, id);
+    let q = s.active_sequence().unwrap();
+    assert_eq!(q.caption_tracks.len(), 1, "the captions arrive with the transcript");
+    assert!(!q.caption_tracks[0].captions.is_empty());
+
+    // `transcript.generate` with `"captions": true` is the same request
+    let (mut s, item, _) = session();
+    let r = s.execute("transcript.generate", json!({"items": [item.0], "captions": true})).unwrap();
+    assert!(r["captions"]["track"].is_u64(), "{r}");
+    // and without it, Transcribe makes no captions, as before
+    let (mut s, item, _) = session();
+    let r = s.execute("transcript.generate", json!({"items": [item.0]})).unwrap();
+    assert!(r.get("captions").is_none());
+    assert!(s.active_sequence().unwrap().caption_tracks.is_empty());
+}
+
+/// The interface asks to download the speech model first; the transcription it runs afterwards
+/// still makes the captions.
+#[test]
+fn auto_captions_keep_the_captions_request_across_the_model_download() {
+    let (s, item, _) = session();
+    let (cmd, p) = crate::transcript::pinned_transcription(&s, "transcript.autoCaptions", &json!({"items": [item.0]})).unwrap();
+    assert_eq!(cmd, "transcript.generate");
+    assert!(p["captions"].is_object(), "{p}");
+}

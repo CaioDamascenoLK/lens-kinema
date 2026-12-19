@@ -844,6 +844,8 @@ fn generate(s: &mut Session, p: &Value) -> Result<Value> {
     let available = available_memory(s);
     crate::transcript_long::cleanup_old();
     let merge = bool_p(p, "merge").unwrap_or(false);
+    // Auto Captions: once the transcript is stored, make a caption track from it
+    let captions = captions_request(p);
     let items = span_targets(s, p, span);
     if items.is_empty() {
         return Err(bad("transcript.generate", "nothing to transcribe (pass `items`, select clips, or open a sequence with audio)"));
@@ -933,7 +935,11 @@ fn generate(s: &mut Session, p: &Value) -> Result<Value> {
     if work.is_empty() {
         let items = report(&done);
         apply_transcripts(s, done, &done_bases)?;
-        return Ok(json!({"items": items, "skipped": skipped, "cached": cached, "errors": unreadable}));
+        let mut out = json!({"items": items, "skipped": skipped, "cached": cached, "errors": unreadable});
+        if let Some(rules) = &captions {
+            out["captions"] = create_captions(s, rules)?;
+        }
+        return Ok(out);
     }
     // the model is checked (not loaded) only when something needs recognising
     let t = transcriber(s, &model)?;
@@ -960,7 +966,11 @@ fn generate(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let items = report(&done);
         apply_transcripts(s, done, &done_bases)?;
-        return Ok(json!({"items": items, "skipped": skipped, "cached": cached, "errors": unreadable}));
+        let mut out = json!({"items": items, "skipped": skipped, "cached": cached, "errors": unreadable});
+        if let Some(rules) = &captions {
+            out["captions"] = create_captions(s, rules)?;
+        }
+        return Ok(out);
     }
     // in the background (the app): progress and Cancel; `poll` stores the result
     let label = format!("Transcribe ({} clip{})", work.len(), if work.len() == 1 { "" } else { "s" });
@@ -971,7 +981,7 @@ fn generate(s: &mut Session, p: &Value) -> Result<Value> {
     let id = job.id;
     let reused = !done.is_empty();
     let stage = Arc::new(std::sync::Mutex::new(None));
-    s.transcribe_jobs.push(PendingTranscribe { stage: stage.clone(), job: id, epoch: s.document_epoch, results, bases: done_bases, cached: done, cache, keys });
+    s.transcribe_jobs.push(PendingTranscribe { stage: stage.clone(), job: id, epoch: s.document_epoch, results, bases: done_bases, cached: done, cache, keys, captions });
     crate::narration::spawn(s, job, false, "filmcraft-transcribe", move || {
         let t0 = web_time::Instant::now();
         // the model loads here, in the job: a failure ends the job with its reason
@@ -1121,6 +1131,8 @@ pub struct PendingTranscribe {
     /// The media cache folder the recognised transcripts go to, and their keys.
     cache: Option<std::path::PathBuf>,
     keys: Vec<(ItemId, crate::transcript_cache::Key)>,
+    /// Auto Captions: the caption rules to make a track with once the transcript is stored.
+    captions: Option<Value>,
 }
 
 impl PendingTranscribe {
@@ -1252,15 +1264,30 @@ pub fn poll(s: &mut Session) {
         let mut done = pj.cached;
         done.extend(fresh);
         let total = done.len();
-        match apply_transcripts(s, done, &pj.bases) {
-            Ok(0) => {}
+        let stored = match apply_transcripts(s, done, &pj.bases) {
+            Ok(0) => true,
             Ok(n) => {
                 job_outcome(s, pj.job, &format!("stored for {} clip(s); {n} deleted or changed meanwhile were left as they are", total - n));
                 s.toast(format!("Transcribe: {n} clip(s) were deleted or changed meanwhile (new footage or another transcript) and were left as they are"));
+                n < total
             }
             Err(e) => {
                 job_outcome(s, pj.job, &format!("nothing was stored: {e}"));
                 s.error_toast("transcript.generate", format!("Transcribe: {e}"));
+                false
+            }
+        };
+        if stored && let Some(rules) = &pj.captions {
+            match create_captions(s, rules) {
+                Ok(r) => {
+                    let n = r["captions"].as_u64().unwrap_or(0);
+                    job_outcome(s, pj.job, &format!("{n} caption(s) created"));
+                    s.toast(format!("Auto Captions: {n} caption(s) created"));
+                }
+                Err(e) => {
+                    job_outcome(s, pj.job, &format!("no captions were created: {e}"));
+                    s.error_toast("transcript.autoCaptions", format!("Auto Captions: {e}"));
+                }
             }
         }
     }
@@ -1512,8 +1539,35 @@ fn remove_fillers(s: &mut Session, p: &Value) -> Result<Value> {
     remove_ranges(s, "Remove Filler Words", ranges)
 }
 
+/// `captions` of `transcript.generate` (Auto Captions): `true` for the default rules, an object of
+/// `transcript.createCaptions` parameters, or absent / `false` for none.
+fn captions_request(p: &Value) -> Option<Value> {
+    match p.get("captions") {
+        Some(Value::Bool(true)) => Some(json!({})),
+        Some(rules @ Value::Object(_)) => Some(rules.clone()),
+        _ => None,
+    }
+}
+
+/// `transcript.autoCaptions`: Transcribe, then Create Captions from the transcript once it is stored.
+fn auto_captions(s: &mut Session, p: &Value) -> Result<Value> {
+    generate(s, &with_captions(p))
+}
+
+/// `p` with a captions request (the default rules unless `p` names some).
+fn with_captions(p: &Value) -> Value {
+    let mut q = if p.is_object() { p.clone() } else { json!({}) };
+    if captions_request(&q).is_none() {
+        q["captions"] = json!({});
+    }
+    q
+}
+
 fn create_captions(s: &mut Session, p: &Value) -> Result<Value> {
     let words = sequence_words(s);
+    if words.is_empty() {
+        return Err(EngineError::Other("the sequence has no transcript to make captions from (no speech was recognised)".into()));
+    }
     let d = CaptionRules::default();
     let rules = CaptionRules {
         max_chars: u64_p(p, "maxChars").map(|n| n as usize).unwrap_or(d.max_chars),
@@ -1611,12 +1665,12 @@ pub fn model_leftovers(id: &str) -> Option<(u64, bool)> {
 /// None: the command is not a transcription, or there is nothing to transcribe.
 pub fn pinned_transcription(s: &Session, command: &str, p: &Value) -> Option<(String, Value)> {
     let params = match command {
-        "transcript.generate" => {
+        "transcript.generate" | "transcript.autoCaptions" => {
             let items: Vec<u64> = targets(s, p).into_iter().map(|i| i.0).collect();
             if items.is_empty() {
                 return None;
             }
-            let mut q = p.clone();
+            let mut q = if command == "transcript.autoCaptions" { with_captions(p) } else { p.clone() };
             if !q.is_object() {
                 q = json!({});
             }
@@ -1773,6 +1827,15 @@ pub fn commands() -> Vec<CommandSpec> {
             r#"{"items":[id]?,"model":"whisper-base"?,"language":"en|auto"?,"diarize":bool?,"maxSpeakers":n?,"channel":n|"mix"?,"range":{"start":tick,"end":tick}?,"inOut":bool?,"merge":bool?,"mode":"auto|whole|segmented"?,"partSeconds":0|600?,"wait":bool=true}"#,
             can_transcribe,
             generate,
+            true,
+        ),
+        spec(
+            "transcript.autoCaptions",
+            "Auto Captions",
+            &["Sequence", "Transcript"],
+            r#"{"items":[id]?,"model":"whisper-base"?,"language":"pt|auto"?,"captions":{"maxChars":n?,"lines":1|2?,"minSeconds":f?,"maxSeconds":f?,"gapFrames":n?,"format":str?,"name":str?}?,"wait":bool=true}"#,
+            can_transcribe,
+            auto_captions,
             true,
         ),
         spec(

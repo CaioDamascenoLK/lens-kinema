@@ -17,7 +17,9 @@ workspace = true
 [dependencies]
 craft = { workspace = true, features = ["ui-app", "dialogs", "gpu-startup", "platform-clipboard-system", "font-catalog"] }
 kinema-bridge = { workspace = true }
-kinema-film-engine = { workspace = true }
+# whisper: legenda automática / transcrição offline (Whisper na CPU, via candle).
+# speech-download: baixa o modelo de fala na primeira vez que usar (o app continua leve).
+kinema-film-engine = { workspace = true, features = ["whisper", "speech-download"] }
 kinema-film-gpu = { workspace = true }
 kinema-film-ui-egui = { workspace = true }
 kinema-fx-engine = { workspace = true }

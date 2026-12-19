@@ -520,7 +520,7 @@ pub(crate) fn state_of(app: &FilmcraftApp, id: &str) -> (bool, Option<bool>) {
         // imported onto Home), with the app's settings and help.
         _ if !app.project_open() && !runs_without_project(id) => false,
         // the one source the Text panel's action, the menu and the control channel read
-        "transcript.generate" => crate::panels::text::transcript::filmcraft_speech_available(app),
+        "transcript.generate" | "transcript.autoCaptions" => crate::panels::text::transcript::filmcraft_speech_available(app),
         // the clip the Color Grading panel shows, with its grade on: what Export .cube… exports
         "lumetri.exportCube" => crate::panels::lumetri::graded_clip(app).is_some(),
         "file.clearRecent" => !app.session.prefs.general.recent_projects.is_empty(),
@@ -649,7 +649,7 @@ fn route_script_transport(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str,
 /// The interface's Transcribe runs in the background, with progress and Cancel in the Transcript tab; agents and
 /// scripts (`engine.execute`) keep waiting for it unless they ask otherwise.
 fn in_background(id: &str, params: &mut Value) {
-    if id != "transcript.generate" || params.get("wait").is_some() {
+    if !matches!(id, "transcript.generate" | "transcript.autoCaptions") || params.get("wait").is_some() {
         return;
     }
     if params.is_null() {
