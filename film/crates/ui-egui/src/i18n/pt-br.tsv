@@ -1011,6 +1011,13 @@
 	Linear	Linear
 	Bezier	Bézier
 	Auto Bezier	Bézier automático
+	Easy Ease	Suavização fácil
+	Easy Ease In	Suavização fácil na entrada
+	Easy Ease Out	Suavização fácil na saída
+	Go to Previous Keyframe	Ir para o quadro-chave anterior
+	Go to Next Keyframe	Ir para o próximo quadro-chave
+	Select keyframes, or move the playhead to one, to ease them	Selecione quadros-chave, ou leve o cursor de reprodução até um, para suavizar
+	No more keyframes on the selected clip	Não há mais quadros-chave no clipe selecionado
 	Continuous Bezier	Bézier contínuo
 	Ease In	Suavizar entrada
 	Ease Out	Suavizar saída

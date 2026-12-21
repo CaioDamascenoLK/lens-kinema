@@ -23,6 +23,8 @@
 //! | `textPanel.*` | Text panel transcript: word / line / segment navigation and selection, Delete, Ripple Delete, Show Program Transcript | (Text) |
 //! | `mixer.showHideTracks` / `mixer.meterInputOnly` | Audio Track Mixer: Show/Hide Tracks / Meter Input(s) Only | Cmd+Alt+T / Ctrl+Shift+I (Audio Track Mixer) |
 //! | `graphics.beginTextEditing` | Begin Text Editing for a Graphic Layer | Cmd+Alt+' |
+//! | `effectControls.easyEase` / `…In` / `…Out` | After Effects' Easy Ease / In / Out | F9 / Shift+F9 / Cmd+Shift+F9 |
+//! | `effectControls.prevKeyframe` / `effectControls.nextKeyframe` | Go to Previous / Next Keyframe of the selected clip | Alt+J / Alt+L |
 //! | `help.filmcraftHelp` | Help (Premiere Help…) | F1 |
 //! | `app.quit` | Quit | Cmd+Q |
 
@@ -135,6 +137,11 @@ pub const COMMANDS: &[UiCommand] = &[
     uic!("mixer.showHideTracks", "Show/Hide Tracks…", [], None),
     uic!("mixer.meterInputOnly", "Meter Input(s) Only", [], None),
     uic!("graphics.beginTextEditing", "Begin Text Editing for a Graphic Layer", [], Some("Cmd+Alt+'")),
+    uic!("effectControls.easyEase", "Easy Ease", [], Some("F9")),
+    uic!("effectControls.easyEaseIn", "Easy Ease In", [], Some("Shift+F9")),
+    uic!("effectControls.easyEaseOut", "Easy Ease Out", [], Some("Cmd+Shift+F9")),
+    uic!("effectControls.prevKeyframe", "Go to Previous Keyframe", [], Some("Alt+J")),
+    uic!("effectControls.nextKeyframe", "Go to Next Keyframe", [], Some("Alt+L")),
     uic!("help.filmcraftHelp", "Lens Kinema Help…", ["Help"], Some("F1")),
     uic!("app.quit", "Quit Lens Kinema", [], Some("Cmd+Q")),
     // Last: on a key two commands share, the first one listed runs. A shortcut set saved while Ctrl+` was Toggle Full
@@ -194,6 +201,12 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
         "window.openSearch" => {
             app.show_panel(PanelKind::Project);
             Ok(focus_find_box(ctx, app.ui.mode, PanelKind::Project))
+        }
+        "effectControls.easyEase" => super::effect_controls::keys::easy_ease(app, "autoBezier"),
+        "effectControls.easyEaseIn" => super::effect_controls::keys::easy_ease(app, "easeIn"),
+        "effectControls.easyEaseOut" => super::effect_controls::keys::easy_ease(app, "easeOut"),
+        "effectControls.prevKeyframe" | "effectControls.nextKeyframe" => {
+            super::effect_controls::keys::go_to_key(app, id == "effectControls.nextKeyframe")
         }
         "panel.selectFindBox" => Ok(focus_find_box(ctx, app.ui.mode, app.ui.focused)),
         "window.workspace.learning" | "window.workspace.review" => {

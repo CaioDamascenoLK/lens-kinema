@@ -126,12 +126,17 @@ pub(crate) fn interpolate_many(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let keys: Vec<Key> = serde_json::from_value(Value::Array(raw.clone())).map_err(|_| bad(SET, "invalid keyframe reference"))?;
     let kind = crate::commands::interpolation_p(p);
+    // Easy Ease puts both handles back at its influence, whatever they were dragged to
+    let influence = p.get("influence").and_then(Value::as_f64).map(|v| v.clamp(0.01, 1.0));
     s.edit_sequence("Keyframe Interpolation", |sequence, _, _| {
         for key in &keys {
             let lane = (key.clip, key.effect, key.mask, key.param.clone());
             let param = param_mut(sequence, &lane, SET)?;
             let k = param.keyframes.iter_mut().find(|k| k.time == key.time).ok_or_else(|| bad(SET, "keyframe does not exist"))?;
             k.interp = kind;
+            if let Some(influence) = influence {
+                (k.in_influence, k.out_influence) = (influence, influence);
+            }
         }
         Ok(())
     })?;

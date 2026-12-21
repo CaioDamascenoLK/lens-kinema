@@ -323,6 +323,29 @@ fn fx_badge_ink(tokens: &craft::theme::Tokens, standard: bool, fill: craft::them
     ensure_contrast(ink, fill, text_contrast_min(contrast))
 }
 
+/// Half the width of a keyframe diamond on a clip.
+const KEY_RADIUS: f32 = 3.5;
+
+/// The x of each keyframe diamond of `it` on its clip, in order: every animated parameter of its effects and their masks,
+/// shown `offset` later, as the clip is while it is dragged. Keys trimmed off the clip or scrolled out of `visible` (an x
+/// range) have none, and keys within a point of each other share one, so a clip with thousands draws no more than fit.
+fn key_marks(it: &TrackItem, offset: Tick, axis: &Axis, visible: (f32, f32)) -> Vec<f32> {
+    let params = it.effects.iter().flat_map(|e| {
+        let masks = e.masks.iter().flat_map(|m| kinema_film_project::mask::MASK_PARAMS.into_iter().filter_map(|id| m.param(id)));
+        e.params.values().chain(masks)
+    });
+    let mut xs: Vec<f32> = params
+        .flat_map(|p| &p.keyframes)
+        .map(|k| crate::panels::effect_controls::timeline_time_of(it, k.time))
+        .filter(|t| it.start <= *t && *t <= it.end())
+        .map(|t| axis.x_of(t + offset))
+        .filter(|x| visible.0 - KEY_RADIUS <= *x && *x <= visible.1 + KEY_RADIUS)
+        .collect();
+    xs.sort_by(f32::total_cmp);
+    xs.dedup_by(|b, a| *b - *a < 1.0);
+    xs
+}
+
 /// Paints what a clip carries over the fill and name its lane draws: `face` is the lane's split of the body, `visible`
 /// the part of the body inside the lane and `info` the clip as the model lists it. The clip is read from the previewed
 /// item while a gesture changes it, so a waveform stays on its media.
@@ -394,6 +417,19 @@ pub(super) fn paint(app: &FilmcraftApp, cx: &ContentPainterCx<'_>, face: &ClipFa
                 paint_hatch(&cx.painter, er);
             }
         }
+        // The keyframes of a video clip, as diamonds along its bottom; an audio clip shows its own on the Volume line.
+        if tr.kind == TrackKind::Video
+            && w > 12.0
+            && body.height() > KEY_RADIUS * 4.0
+            && let Some(axis) = &axis
+        {
+            let y = body.max.y - KEY_RADIUS - 2.0;
+            let edge = Stroke::new(1.0, Color32::from_black_alpha(190));
+            for x in key_marks(it, info.range.start - it.start, axis, (visible.min.x, visible.max.x)) {
+                let r = KEY_RADIUS;
+                cx.data_shapes([Shape::convex_polygon(vec![pos2(x, y - r), pos2(x + r, y), pos2(x, y + r), pos2(x - r, y)], white, edge)]);
+            }
+        }
         // Show Duplicate Frame Markers: a stripe along the bottom under each repeated frame, in the colour of the
         // clip's master clip, kept inside the clip while a trim drag shortens it
         if let Some(axis) = &axis
@@ -409,6 +445,31 @@ pub(super) fn paint(app: &FilmcraftApp, cx: &ContentPainterCx<'_>, face: &ClipFa
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_clip_marks_the_keyframes_that_play_inside_it() {
+        let mut session = kinema_film_engine::Session::default();
+        session.execute("file.openDemoProject", json!({})).unwrap();
+        let mut it = session.active_sequence().unwrap().video_tracks[0].items[0].clone();
+        let sec = Tick::from_seconds_f64;
+        (it.speed, it.reverse, it.duration) = (1.0, false, sec(4.0));
+        for e in &mut it.effects {
+            e.params.values_mut().for_each(|p| p.keyframes.clear());
+        }
+        let body = Rect::from_min_max(pos2(100.0, 0.0), pos2(500.0, 40.0));
+        let axis = Axis::of(TimeRange::new(it.start, it.duration), body).unwrap();
+        assert!(key_marks(&it, Tick::ZERO, &axis, (0.0, 1000.0)).is_empty());
+        let (sin, motion) = (it.source_in, it.effect_mut("motion").unwrap());
+        // the last is trimmed off the clip's end
+        for s in [1.0, 2.0, 9.0] {
+            motion.param_mut("scale").unwrap().add_keyframe(sin + sec(s));
+        }
+        // at the same time as a Scale key: one diamond
+        motion.param_mut("rotation").unwrap().add_keyframe(sin + sec(2.0));
+        let near = |a: Vec<f32>, b: &[f32]| assert!(a.len() == b.len() && a.iter().zip(b).all(|(a, b)| (a - b).abs() < 0.1), "{a:?} {b:?}");
+        near(key_marks(&it, Tick::ZERO, &axis, (0.0, 1000.0)), &[200.0, 300.0]);
+        near(key_marks(&it, Tick::ZERO, &axis, (250.0, 1000.0)), &[300.0]);
+    }
+
     #[test]
     fn trim_head_reversed_in_only() {
         let mut session = kinema_film_engine::Session::default();

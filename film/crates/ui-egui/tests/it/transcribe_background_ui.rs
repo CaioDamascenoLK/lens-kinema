@@ -90,3 +90,29 @@ fn transcribing_runs_in_the_background_with_progress_and_cancel() {
     }
     assert!(!d.app().session.project.transcripts.is_empty(), "the finished run stores its transcript");
 }
+
+/// Legendar automaticamente in the Captions tab, where captions are looked for: one click transcribes, showing its
+/// progress, and the caption track appears when it ends.
+#[test]
+fn auto_captions_in_the_captions_tab_make_the_track_by_themselves() {
+    let mut d = Driver::open(demo_session(), builder().with_step_dt(1.0 / 60.0));
+    let release = Arc::new(AtomicBool::new(false));
+    d.app().session.transcriber = Some(Arc::new(Slow { release: release.clone() }));
+    d.ok("ui.panel.show", json!({"panel": "Text"}));
+    d.frames(3);
+    d.click("text.tab.Captions");
+    d.frames(3);
+    d.click("text.captions.autoCaptions");
+    d.frames(2);
+    assert!(d.has("text.transcribing.progress"), "its progress shows");
+    release.store(true, Ordering::Relaxed);
+    for _ in 0..400 {
+        d.frames(1);
+        if d.app().session.active_sequence().is_some_and(|q| !q.caption_tracks.is_empty()) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    let q = d.app().session.active_sequence().unwrap();
+    assert!(q.caption_tracks.first().is_some_and(|t| !t.captions.is_empty()), "the captions are on the timeline");
+}

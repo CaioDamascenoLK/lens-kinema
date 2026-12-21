@@ -69,7 +69,14 @@ fn show_tab(app: &mut FilmcraftApp) {
 /// model: asks to download it first. From `engine.execute` the command goes on to the engine, which says the model is
 /// missing.
 pub(crate) fn route(app: &mut FilmcraftApp, id: &str, params: &Value, menu: bool) -> Option<Result<Value, String>> {
-    if !menu || !matches!(id, "transcript.generate" | "transcript.autoCaptions") || !request(app, id, params.clone()) {
+    if !menu || !matches!(id, "transcript.generate" | "transcript.autoCaptions") {
+        return None;
+    }
+    if !request(app, id, params.clone()) {
+        // Auto Captions starts from the Captions tab too: show the tab its progress and Cancel are in
+        if id == "transcript.autoCaptions" {
+            show_tab(app);
+        }
         return None;
     }
     let model = app.ui.speech_download.as_ref().map(|d| d.model.clone());

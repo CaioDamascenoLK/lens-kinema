@@ -1,0 +1,67 @@
+name: Testes
+
+# Runs the tests of the parts that change most, apart from the Windows build, so neither waits for the other.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  edicao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: System libraries
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libgtk-3-dev mesa-vulkan-drivers
+
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Cargo cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: linux-testes-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            linux-testes-${{ hashFiles('Cargo.lock') }}-
+
+      - name: Let Cargo reuse the cache (only changed files look new)
+        run: python3 .github/scripts/cache_dates.py restore
+
+      - name: Editing engine
+        run: cargo test -p kinema-film-engine --features whisper,speech-download --locked --lib -- transcript keyframe keyboard shortcut masks follow
+
+      - name: Edit floor, unit tests
+        if: ${{ !cancelled() }}
+        run: cargo test -p kinema-film-ui-egui --locked --lib -- i18n key clips menus
+
+      - name: Edit floor, the interface driven by a robot
+        if: ${{ !cancelled() }}
+        run: cargo test -p kinema-film-ui-egui --locked --test it -- keyframes_ui keyboard_ui marker_color_keys menus_ui transcribe_background_ui text_empty_state_ui speech_model_ui transcript_ui follow
+
+      - name: Record which commit the cache was built from
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/cache_dates.py record

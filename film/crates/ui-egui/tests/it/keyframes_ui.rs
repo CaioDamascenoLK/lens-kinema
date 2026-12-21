@@ -819,3 +819,45 @@ fn a_zoom_belongs_to_its_clip() {
     d.exec("timeline.select", json!({"clips": [clip.id]}));
     assert!(d.zoomed().1 < 0.6, "the first clip keeps its zoom: {:?}", d.zoomed());
 }
+
+/// After Effects' keys in the Edit workspace: F9 eases the selected keyframes, or with none selected the one under the
+/// playhead, and Alt+J / Alt+L step from keyframe to keyframe.
+#[test]
+fn easy_ease_and_keyframe_steps_from_the_keyboard() {
+    let (mut d, clip) = Driver::demo();
+    let (_, first) = three_keyframes_first_easing_in(&mut d, &clip);
+    let interps = |d: &mut Driver| d.parameter(&clip, "motion", "scale").keyframes.iter().map(|k| k.interp).collect::<Vec<_>>();
+    use kinema_film_project::Interpolation::{AutoBezier, EaseIn, EaseOut, Linear};
+    assert_eq!(interps(&mut d), [EaseIn, Linear]);
+
+    // nothing selected, the playhead on the second Scale key
+    d.exec("effects.setKeyframe", json!({"clip": clip.id, "effect": "motion", "param": "scale", "mediaTime": first, "outInfluence": 0.9}));
+    d.ok("ui.key", json!({"key": "F9"}));
+    d.frames(2);
+    assert_eq!(interps(&mut d), [EaseIn, AutoBezier], "only the key under the playhead");
+
+    // back to the first one, which stands with a Position key
+    let there = d.harness.state().session.playhead();
+    d.ok("ui.key", json!({"key": "Alt+J"}));
+    d.frames(2);
+    let back = d.harness.state().session.playhead();
+    assert!(back < there, "{back:?} {there:?}");
+    d.ok("ui.key", json!({"key": "Alt+L"}));
+    d.frames(2);
+    assert_eq!(d.harness.state().session.playhead(), there);
+
+    // the whole selection, in one undo step, with the handles back at a third
+    d.ok("ui.set", json!({"focused": "EffectControls"}));
+    d.ok("ui.key", json!({"key": "Cmd+A"}));
+    d.frames(2);
+    let undo = d.undo_len();
+    d.ok("ui.key", json!({"key": "F9"}));
+    d.frames(2);
+    assert_eq!(interps(&mut d), [AutoBezier, AutoBezier]);
+    assert_eq!(d.parameter(&clip, "motion", "position").keyframes[0].interp, AutoBezier);
+    assert!((d.parameter(&clip, "motion", "scale").keyframes[0].out_influence - 1.0 / 3.0).abs() < 1e-9);
+    assert_eq!(d.undo_len(), undo + 1);
+    d.ok("ui.key", json!({"key": "Cmd+Shift+F9"}));
+    d.frames(2);
+    assert_eq!(interps(&mut d), [EaseOut, EaseOut]);
+}

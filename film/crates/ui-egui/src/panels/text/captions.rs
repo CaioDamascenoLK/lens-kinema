@@ -66,6 +66,8 @@ pub(super) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
         let notice = crate::panels::empty_state(tl!("Create a caption track or import a caption file."))
             .icon(NoticeIcon::Custom(IconSpec::svg(IconId::new("captions"))))
             .title(tl!("Add captions"))
+            // first, so it is the large one: most captions start from the speech already in the sequence
+            .action(NoticeAction::command("transcript.autoCaptions").part("autoCaptions"))
             .action(NoticeAction::command("captions.newTrack").part("newTrack"))
             .action(NoticeAction::command("captions.import").part("import"))
             .automation_key("text.captions");

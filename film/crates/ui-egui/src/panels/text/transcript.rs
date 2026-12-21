@@ -114,6 +114,7 @@ pub(super) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: egui::Rect) 
             .icon(NoticeIcon::Custom(IconSpec::svg(IconId::new("captions"))))
             .title(tl!("Transcribe sequence"))
             .action(NoticeAction::command("transcript.generate").part("generate"))
+            .action(NoticeAction::command("transcript.autoCaptions").part("autoCaptions"))
             .automation_key("text.transcript");
         crate::panels::show_feature_empty_state(notice, &mut child);
         return;

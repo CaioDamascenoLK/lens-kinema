@@ -186,6 +186,65 @@ pub(crate) fn delete_selection(app: &mut FilmcraftApp) {
     }
 }
 
+/// The influence of both handles of an eased key, After Effects' Easy Ease.
+const EASY_EASE_INFLUENCE: f64 = 1.0 / 3.0;
+
+/// Every editable keyframe that plays inside the selected clips, with the timeline time it plays at.
+fn playing_keys(app: &FilmcraftApp) -> Vec<(KeyframeRef, Tick)> {
+    let ph = app.session.playhead();
+    let mut out = Vec::new();
+    for (clip, it, _) in super::selected_clips(app) {
+        for (effect, e) in it.effects.iter().enumerate() {
+            let masks = e.masks.iter().enumerate().flat_map(|(m, mask)| {
+                kinema_film_project::mask::MASK_PARAMS.into_iter().filter_map(move |id| mask.param(id).map(|p| (id, Some(m), p)))
+            });
+            for (param, mask, p) in e.params.iter().map(|(id, p)| (id.as_str(), None, p)).chain(masks) {
+                for key in &p.keyframes {
+                    let r = KeyframeRef { clip: clip.0, effect, param: param.to_owned(), mask, time: key.time };
+                    let at = super::timeline_time_of(&it, key.time);
+                    if it.start <= at && at <= it.end() && !keyframe_disabled(&it, &r, ph) {
+                        out.push((r, at));
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Half a frame: keys closer than this to the playhead are at it.
+fn half_frame(app: &FilmcraftApp) -> Tick {
+    Tick(app.session.sequence_rate().frame_duration().0 / 2)
+}
+
+/// Easy Ease, Easy Ease In and Easy Ease Out (`interpolation` `autoBezier`, `easeIn`, `easeOut`): eases the selected
+/// keyframes, or with none selected those under the playhead on the selected clips, in one undo step.
+pub(crate) fn easy_ease(app: &mut FilmcraftApp, interpolation: &str) -> Result<serde_json::Value, String> {
+    let clips: Vec<_> = super::selected_clips(app).iter().map(|(clip, _, _)| *clip).collect();
+    prune(app, &clips);
+    let mut keys = app.ui.keyframe_selection.clone();
+    if keys.is_empty() {
+        let (ph, near) = (app.session.playhead(), half_frame(app));
+        keys = playing_keys(app).into_iter().filter(|(_, at)| (*at - ph).abs() <= near).map(|(k, _)| k).collect();
+    }
+    if keys.is_empty() {
+        return Err(tl!("Select keyframes, or move the playhead to one, to ease them").into());
+    }
+    app.session
+        .execute("effects.setInterpolation", json!({"keyframes": keys, "interpolation": interpolation, "influence": EASY_EASE_INFLUENCE}))
+        .map_err(|e| e.to_string())?;
+    Ok(json!({"eased": keys.len()}))
+}
+
+/// Moves the playhead to the next or previous keyframe of any parameter of the selected clips.
+pub(crate) fn go_to_key(app: &mut FilmcraftApp, next: bool) -> Result<serde_json::Value, String> {
+    let (ph, near) = (app.session.playhead(), half_frame(app));
+    let times = playing_keys(app).into_iter().map(|(_, at)| at);
+    let to = if next { times.filter(|t| *t > ph + near).min() } else { times.filter(|t| *t < ph - near).max() };
+    let Some(to) = to else { return Err(tl!("No more keyframes on the selected clip").into()) };
+    app.session.execute("playhead.set", json!({"time": to.0})).map_err(|e| e.to_string())
+}
+
 /// Applies only the key events reported by this pass. When `copy` (Alt held for the
 /// drag) a commit duplicates the selected keys instead of moving them, as in Premiere's
 /// Effect Controls: originals stay, the drop creates copies, one undo step selects the copies.
@@ -266,6 +325,14 @@ pub(crate) fn key_menu(app: &mut FilmcraftApp, ui: &mut egui::Ui, opener: &egui:
             app.ui.status = e.to_string();
         }
         Divider::horizontal().show(ui);
+        // As in After Effects: the curve and both handles in one step
+        if MenuItem::new(tl!("Easy Ease")).automation_key("effectControls.keyframeMenu.easyEase").show(ui).ran {
+            let keys = selected.get("keyframes").cloned().unwrap_or_else(|| json!([target]));
+            let p = json!({"keyframes": keys, "interpolation": "autoBezier", "influence": EASY_EASE_INFLUENCE});
+            if let Err(e) = app.session.execute("effects.setInterpolation", p) {
+                app.ui.status = e.to_string();
+            }
+        }
         for (label, name, interpolation) in [
             (tl!("Linear"), "linear", Interpolation::Linear),
             (tl!("Bezier"), "bezier", Interpolation::Bezier),
