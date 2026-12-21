@@ -123,6 +123,7 @@
 	Duplicate	Duplicar
 	Dynamic Audio Waveforms	Formas de onda de áudio dinâmicas
 	Edit	Editar
+	Create	Criar
 	Edit Offline…	Editar offline…
 	Edit Original	Editar original
 	Edit Subclip…	Editar subclipe…
@@ -1012,6 +1013,15 @@
 	Bezier	Bézier
 	Auto Bezier	Bézier automático
 	Easy Ease	Suavização fácil
+	Follow with Camera…	Seguir com a câmera…
+	Follow with Camera	Seguir com a câmera
+	Follow	Seguir
+	Face, hand or object	Rosto, mão ou objeto
+	Mouse pointer	Cursor do mouse
+	Select a video clip to follow something in it	Selecione um clipe de vídeo para seguir algo nele
+	Click what the camera should follow in the Program monitor. Esc cancels.	Clique no monitor Programa no que a câmera deve seguir. Esc cancela.
+	Click on the clip's picture	Clique na imagem do clipe
+	Looking for the target in the next frames…	Procurando o alvo nos próximos quadros…
 	Easy Ease In	Suavização fácil na entrada
 	Easy Ease Out	Suavização fácil na saída
 	Go to Previous Keyframe	Ir para o quadro-chave anterior

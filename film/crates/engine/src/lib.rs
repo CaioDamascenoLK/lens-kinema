@@ -34,6 +34,7 @@ pub mod marker_color_commands;
 mod marker_edit;
 mod marker_export;
 mod marker_find;
+pub mod follow;
 pub mod masks;
 pub mod media_browser;
 pub mod media_pool;
@@ -723,6 +724,8 @@ pub struct Session {
     pub media_jobs: Vec<proxies::PendingJob>,
     /// Mask tracking jobs whose keyframes are still being written.
     pub mask_jobs: Vec<masks::PendingTrack>,
+    /// Searches for the target the camera will follow (`clip.follow`).
+    pub follow_jobs: Vec<follow::PendingFollow>,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Warp Stabilizer analyses still running (the effect's Stabilize button).
@@ -911,6 +914,7 @@ impl Session {
             offline: Default::default(),
             media_jobs: Vec::new(),
             mask_jobs: Vec::new(),
+            follow_jobs: Vec::new(),
             scene_jobs: Vec::new(),
             stabilizer_jobs: Vec::new(),
             pending_reads: Default::default(),
@@ -1020,6 +1024,7 @@ impl Session {
     pub fn poll_persistence(&mut self) {
         proxies::poll(self);
         masks::poll(self);
+        follow::poll(self);
         scene_detect::poll(self);
         stabilizer::poll(self);
         self.poll_reads();
@@ -1138,6 +1143,9 @@ impl Session {
         // `poll_persistence`: apply background mask tracking before each command (#3302)
         if self.exec_depth == 0 && !self.mask_jobs.is_empty() {
             masks::poll(self);
+        }
+        if self.exec_depth == 0 && !self.follow_jobs.is_empty() {
+            follow::poll(self);
         }
         // Likewise, a finished Warp Stabilizer analysis is saved into the project before the
         // next headless command (e.g. `jobs.list`, then `file.save`), not only on a UI frame.

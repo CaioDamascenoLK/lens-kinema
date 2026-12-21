@@ -266,6 +266,7 @@ pub(crate) const CLIP_MENU: &[&[(&str, &str)]] = &[
         ("Reveal Nested Sequence", "sequence.revealNested"),
         ("Multi-Camera", "clip.multicam"),
     ],
+    &[("Follow with Camera…", "clip.followCamera")],
     &[("Label", "edit.label")],
     &[("Add Marker", "markers.add")],
     &[("Speed/Duration…", "clip.speedDuration"), ("Scene Edit Detection…", "clip.sceneEditDetection")],
@@ -301,7 +302,8 @@ fn clip_nodes(app: &FilmcraftApp, clip: Option<ClipId>) -> Vec<Node> {
                     "clip.multicam" => multicam_nodes(app, label, &picked),
                     _ => {
                         let key = format!("timeline.clipMenu.{cmd}");
-                        let enabled = any && app.session.is_enabled(cmd);
+                        // an interface command: the engine knows its `clip.follow`
+                        let enabled = any && app.session.is_enabled(if cmd == "clip.followCamera" { "clip.follow" } else { cmd });
                         let item = match cmd {
                             "clip.enable" => plain(cmd, label, key).check(all_enabled),
                             // One command links and unlinks, and leaves the right-clicked clip selected after an Unlink.

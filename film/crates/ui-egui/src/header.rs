@@ -117,7 +117,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                         let label = match mode {
                             Mode::Home => tl!("Home"),
                             Mode::Import => tl!("Import"),
-                            Mode::Edit => tl!("Edit"),
+                            Mode::Edit => tl!("Create"),
                             Mode::Export => tl!("Export"),
                         };
                         let tab = Tab::new(label.to_string()).text_role(TypeRole::BodyLarge).automation_key(format!("header.mode.{}", mode_key(mode)));

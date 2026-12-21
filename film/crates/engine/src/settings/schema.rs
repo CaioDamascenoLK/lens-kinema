@@ -773,6 +773,16 @@ pub fn migrate(v: &mut Value) {
         }
         m.insert("version".into(), json!(3));
     }
+    if ver < 4 {
+        // Transcription was in English by default, and every file holds every setting: Portuguese speech came out
+        // translated. An "English" from then says nothing about what its user chose, so it takes the new default once.
+        if let Some(speech) = m.get_mut("mediaAnalysis").and_then(Value::as_object_mut)
+            && speech.get("defaultLanguage").and_then(Value::as_str) == Some("en")
+        {
+            speech.remove("defaultLanguage");
+        }
+        m.insert("version".into(), json!(4));
+    }
     // Files from before appearance modes had one Color Theme: keep showing it, as a fixed Dark or
     // Light mode, instead of switching established users to another theme or to Auto.
     if let Some(a) = m.get_mut("appearance").and_then(Value::as_object_mut)

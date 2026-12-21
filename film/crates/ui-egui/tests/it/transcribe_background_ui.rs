@@ -12,7 +12,7 @@ use serde_json::json;
 
 driver!(Driver);
 
-/// A recogniser that works until `release` is set (or it is cancelled), then returns one word.
+/// A recogniser that works until `release` is set (or it is cancelled), then returns its words.
 struct Slow {
     release: Arc<AtomicBool>,
 }
@@ -28,11 +28,11 @@ impl Transcriber for Slow {
             }
             if self.release.load(Ordering::Relaxed) {
                 let mut t = Saved { language: "en".into(), ..Default::default() };
-                t.words.push(kinema_film_engine::project::Word::new(
-                    "Hello",
-                    kinema_film_engine::time::Tick::ZERO,
-                    kinema_film_engine::time::Tick::from_seconds_f64(0.5),
-                ));
+                // a word every second: the clips on the timeline start inside their media, not at its first word
+                for i in 0..30 {
+                    let at = |x: f64| kinema_film_engine::time::Tick::from_seconds_f64(f64::from(i) + x);
+                    t.words.push(kinema_film_engine::project::Word::new("Hello", at(0.0), at(0.5)));
+                }
                 return Ok(kinema_film_engine::transcript::to_asr(t));
             }
             std::thread::sleep(std::time::Duration::from_millis(5));
@@ -113,6 +113,6 @@ fn auto_captions_in_the_captions_tab_make_the_track_by_themselves() {
         }
         std::thread::sleep(std::time::Duration::from_millis(5));
     }
-    let q = d.app().session.active_sequence().unwrap();
-    assert!(q.caption_tracks.first().is_some_and(|t| !t.captions.is_empty()), "the captions are on the timeline");
+    let made = d.app().session.active_sequence().unwrap().caption_tracks.first().is_some_and(|t| !t.captions.is_empty());
+    assert!(made, "the captions are on the timeline: {:?}", d.app().session.jobs.last().map(kinema_film_engine::Job::to_json));
 }

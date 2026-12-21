@@ -288,6 +288,8 @@ pub struct FilmcraftApp {
     pub(crate) mask_pen: Option<panels::masks::MaskPen>,
     /// The armed eyedropper.
     pub(crate) eyedropper: panels::eyedropper::EyedropperSession,
+    /// The click Follow with Camera waits for.
+    pub(crate) follow: panels::follow::FollowSession,
     /// The graphics tools' state.
     pub(crate) graphics_tools: panels::graphics::GraphicsTools,
     /// The suite's theme store.

@@ -1475,3 +1475,19 @@ fn a_failed_agent_settings_save_changes_nothing() {
     assert!(s.set_agent_settings(mine).is_err());
     assert_eq!(s.prefs.integrations, before);
 }
+
+/// English was the first version's default transcription language and is in every file it saved: it becomes the
+/// Portuguese default once, and an English chosen since then stays.
+#[test]
+fn an_old_default_english_transcription_language_becomes_portuguese_once() {
+    let language = |version: u32, language: &str| {
+        let mut v = json!({"version": version, "mediaAnalysis": {"defaultLanguage": language, "autoTranscribe": true}});
+        settings::migrate(&mut v);
+        let speech: settings::MediaAnalysisPrefs = serde_json::from_value(v["mediaAnalysis"].clone()).unwrap();
+        assert!(speech.auto_transcribe, "the other settings stay");
+        speech.default_language
+    };
+    assert_eq!(language(3, "en"), "pt");
+    assert_eq!(language(3, "es"), "es");
+    assert_eq!(language(4, "en"), "en");
+}

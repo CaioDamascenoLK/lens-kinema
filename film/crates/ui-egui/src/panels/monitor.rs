@@ -291,8 +291,14 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
     if which == Which::Program && !reference && app.eyedropper.focus {
         canvas = canvas.request_focus(FocusRequest::Take);
     }
-    let armed = which == Which::Program && !reference && !cinema && app.ui.eyedropper.is_some();
-    if armed {
+    let picking = which == Which::Program && !reference && !cinema && app.ui.eyedropper.is_some();
+    // Follow with Camera waits for a click on its target
+    let aiming = which == Which::Program && !reference && !cinema && !picking && crate::panels::follow::armed(app);
+    if aiming && crate::panels::follow::wants_focus(app) {
+        canvas = canvas.request_focus(FocusRequest::Take);
+    }
+    let armed = picking || aiming;
+    if picking {
         crate::panels::eyedropper::prepare(app);
     }
     if which == Which::Source && !reference && !cinema {
@@ -331,8 +337,12 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
                                 point.x >= 0.0 && point.y >= 0.0 && point.x < doc.x1 && point.y < doc.y1
                             }));
                     }
-                    if armed {
+                    if picking {
                         if let Some(tool) = crate::panels::eyedropper::tool(app) {
+                            hosted = Some(ToolHost::new().run(ui, &pass, tool));
+                        }
+                    } else if aiming {
+                        if let Some(tool) = crate::panels::follow::tool(app) {
                             hosted = Some(ToolHost::new().run(ui, &pass, tool));
                         }
                     } else if which == Which::Program && app.mask_pen.is_some() {
@@ -444,9 +454,12 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
             saved.pan = [pan.x, pan.y];
         }
     }
-    if armed {
+    if picking {
         app.eyedropper.focus = false;
         crate::panels::eyedropper::finish(app);
+    }
+    if aiming {
+        crate::panels::follow::finish(app);
     }
 }
 

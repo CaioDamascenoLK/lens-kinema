@@ -23,6 +23,7 @@
 //! | `textPanel.*` | Text panel transcript: word / line / segment navigation and selection, Delete, Ripple Delete, Show Program Transcript | (Text) |
 //! | `mixer.showHideTracks` / `mixer.meterInputOnly` | Audio Track Mixer: Show/Hide Tracks / Meter Input(s) Only | Cmd+Alt+T / Ctrl+Shift+I (Audio Track Mixer) |
 //! | `graphics.beginTextEditing` | Begin Text Editing for a Graphic Layer | Cmd+Alt+' |
+//! | `clip.followCamera` | Follow with Camera… (zooms in on what is clicked and keeps it in the frame) | |
 //! | `effectControls.easyEase` / `…In` / `…Out` | After Effects' Easy Ease / In / Out | F9 / Shift+F9 / Cmd+Shift+F9 |
 //! | `effectControls.prevKeyframe` / `effectControls.nextKeyframe` | Go to Previous / Next Keyframe of the selected clip | Alt+J / Alt+L |
 //! | `help.filmcraftHelp` | Help (Premiere Help…) | F1 |
@@ -137,6 +138,7 @@ pub const COMMANDS: &[UiCommand] = &[
     uic!("mixer.showHideTracks", "Show/Hide Tracks…", [], None),
     uic!("mixer.meterInputOnly", "Meter Input(s) Only", [], None),
     uic!("graphics.beginTextEditing", "Begin Text Editing for a Graphic Layer", [], Some("Cmd+Alt+'")),
+    uic!("clip.followCamera", "Follow with Camera…", ["Clip"], None),
     uic!("effectControls.easyEase", "Easy Ease", [], Some("F9")),
     uic!("effectControls.easyEaseIn", "Easy Ease In", [], Some("Shift+F9")),
     uic!("effectControls.easyEaseOut", "Easy Ease Out", [], Some("Cmd+Shift+F9")),
@@ -202,6 +204,7 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
             app.show_panel(PanelKind::Project);
             Ok(focus_find_box(ctx, app.ui.mode, PanelKind::Project))
         }
+        "clip.followCamera" => super::follow::open(app, ctx, params),
         "effectControls.easyEase" => super::effect_controls::keys::easy_ease(app, "autoBezier"),
         "effectControls.easyEaseIn" => super::effect_controls::keys::easy_ease(app, "easeIn"),
         "effectControls.easyEaseOut" => super::effect_controls::keys::easy_ease(app, "easeOut"),

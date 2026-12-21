@@ -224,14 +224,24 @@ impl kinema_film_media::MediaSource for Moving {
 }
 
 fn tracking_session() -> (Session, ClipId) {
+    session_with(320, 240, 48, |info| std::sync::Arc::new(Moving { info }))
+}
+
+/// A sequence of one clip of `source`, `w` by `h` pixels and `frames` long at 24 fps.
+pub(crate) fn session_with(
+    w: u32,
+    h: u32,
+    frames: i64,
+    source: impl FnOnce(kinema_film_media::MediaInfo) -> kinema_film_media::SharedSource,
+) -> (Session, ClipId) {
     use kinema_film_media::MediaSource;
     let rate = kinema_film_time::FrameRate::FPS_24;
     let g = kinema_film_media::generators::GeneratorSource::new(
         kinema_film_media::Generator::ColorMatte { color: [0.5, 0.5, 0.5, 1.0] },
-        320,
-        240,
+        w,
+        h,
         rate,
-        rate.tick_of(48),
+        rate.tick_of(frames),
     );
     let info = g.info().clone();
     let mut p = kinema_film_project::Project::new("track");
@@ -253,15 +263,15 @@ fn tracking_session() -> (Session, ClipId) {
         })),
         None,
     );
-    let seq = p.new_sequence("s", kinema_film_project::SequenceSettings { width: 320, height: 240, frame_rate: rate, ..Default::default() }, 1, 0, None);
+    let seq = p.new_sequence("s", kinema_film_project::SequenceSettings { width: w, height: h, frame_rate: rate, ..Default::default() }, 1, 0, None);
     let ti =
-        p.make_track_item(item, kinema_film_project::TrackKind::Video, Tick::ZERO, kinema_film_time::TimeRange::new(Tick::ZERO, rate.tick_of(48)), rate).unwrap();
+        p.make_track_item(item, kinema_film_project::TrackKind::Video, Tick::ZERO, kinema_film_time::TimeRange::new(Tick::ZERO, rate.tick_of(frames)), rate).unwrap();
     let clip = ti.id;
     p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
     let mut s = Session { project: std::sync::Arc::new(p), ..Default::default() };
     s.state.active_sequence = Some(seq);
     s.state.selection = vec![clip];
-    s.media.insert(item, std::sync::Arc::new(Moving { info }));
+    s.media.insert(item, source(info));
     (s, clip)
 }
 

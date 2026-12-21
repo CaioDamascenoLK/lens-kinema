@@ -80,6 +80,7 @@ impl FilmcraftApp {
             forms: Default::default(),
             mask_pen: None,
             eyedropper: Default::default(),
+            follow: Default::default(),
             graphics_tools: Default::default(),
             theme,
             catalog_cache: None,
