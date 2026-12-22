@@ -136,6 +136,7 @@ pub fn status_line(ui: &mut Ui, text: &str, color: Color32) {
     ui.horizontal(|ui| {
         let (dot, _) = ui.allocate_exact_size(vec2(10.0, 10.0), Sense::hover());
         ui.painter().circle_filled(dot.center(), 4.0, color);
-        ui.label(egui::RichText::new(text).size(12.0).color(LABEL_DIM));
+        // cut short, never over the tabs: the whole text is in the tooltip
+        ui.add(egui::Label::new(egui::RichText::new(text).size(12.0).color(LABEL_DIM)).truncate());
     });
 }

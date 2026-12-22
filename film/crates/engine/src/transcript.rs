@@ -1581,6 +1581,20 @@ fn create_captions(s: &mut Session, p: &Value) -> Result<Value> {
     let format = str_p(p, "format").and_then(CaptionFormat::from_name).unwrap_or_default();
     let name = str_p(p, "name").unwrap_or("Transcript").to_string();
     let n = blocks.len();
+    // Making them again, in the track they are in: it keeps its name, its look and its place. A track deleted while the
+    // speech was recognised gets a new one.
+    let again = u64_p(p, "track").map(TrackId).filter(|id| s.active_sequence().is_some_and(|q| q.caption_tracks.iter().any(|t| t.id == *id)));
+    if let Some(tid) = again {
+        s.edit_sequence("Redo Captions", |q, ctx, st| {
+            let made = tx::blocks_to_captions(&blocks, &words, ctx);
+            if let Some(t) = q.caption_tracks.iter_mut().find(|t| t.id == tid) {
+                t.captions = made;
+            }
+            st.caption_selection.clear();
+            Ok(())
+        })?;
+        return Ok(json!({"track": tid.0, "captions": n}));
+    }
     let tid = s.edit_sequence("Create Captions", |q, ctx, st| {
         let tid = TrackId(ctx.alloc());
         let mut t = CaptionTrack::new(tid, name, format);
@@ -1833,7 +1847,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "transcript.autoCaptions",
             "Auto Captions",
             &["Sequence", "Transcript"],
-            r#"{"items":[id]?,"model":"whisper-base"?,"language":"pt|auto"?,"captions":{"maxChars":n?,"lines":1|2?,"minSeconds":f?,"maxSeconds":f?,"gapFrames":n?,"format":str?,"name":str?}?,"wait":bool=true}"#,
+            r#"{"items":[id]?,"model":"whisper-base"?,"language":"pt|auto"?,"captions":{"maxChars":n?,"lines":1|2?,"minSeconds":f?,"maxSeconds":f?,"gapFrames":n?,"format":str?,"name":str?,"track":id?}?,"wait":bool=true}"#,
             can_transcribe,
             auto_captions,
             true,

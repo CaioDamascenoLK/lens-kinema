@@ -14,6 +14,7 @@ use kinema_film_ui_egui::FilmcraftApp;
 use kinema_fx_ui_egui::EffectcraftApp;
 
 use kinema_bridge::{Bridge, Status};
+use kinema_comp::{Ask, CompPanel};
 use crate::theme;
 
 /// A tab of the toolbar: an edit workspace (its name in the editing engine) or, with none, the
@@ -51,6 +52,10 @@ pub struct KinemaApp {
     /// A one-line message under the floor switch (e.g. why the window did not close).
     notice: Option<String>,
     motion_dialogs: MotionDialogs,
+    /// The composition panel beside the timeline, while it is open.
+    comp: Option<CompPanel>,
+    /// The timeline clip whose composition the panel opened, and the playhead it went to.
+    followed: Option<(u64, i64)>,
     /// Bridge renders the Edit floor's Edit Original asked to open: their compositions open here.
     edit_originals: Receiver<std::path::PathBuf>,
 }
@@ -64,13 +69,16 @@ pub struct MotionDialogs {
 
 impl KinemaApp {
     pub fn new(edit: FilmcraftApp, motion: EffectcraftApp, bridge: Bridge, motion_dialogs: MotionDialogs, edit_originals: Receiver<std::path::PathBuf>) -> Self {
-        Self { floor: Floor::Edit, edit, motion, bridge, notice: None, motion_dialogs, edit_originals }
+        Self { floor: Floor::Edit, edit, motion, bridge, notice: None, motion_dialogs, comp: None, followed: None, edit_originals }
     }
 
     fn switch(&mut self, floor: Floor) {
         if self.floor != floor {
             self.floor = floor;
             self.notice = None;
+            if floor == Floor::Motion {
+                self.motion.set_framework_host(motion_host());
+            }
         }
     }
 
@@ -144,6 +152,17 @@ impl KinemaApp {
                 self.bridge.send(&mut crate::engines::Motion(&mut self.motion.session));
             }
             ui.add_space(10.0);
+        } else {
+            let open = self.comp.is_some();
+            let color = if open { theme::LENS_PURPLE } else { theme::LABEL_DIM };
+            if theme::text_button(ui, "Composi\u{e7}\u{e3}o", color)
+                .on_hover_text("Mexer numa composi\u{e7}\u{e3}o do Motion do lado da timeline")
+                .clicked()
+            {
+                self.comp = (!open).then(CompPanel::default);
+                self.followed = None;
+            }
+            ui.add_space(10.0);
         }
         if let Some(text) = self.notice.clone() {
             theme::status_line(ui, &text, theme::DANGER);
@@ -178,6 +197,71 @@ impl KinemaApp {
         }
     }
 
+    /// The composition panel shows the composition of the Motion clip picked on the timeline, at the
+    /// moment under the playhead.
+    fn follow_timeline(&mut self) {
+        let session = &self.edit.session;
+        let playhead = session.playhead();
+        let clip = session.active_sequence().and_then(|q| {
+            session.state.selection.iter().find_map(|c| {
+                let (_, it) = q.find_item(*c)?;
+                let kinema_film_engine::project::MediaRef::File { path } = &session.project.item(it.item)?.as_media()?.media else { return None };
+                Some((c.0, self.bridge.comp_for_file(std::path::Path::new(path))?, it.source_time_at(playhead).seconds(), it.start <= playhead && playhead < it.end()))
+            })
+        });
+        let Some((clip, comp, seconds, under)) = clip else {
+            self.followed = None;
+            return;
+        };
+        let was = self.followed;
+        if was == Some((clip, playhead.0)) {
+            return;
+        }
+        self.followed = Some((clip, playhead.0));
+        if was.is_none_or(|(c, _)| c != clip)
+            && let Err(why) = crate::engines::open_comp(&mut self.motion.session, &comp)
+        {
+            self.notice = Some(why);
+            return;
+        }
+        if under {
+            kinema_comp::go_to(&mut self.motion.session, seconds);
+        }
+    }
+
+    /// The composition panel in its column at the right of `room`; returns what is left for the
+    /// Edit floor.
+    fn comp_column(&mut self, ui: &mut egui::Ui, room: egui::Rect) -> egui::Rect {
+        if self.comp.is_none() {
+            return room;
+        }
+        self.follow_timeline();
+        let Some(panel) = self.comp.as_mut() else { return room };
+        let width = COMP_WIDTH.min(room.width() * 0.4);
+        let column = egui::Rect::from_min_max(egui::pos2(room.right() - width, room.top()), room.max);
+        ui.painter().rect_filled(column, 0.0, theme::BAR_BG);
+        ui.painter().line_segment([column.left_top(), column.left_bottom()], egui::Stroke::new(1.0, theme::BAR_EDGE));
+        let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(column.shrink(10.0)).id_salt("kinema-comp"));
+        inner.set_clip_rect(column);
+        let busy = self.bridge.status.is_busy();
+        let mut to_motion = false;
+        for ask in panel.show(&mut inner, &mut self.motion.session, busy) {
+            match ask {
+                Ask::Send => self.bridge.send(&mut crate::engines::Motion(&mut self.motion.session)),
+                Ask::OpenMotion => to_motion = true,
+                Ask::Close => self.comp = None,
+            }
+        }
+        if to_motion {
+            self.switch(Floor::Motion);
+        }
+        egui::Rect::from_min_max(room.min, egui::pos2(column.left(), room.bottom()))
+    }
+
+    fn panel_types(&self) -> bool {
+        self.floor == Floor::Edit && self.comp.as_ref().is_some_and(|p| p.wants_keys)
+    }
+
     /// The window is closing while the floor that is not showing has unsaved compositions: show it
     /// so its own "save changes?" question runs, instead of losing the work.
     fn guard_close(&mut self, ctx: &egui::Context) {
@@ -192,9 +276,37 @@ impl KinemaApp {
     }
 }
 
+/// The Motion floor's framework words (Cancel, Search, a graph's buttons) in the Edit floor's language, from its
+/// catalogs: the Motion floor has none for them.
+fn motion_host() -> std::sync::Arc<craft::host::Host> {
+    use kinema_film_ui_egui::i18n;
+    let app = craft::host::AppInfo { id: "effectcraft", name: "Lens Kinema", version: env!("CARGO_PKG_VERSION") };
+    let icon = include_bytes!("../assets/icon-256.png");
+    std::sync::Arc::new(craft::host::Host::builder(app).icon_png(icon).i18n(std::sync::Arc::clone(&i18n::I18N)).lang(i18n::lang()).build())
+}
+
+/// The width of the composition panel, in points.
+const COMP_WIDTH: f32 = 340.0;
+
+/// Whether an event is the keyboard's.
+fn is_typing(e: &egui::Event) -> bool {
+    use egui::Event;
+    matches!(e, Event::Key { .. } | Event::Text(_) | Event::Paste(_) | Event::Copy | Event::Cut | Event::Ime(_))
+}
+
 impl eframe::App for KinemaApp {
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
         match self.floor {
+            // What is typed in the composition panel is not the timeline's: the Edit floor's runtime
+            // reads its shortcuts here.
+            Floor::Edit if self.panel_types() => {
+                let (typed, rest) = std::mem::take(&mut raw_input.events).into_iter().partition(is_typing);
+                raw_input.events = rest;
+                self.edit.raw_input_hook(ctx, raw_input);
+                // the runtime reads keys from egui's own input too, so what they fired is dropped here
+                self.edit.drop_fired_keys();
+                raw_input.events.extend::<Vec<egui::Event>>(typed);
+            }
             Floor::Edit => self.edit.raw_input_hook(ctx, raw_input),
             Floor::Motion => self.motion.raw_input_hook(ctx, raw_input),
         }
@@ -230,7 +342,14 @@ impl eframe::App for KinemaApp {
             .show(ui, |ui| self.toolbar(ui));
         // The floors lay themselves out over their Ui's whole `max_rect`, so each gets a child
         // that holds only the room under the toolbar; otherwise they paint over it.
-        let room = ui.available_rect_before_wrap();
+        let mut room = ui.available_rect_before_wrap();
+        if self.floor == Floor::Edit {
+            room = self.comp_column(ui, room);
+            if self.panel_types() {
+                // the panel has read its keys; nobody else does
+                ui.ctx().input_mut(|i| i.events.retain(|e| !is_typing(e)));
+            }
+        }
         let mut floor_ui = ui.new_child(egui::UiBuilder::new().max_rect(room));
         let ui = &mut floor_ui;
         match self.floor {

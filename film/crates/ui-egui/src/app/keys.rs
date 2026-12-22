@@ -24,10 +24,20 @@ impl FilmcraftApp {
         if self.session.trim_play.dynamic.is_some() && crate::framework::take_window_cancel(ctx) {
             let _ = self.session.execute("trim.cancelDynamic", json!({}));
         }
+        // Esc leaves the zoom and the hand, as it leaves whatever else holds the clicks.
+        if matches!(self.ui.tool, crate::state::Tool::Zoom | crate::state::Tool::Hand) && crate::framework::take_window_cancel(ctx) {
+            crate::panels::graphics::select_tool(self, ctx, crate::state::Tool::Selection);
+        }
         for fired in std::mem::take(&mut self.fired) {
             self.run_fired(ctx, fired);
         }
         crate::panels::multicam::after_input(self, ctx);
+    }
+
+    /// Forgets the commands that keys fired and that have not run yet: what was typed was for a field of the host's own,
+    /// beside this app. What a click fired stays.
+    pub fn drop_fired_keys(&mut self) {
+        self.fired.retain(|fired| fired.source != FireSource::Key);
     }
 
     /// Runs one fired command through the route chain, after the rules of its source.

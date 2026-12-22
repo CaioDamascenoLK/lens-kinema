@@ -65,10 +65,13 @@ fn effects_list_reports_folders_and_badges() {
     assert_eq!(find("crop")["category"], json!(["Legacy", "Video Effects"]));
     assert_eq!(find("luma_key")["badges"], json!({"accelerated": true, "float32": true, "yuv": true}));
     assert_eq!(find("lens_flare")["folder"], "Lights & Glows");
+    let motion = |e: &Value| e["id"].as_str().is_some_and(kinema_film_project::effect::motion::is_motion);
     let n =
-        arr.iter().filter(|e| e["kind"] == "Video" && e["category"][0] == "Video Effects" && e["folder"] != "Obsolete" && e["folder"] != Value::Null).count();
+        arr.iter().filter(|e| !motion(e) && e["kind"] == "Video" && e["category"][0] == "Video Effects" && e["folder"] != "Obsolete" && e["folder"] != Value::Null).count();
     assert_eq!(find("fill")["folder"], "Generate");
     assert_eq!(n, 94, "the 93 existing Video Effects plus Fill");
+    let glow = find("ec.stylize.glow");
+    assert_eq!(glow["category"], json!(["Video Effects", "Motion: Light and Energy"]), "the Motion floor's effects have folders of their own");
 }
 
 #[test]

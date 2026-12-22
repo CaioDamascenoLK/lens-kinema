@@ -1,0 +1,22 @@
+[package]
+name = "kinema-comp"
+description = "Lens Kinema's composition panel: a Motion composition edited beside the timeline of the Edit floor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+egui = { workspace = true }
+kinema-fx-engine = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+kinema-fx-project = { workspace = true }
+kinema-fx-time = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["eframe", "wgpu"] }

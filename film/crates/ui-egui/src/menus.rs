@@ -1005,6 +1005,9 @@ fn route_command(
     }
     if let Some(t) = id.strip_prefix("tool.") {
         let tool = Tool::from_name(t).ok_or_else(|| format!("unknown tool `{t}`"))?;
+        // The key that switched the zoom or the hand on switches it off: with one of them a click on the timeline
+        // picks nothing, and a stray Z looked like a timeline that only zooms.
+        let tool = if tool == app.ui.tool && matches!(tool, Tool::Zoom | Tool::Hand) { Tool::Selection } else { tool };
         crate::panels::graphics::select_tool(app, ctx, tool);
         return Ok(json!({"tool": tool}));
     }

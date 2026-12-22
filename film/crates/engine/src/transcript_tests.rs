@@ -983,6 +983,30 @@ fn auto_captions_transcribe_then_make_a_caption_track() {
     assert!(s.active_sequence().unwrap().caption_tracks.is_empty());
 }
 
+/// Making the captions again (with a better model, say) fills the same track and keeps its look, in one undo step.
+#[test]
+fn auto_captions_again_fill_the_same_track() {
+    let (mut s, item, _) = session();
+    let r = s.execute("transcript.autoCaptions", json!({"items": [item.0]})).unwrap();
+    let track = r["captions"]["track"].as_u64().unwrap();
+    let look = crate::captions::LOOKS[0].id;
+    s.execute("captions.applyLook", json!({"track": "C1", "look": look})).unwrap();
+    let first = s.active_sequence().unwrap().caption_tracks[0].captions[0].id.0;
+    s.execute("captions.setText", json!({"caption": first, "text": "errado"})).unwrap();
+    let style = s.active_sequence().unwrap().caption_tracks[0].style.clone();
+    let r = s.execute("transcript.autoCaptions", json!({"items": [item.0], "captions": {"track": track}})).unwrap();
+    assert_eq!(r["captions"]["track"].as_u64(), Some(track));
+    let q = s.active_sequence().unwrap();
+    q.check().unwrap();
+    assert_eq!(q.caption_tracks.len(), 1);
+    assert_eq!(q.caption_tracks[0].captions[0].text, "Hello um world.");
+    assert_eq!(q.caption_tracks[0].style, style);
+    // a track that is gone by then: the captions still arrive
+    let r = s.execute("transcript.autoCaptions", json!({"items": [item.0], "captions": {"track": 999_999}})).unwrap();
+    assert!(r["captions"]["track"].is_u64());
+    assert_eq!(s.active_sequence().unwrap().caption_tracks.len(), 2);
+}
+
 /// The interface asks to download the speech model first; the transcription it runs afterwards
 /// still makes the captions.
 #[test]

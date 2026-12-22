@@ -127,6 +127,9 @@ pub(super) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
                         TrackPick::New(format) => actions.push(("captions.newTrack".into(), json!({"format": format.label()}))),
                     }
                 }
+                if crate::panels::text::transcript::filmcraft_speech_available(app) {
+                    redo_menu(ui, track.id.0, &app.session.prefs.media_analysis.whisper_model, &mut actions);
+                }
                 let under = track.caption_at(ph).filter(|c| c.start < ph).map(|c| c.id);
                 let tools = [
                     ("captions.add", "text.captions.add", track.caption_at(ph).is_none(), json!({"track": track.id.0})),
@@ -315,6 +318,30 @@ fn open_preset_save(app: &mut FilmcraftApp, ctx: &egui::Context, track: u64) {
     if let Err(e) = command_forms::open(app, ctx, form, Box::new(SavePreset { track, epoch: app.session.document_epoch })) {
         app.ui.status = e;
     }
+}
+
+/// Listen to the speech again and put what it hears in this track, with the model picked: the finer it is, the longer it
+/// takes. The choice becomes the one every transcription uses.
+fn redo_menu(ui: &mut egui::Ui, track: u64, current: &str, actions: &mut Vec<(String, Value)>) {
+    use craft::ui::buttons::Button;
+    use craft::ui::contract::Trigger;
+    use craft::ui::menu::{Menu, MenuItem};
+
+    let about = tl!("Listen to the speech again and replace the captions of this track");
+    let opener = Button::new(tl!("Redo Captions")).tooltip(about).automation_key("text.captions.redo").show(ui);
+    Menu::new(tl!("Redo Captions")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, _| {
+        for (model, label) in [
+            ("whisper-tiny", tl!("Fast, more mistakes")),
+            ("whisper-base", tl!("Balanced")),
+            ("whisper-small", tl!("Most accurate, takes longer")),
+        ] {
+            let label = if model == current { tlf!("{label} (in use)", label = label) } else { label.to_string() };
+            if MenuItem::new(label).automation_key(format!("text.captions.redo.{model}")).show(ui).ran {
+                actions.push(("prefs.set".into(), json!({"key": "mediaAnalysis.whisperModel", "value": model})));
+                actions.push(("transcript.autoCaptions".into(), json!({"model": model, "captions": {"track": track}, "wait": false})));
+            }
+        }
+    });
 }
 
 /// The Style menu: copy and paste a track's style, save it as a preset, and apply or delete a saved preset.

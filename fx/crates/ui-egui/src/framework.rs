@@ -87,6 +87,12 @@ fn command_overrides() -> Arc<Overrides> {
 }
 
 impl EffectcraftApp {
+    /// Who the framework's dialogs say the app is and the language of its own words (Cancel, Search, a graph's
+    /// buttons): an app around Lens Kinema's Motion floor gives its own, with its catalogs.
+    pub fn set_framework_host(&mut self, host: Arc<Host>) {
+        self.framework_host = host;
+    }
+
     /// The framework's part of `App::raw_input_hook`, once per frame before the first pass: takes what the runtime
     /// gathered since the last frame and gives the coming passes the root values (theme mode and interface scale).
     pub fn before_input(&mut self, ctx: &egui::Context) {

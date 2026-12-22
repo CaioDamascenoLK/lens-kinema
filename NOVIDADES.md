@@ -1,10 +1,13 @@
-## Novidades da 0.4.0
+## Novidades da 0.5.0
 
-- **Efeitos do Motion direto no clipe.** 63 efeitos novos em Efeitos ▸ Efeitos de vídeo, nas pastas "Motion": partículas, neve, chuva, bolhas, brilho, raio elétrico, raios de luz, caleidoscópio, desenho animado, página virando e mais. Todos os números e pontos aceitam keyframes.
-- **Textos com animação pronta.** Selecione um texto e veja a seção Animação em Propriedades: subir, estourar, quicar, máquina de escrever e outras, na entrada e na saída, com o texto inteiro, palavra por palavra ou letra por letra. A saída acompanha o fim do clipe quando você apara.
-- **Legenda que vira elemento continua animada**, palavra por palavra, no tempo da fala.
-- **Editor de gráficos grande** (Shift+F3, ou botão direito num keyframe): curva de valor e de velocidade, arrastar keyframes no tempo e no valor, e os botões de suavizar.
-- **Wiggle** no editor de gráficos: faz qualquer número ou posição tremer, com ou sem keyframes.
+- **Composição dentro da Edição.** O botão Composição, na barra de cima, abre uma coluna do lado da timeline com a composição do Motion: imagem, camadas, texto, posição, escala, rotação, opacidade e keyframes. Dá pra arrastar a camada direto na imagem.
+- Clicou num clipe que veio do Motion? A coluna abre a composição dele, no ponto da agulha. **Colocar no vídeo** renderiza e atualiza o clipe.
+- **Refazer legendas**, na aba Legendas: escolhe o modelo (rápido, equilibrado ou mais preciso) e troca as legendas da faixa, mantendo o estilo.
+- O que vem do Motion entra **transparente**, por cima do vídeo e numa faixa livre. Antes vinha com fundo preto, podia cobrir o clipe da faixa e ficava fora do lugar.
+- **Esc** ou **Z** de novo desligam a lupa, que ficava ligada e fazia todo clique na timeline dar zoom.
+- Botões e listas da aba Motion que ainda apareciam em inglês, em português.
+
+A 0.4.0, de hoje também, trouxe 63 efeitos do Motion direto no clipe, textos com animação de entrada e saída, editor de gráficos grande (Shift+F3) e wiggle.
 
 ## Como instalar
 

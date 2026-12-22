@@ -5722,6 +5722,20 @@ name = "kinema-bridge"
 version = "0.2.0"
 
 [[package]]
+name = "kinema-comp"
+version = "0.2.0"
+dependencies = [
+ "egui",
+ "egui_kittest",
+ "kinema-fx-engine",
+ "kinema-fx-keyframe",
+ "kinema-fx-project",
+ "kinema-fx-time",
+ "log",
+ "serde_json",
+]
+
+[[package]]
 name = "kinema-film-audio-dsp"
 version = "0.2.0"
 dependencies = [
@@ -6893,13 +6907,14 @@ checksum = "7a79a3332a6609480d7d0c9eab957bca6b455b91bb84e66d19f5ff66294b85b8"
 
 [[package]]
 name = "lens-kinema"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "cpal",
  "craft",
  "eframe",
  "egui",
  "kinema-bridge",
+ "kinema-comp",
  "kinema-film-engine",
  "kinema-film-gpu",
  "kinema-film-ui-egui",

@@ -121,3 +121,18 @@ fn the_graph_editor_shows_moves_and_wiggles_a_property() {
     d.frames(4);
     assert!(d.item(clip).effects[motion].params["scale"].wiggle.is_none());
 }
+
+/// A stray Z left the timeline only zooming: Z again and Escape both give the arrow back.
+#[test]
+fn z_again_or_escape_leaves_the_zoom_tool() {
+    let mut d = Driver::demo();
+    use kinema_film_ui_egui::state::Tool;
+    for leave in ["Z", "Escape"] {
+        d.ok("ui.key", json!({"key": "Z"}));
+        d.frames(3);
+        assert_eq!(d.app().ui.tool, Tool::Zoom);
+        d.ok("ui.key", json!({"key": leave}));
+        d.frames(3);
+        assert_eq!(d.app().ui.tool, Tool::Selection, "{leave}");
+    }
+}

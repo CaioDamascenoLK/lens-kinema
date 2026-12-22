@@ -25,19 +25,19 @@ impl MotionSide for Motion<'_> {
         if !held.is_empty() {
             self.0.execute("renderQueue.setRender", json!({"items": held, "render": false})).map_err(|e| e.to_string())?;
         }
-        let mut params = json!({"comp": comp.id, "format": "prores", "output": output.to_string_lossy()});
+        // Always with its alpha (ProRes 4444 is the one that holds it): what is empty in the composition shows the video
+        // under it.
+        let mut params = json!({"comp": comp.id, "format": "prores", "output": output.to_string_lossy(), "channels": "rgba", "proresProfile": "4444"});
         match pass {
-            // Half size, draft quality and ProRes Proxy: on the timeline in a fraction of the time.
+            // The size of the composition, as the clip's position and anchor are in its pixels: a smaller draft would
+            // jump when the final file takes its place.
             Pass::Draft => {
-                params["resolution"] = json!("half");
+                params["resolution"] = json!("full");
                 params["quality"] = json!("draft");
-                params["proresProfile"] = json!("proxy");
             }
-            // Full size, best quality, ProRes 4444 (keeps the alpha for titles over video).
             Pass::Final => {
                 params["resolution"] = json!("full");
                 params["quality"] = json!("best");
-                params["proresProfile"] = json!("4444");
             }
         }
         let added = match self.0.execute("renderQueue.add", params) {
@@ -112,8 +112,15 @@ impl EditSide for Edit<'_> {
         if self.0.active_sequence().is_none() {
             return Placed::ProjectOnly("nenhuma sequ\u{ea}ncia aberta".into());
         }
-        // At the playhead, on the targeted tracks of the open sequence.
-        match self.0.execute("timeline.place", json!({"item": item})) {
+        // At the playhead, above everything that shows there: a composition is something put over the video, and what is
+        // already on the timeline is never covered.
+        let mut params = json!({"item": item});
+        for (key, audio) in [("track", false), ("audioTrack", true)] {
+            if let Some(track) = free_track(self.0, item, audio) {
+                params[key] = track;
+            }
+        }
+        match self.0.execute("timeline.place", params) {
             Ok(_) => Placed::Timeline,
             Err(e) => Placed::ProjectOnly(e.to_string()),
         }
@@ -123,6 +130,23 @@ impl EditSide for Edit<'_> {
         // `force`: a new render may be longer or shorter than the last one.
         self.0.execute("media.relink", json!({"item": item, "path": file.to_string_lossy(), "force": true})).map(|_| ()).map_err(|e| e.to_string())
     }
+}
+
+/// The track where `item` fits at the playhead with nothing under it on that track, nor (for picture) on one above:
+/// its id, or `"new"` when every track is taken. `None` when the item has no such stream.
+fn free_track(session: &kinema_film_engine::Session, item: u64, audio: bool) -> Option<Value> {
+    let item = kinema_film_engine::project::ItemId(item);
+    let (has_video, has_audio) = session.project.source_streams(item);
+    if !(if audio { has_audio } else { has_video }) {
+        return None;
+    }
+    let sequence = session.active_sequence()?;
+    let start = session.playhead();
+    let end = start + session.project.item(item)?.duration();
+    let tracks = if audio { &sequence.audio_tracks } else { &sequence.video_tracks };
+    let taken = |t: &kinema_film_engine::project::Track| t.items.iter().any(|i| i.start < end && i.end() > start);
+    let first = if audio { 0 } else { tracks.iter().rposition(taken).map_or(0, |i| i + 1) };
+    Some(tracks.iter().skip(first).find(|t| !t.locked && !taken(t)).map_or_else(|| json!("new"), |t| json!(t.id.0)))
 }
 
 /// Opens composition `comp` on the Motion floor: by id, or by name if the project was reopened.
@@ -140,5 +164,31 @@ pub fn open_comp(session: &mut kinema_fx_engine::Session, comp: &Comp) -> Result
             Ok(())
         }
         None => Err(format!("a composi\u{e7}\u{e3}o \u{201c}{}\u{201d} n\u{e3}o est\u{e1} no projeto aberto do Motion", comp.name)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A composition goes over the video: no clip already on the timeline is cut or covered, and with every track
+    /// taken it gets one of its own.
+    #[test]
+    fn a_composition_never_covers_a_clip() {
+        let mut session = kinema_film_engine::Session::default();
+        session.execute("file.openDemoProject", json!({})).unwrap();
+        session.execute("playhead.set", json!({"seconds": 4.0})).unwrap();
+        let clip = session.active_sequence().unwrap().video_tracks[0].items[0].item.0;
+        let clips = |s: &kinema_film_engine::Session| {
+            let q = s.active_sequence().unwrap();
+            q.video_tracks.iter().chain(&q.audio_tracks).flat_map(|t| &t.items).map(|i| (i.id, i.start, i.end())).collect::<Vec<_>>()
+        };
+        for _ in 0..4 {
+            let before = clips(&session);
+            assert!(matches!(Edit(&mut session).place(clip), Placed::Timeline));
+            let after = clips(&session);
+            assert!(before.iter().all(|c| after.contains(c)), "nothing that was there changed");
+            assert!(after.len() > before.len());
+        }
     }
 }

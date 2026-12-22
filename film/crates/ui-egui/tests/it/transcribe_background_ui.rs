@@ -116,3 +116,30 @@ fn auto_captions_in_the_captions_tab_make_the_track_by_themselves() {
     let made = d.app().session.active_sequence().unwrap().caption_tracks.first().is_some_and(|t| !t.captions.is_empty());
     assert!(made, "the captions are on the timeline: {:?}", d.app().session.jobs.last().map(kinema_film_engine::Job::to_json));
 }
+
+/// Refazer legendas in the Captions tab: picks the model, keeps it for next time, and fills the same track again.
+#[test]
+fn redo_captions_fills_the_same_track_with_the_model_picked() {
+    let mut d = Driver::open(demo_session(), builder().with_step_dt(1.0 / 60.0));
+    let release = Arc::new(AtomicBool::new(true));
+    d.app().session.transcriber = Some(Arc::new(Slow { release }));
+    let track = d.ok("engine.execute", json!({"command": "captions.newTrack", "params": {}}));
+    d.ok("ui.panel.show", json!({"panel": "Text"}));
+    d.frames(3);
+    d.click("text.tab.Captions");
+    d.frames(3);
+    d.click("text.captions.redo");
+    d.frames(4);
+    d.click("text.captions.redo.whisper-small");
+    let filled = |d: &mut Driver| d.app().session.active_sequence().unwrap().caption_tracks.iter().any(|t| !t.captions.is_empty());
+    for _ in 0..400 {
+        d.frames(1);
+        if filled(&mut d) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert!(filled(&mut d), "the captions are made again: {track} {:?}", d.app().session.jobs.last().map(kinema_film_engine::Job::to_json));
+    assert_eq!(d.app().session.active_sequence().unwrap().caption_tracks.len(), 1, "in the track that was there");
+    assert_eq!(d.app().session.prefs.media_analysis.whisper_model, "whisper-small");
+}
