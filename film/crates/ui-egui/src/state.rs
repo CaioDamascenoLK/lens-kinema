@@ -744,6 +744,9 @@ pub struct UiState {
     /// Effect Controls: the graph editor's value range per panel.
     #[serde(skip)]
     pub graph_ranges: std::collections::HashMap<String, craft::timeline::ui::GraphRange>,
+    /// The property the Graph Editor panel shows, as its list keys it.
+    #[serde(skip)]
+    pub graph_property: String,
     /// Effect Controls: the keyframe area's zoom; `None` shows the whole clip.
     #[serde(skip)]
     pub keyframe_zoom: Option<crate::panels::effect_controls::zoom::KeyframeZoom>,
@@ -941,6 +944,7 @@ impl Default for UiState {
             transcript_sel_of: None,
             key_drag: kinema_film_time::Tick::ZERO,
             graph_ranges: Default::default(),
+            graph_property: String::new(),
             keyframe_zoom: None,
             mask_vertices: Default::default(),
             lumetri: LumetriView::default(),

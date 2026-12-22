@@ -3,7 +3,7 @@ use serde_json::{Value, json};
 use crate::Session;
 use crate::media_test_util::tmp_dir;
 use kinema_film_project::graphic::LayerContent;
-use kinema_film_project::{ClipId, ParamValue, TrackItem};
+use kinema_film_project::{CaptionAnimation, ClipId, ParamValue, TextMove, TextUnit, TrackItem};
 use kinema_film_render::graphic_clip::{item_layer_specs, layer_bounds};
 use kinema_film_time::Tick;
 
@@ -850,4 +850,36 @@ fn gesture_edits_of_template_time_and_roll_are_one_undo_step() {
     s.execute("graphics.setRoll", json!({"clip": c.0, "easeInFrames": 2})).unwrap();
     s.execute("graphics.setRoll", json!({"clip": c.0, "easeInFrames": 4})).unwrap();
     assert_eq!(s.history.undo.len(), undo + 2);
+}
+
+#[test]
+fn an_animation_goes_to_every_selected_graphic_in_one_undo() {
+    let mut s = demo("gt-animate");
+    let a = clip_of(&s.execute("graphics.newText", json!({"text": "One"})).unwrap());
+    let b = clip_of(&s.execute("graphics.newText", json!({"text": "Two"})).unwrap());
+    let of = |s: &Session, c| item(s, c).graphic.as_deref().and_then(|m| m.animation.clone());
+    s.state.selection = vec![a, b];
+    s.execute("graphics.setAnimation", json!({"enter": "pop", "by": "word", "enterSeconds": 0.8})).unwrap();
+    for c in [a, b] {
+        let an = of(&s, c).unwrap();
+        assert_eq!((an.enter, an.exit, an.by, an.enter_time), (TextMove::Pop, TextMove::None, TextUnit::Word, Tick::from_seconds_f64(0.8)));
+    }
+    assert!(s.execute("graphics.setAnimation", json!({"enter": "sideways"})).is_err());
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!((of(&s, a), of(&s, b)), (None, None));
+}
+
+#[test]
+fn a_caption_with_an_animation_keeps_it_as_a_graphic() {
+    let mut s = demo("gt-caption-anim");
+    s.execute("captions.add", json!({"text": "Oi mundo novo", "seconds": 600, "durationSeconds": 3})).unwrap();
+    s.execute("captions.setStyle", json!({"animation": "bounce"})).unwrap();
+    s.execute("playhead.set", json!({"seconds": 600.5})).unwrap();
+    s.state.caption_selection.clear();
+    let r = s.execute("graphics.upgradeCaption", json!({})).unwrap();
+    let c = ClipId(r["clips"][0].as_u64().unwrap());
+    let said = item(&s, c).graphic.unwrap().animation.unwrap().said.unwrap();
+    assert_eq!((said.look, said.words.starts.len(), said.words.starts[0]), (CaptionAnimation::Bounce, 3, Tick::ZERO));
+    s.execute("graphics.setAnimation", json!({"clip": c.0, "words": false})).unwrap();
+    assert!(item(&s, c).graphic.is_none(), "back to a still text");
 }

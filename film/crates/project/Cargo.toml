@@ -10,6 +10,10 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+# The Motion floor's effects, offered on clips.
+kinema-fx-effects = { workspace = true }
+kinema-fx-keyframe = { workspace = true }
+kinema-fx-project = { workspace = true }
 kinema-film-time = { workspace = true }
 kinema-film-geom = { workspace = true }
 kinema-film-color = { workspace = true }

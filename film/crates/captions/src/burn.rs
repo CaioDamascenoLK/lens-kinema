@@ -201,14 +201,14 @@ pub fn caption_bounds(c: &Caption, style: &CaptionStyle, w: usize, h: usize) -> 
 
 /// How one word is drawn at a moment of its caption.
 #[derive(Clone, Copy, Debug, PartialEq)]
-struct Look {
-    shown: bool,
-    lit: bool,
-    boxed: bool,
+pub struct Look {
+    pub shown: bool,
+    pub lit: bool,
+    pub boxed: bool,
     /// Size against the still text, about the word's middle.
-    size: f32,
+    pub size: f32,
     /// Upwards, in font sizes.
-    lift: f32,
+    pub lift: f32,
 }
 
 const STILL: Look = Look { shown: true, lit: false, boxed: false, size: 1.0, lift: 0.0 };
@@ -219,7 +219,7 @@ const MOST_GROWTH: f32 = 0.22;
 const MOST_LIFT: f32 = 0.16;
 
 /// The look of word `i`, whose turn began `since` seconds ago (before its turn: negative); `current` while it is said.
-fn word_look(animation: CaptionAnimation, since: f32, current: bool) -> Look {
+pub fn word_look(animation: CaptionAnimation, since: f32, current: bool) -> Look {
     let begun = since >= 0.0;
     let u = (since / MOVE_SECONDS).clamp(0.0, 1.0);
     match animation {

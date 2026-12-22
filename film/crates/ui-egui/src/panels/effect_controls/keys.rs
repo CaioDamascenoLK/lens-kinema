@@ -236,6 +236,17 @@ pub(crate) fn easy_ease(app: &mut FilmcraftApp, interpolation: &str) -> Result<s
     Ok(json!({"eased": keys.len()}))
 }
 
+/// Gives the selected keyframes `interpolation`, leaving their handles.
+pub(crate) fn convert_selection(app: &mut FilmcraftApp, interpolation: &str) -> Result<(), String> {
+    if app.ui.keyframe_selection.is_empty() {
+        return Err(tl!("Select keyframes, or move the playhead to one, to ease them").into());
+    }
+    app.session
+        .execute("effects.setInterpolation", json!({"keyframes": app.ui.keyframe_selection, "interpolation": interpolation}))
+        .map(drop)
+        .map_err(|e| e.to_string())
+}
+
 /// Moves the playhead to the next or previous keyframe of any parameter of the selected clips.
 pub(crate) fn go_to_key(app: &mut FilmcraftApp, next: bool) -> Result<serde_json::Value, String> {
     let (ph, near) = (app.session.playhead(), half_frame(app));
@@ -331,6 +342,13 @@ pub(crate) fn key_menu(app: &mut FilmcraftApp, ui: &mut egui::Ui, opener: &egui:
             let p = json!({"keyframes": keys, "interpolation": "autoBezier", "influence": EASY_EASE_INFLUENCE});
             if let Err(e) = app.session.execute("effects.setInterpolation", p) {
                 app.ui.status = e.to_string();
+            }
+        }
+        if MenuItem::new(tl!("Open in Graph Editor")).automation_key("effectControls.keyframeMenu.graphEditor").show(ui).ran {
+            app.ui.keyframe_selection = vec![target.clone()];
+            let panel = crate::menus::panel_command_id(crate::dock::PanelKind::GraphEditor);
+            if let Err(e) = crate::menus::invoke(app, ui.ctx(), &panel, json!({"open": true})) {
+                app.ui.status = e;
             }
         }
         for (label, name, interpolation) in [

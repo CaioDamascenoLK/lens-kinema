@@ -6106,6 +6106,9 @@ dependencies = [
  "kinema-film-geom",
  "kinema-film-media",
  "kinema-film-time",
+ "kinema-fx-effects",
+ "kinema-fx-keyframe",
+ "kinema-fx-project",
  "proptest",
  "serde",
  "serde_json",
@@ -6127,6 +6130,9 @@ dependencies = [
  "kinema-film-project",
  "kinema-film-text",
  "kinema-film-time",
+ "kinema-fx-effects",
+ "kinema-fx-keyframe",
+ "kinema-fx-raster",
  "log",
  "rayon",
  "rustix 1.1.6",
@@ -6887,7 +6893,7 @@ checksum = "7a79a3332a6609480d7d0c9eab957bca6b455b91bb84e66d19f5ff66294b85b8"
 
 [[package]]
 name = "lens-kinema"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "cpal",
  "craft",

@@ -329,6 +329,9 @@ pub struct LayerSpec {
     pub content: LayerContent,
     pub appearance: Appearance,
     pub transform: LayerTransform,
+    /// The part of the text drawn, as bytes of it (`None` = all): an animated text is drawn part by
+    /// part, each where the animation has it.
+    pub only: Option<std::ops::Range<usize>>,
 }
 
 fn val(e: &EffectInstance, id: &str, t: Tick) -> ParamValue {
@@ -464,6 +467,7 @@ pub fn eval_layer(e: &EffectInstance, t: Tick, frame: (u32, u32)) -> Option<Laye
             rotation: ff(e, "rotation", t) as f64,
             opacity: (ff(e, "opacity", t) / 100.0).clamp(0.0, 1.0),
         },
+        only: None,
     })
 }
 

@@ -16,6 +16,7 @@ mod audio;
 use crate::mask::{Mask, TrackMethod};
 pub use audio::{GEQ10_LABELS, GEQ20_LABELS, GEQ30_LABELS, PREMIERE_AUDIO_EFFECTS};
 
+pub mod motion;
 mod vfx;
 pub use vfx::{EASINGS, ECHO_OPERATORS, FRAME_LAYOUTS, LIGHT_IDS, SIMPLE_BLEND, TRACK_CHOICES, VR_GRADIENT_POINTS, auto_point, ultra_key_setting};
 
@@ -381,7 +382,7 @@ impl EffectInstance {
         self.params.get(id).map(|p| p.vec2_at(t)).unwrap_or_default()
     }
     pub fn is_animated(&self) -> bool {
-        self.params.values().any(Param::is_animated) || self.masks.iter().any(Mask::is_animated)
+        self.params.values().any(Param::moves) || self.masks.iter().any(Mask::is_animated)
     }
 }
 
@@ -1117,6 +1118,7 @@ fn build_effects() -> Vec<EffectDef> {
     v.extend(audio::defs());
     v.extend(vfx::defs());
     vfx::extend_core(&mut v);
+    v.extend(motion::defs());
     v.extend(crate::vtransition::video_transition_defs());
     v.extend(crate::graphic::layer_defs());
     // YUV badge for the colour/intrinsic set

@@ -4554,3 +4554,639 @@
 	Forward 0.25 seconds	Avançar 0,25 segundo
 	Seek	Buscar posição
 	Media controls	Controles de mídia
+	Straight	Direto
+	Cone Angle	Ângulo do cone
+	Draft	Rascunho
+	Cross Blur	Desfoque em cruz
+	Radius X	Raio X
+	Radius Y	Raio Y
+	Transfer Mode	Modo de transferência
+	Fast Radial Blur	Desfoque radial rápido
+	Brightest	Mais claro
+	Variable Radial Blur	Desfoque radial variável
+	Straight Zoom	Zoom reto
+	Fading Zoom	Zoom com esmaecimento
+	Centered	Centralizado
+	Rotate	Girar
+	Rotate Fading	Girar com esmaecimento
+	Colorama	Colorama
+	Get Phase From	Obter fase de
+	Input Phase	Fase de entrada
+	Lightness	Luminosidade
+	Zero	Zero
+	Add Phase From	Somar fase de
+	Add Mode	Modo de soma
+	Wrap	Dar a volta
+	Clamp	Limitar
+	Average	Média
+	Phase Shift	Mudança de fase
+	Use Preset Palette	Usar paleta pronta
+	Output Cycle	Ciclo de saída
+	Hue Cycle	Ciclo de matiz
+	Ramp Grayscale	Rampa de cinza
+	Fire	Fogo
+	Ice	Gelo
+	Ramp Red	Rampa vermelha
+	Ramp Green	Rampa verde
+	Ramp Blue	Rampa azul
+	Pastel Cycle	Ciclo pastel
+	Cycle Repetitions	Repetições do ciclo
+	Interpolate Palette	Interpolar paleta
+	Red & Green	Vermelho e verde
+	Green & Blue	Verde e azul
+	Blue & Red	Azul e vermelho
+	Modify Alpha	Modificar alfa
+	Change Empty Pixels	Alterar pixels vazios
+	Matching Color	Cor correspondente
+	Pixel Selection	Seleção de pixels
+	Matching Tolerance	Tolerância da correspondência
+	Matching Softness	Suavidade da correspondência
+	Matching Mode	Modo de correspondência
+	Masking Mode	Modo de máscara
+	Masking	Mascaramento
+	Inverted Luminance	Luminância invertida
+	Inverted Alpha	Alfa invertido
+	Composite Over Layer	Compor sobre a camada
+	Multi-Tone Tint	Tingimento multitom
+	Tones	Tons
+	Duotone	Dois tons
+	Tritone	Três tons
+	Pentone	Cinco tons
+	Brights	Claros
+	Darktones	Tons escuros
+	Blend w. Original	Misturar com original
+	Horizontal Radius	Raio horizontal
+	Vertical Radius	Raio vertical
+	Bulge Center	Centro da saliência
+	Bulge Height	Altura da saliência
+	Taper Radius	Raio de afilamento
+	Antialiasing (Best Qual Only)	Suavização (só na melhor qualidade)
+	Pin All Edges	Fixar todas as bordas
+	Directional Smear	Borrão direcional
+	Reach	Alcance
+	Tip Type	Tipo de ponta
+	Rounded	Arredondada
+	Flat	Plana
+	Dual Lens Warp	Distorção de duas lentes
+	Finer Controls	Controles mais finos
+	Knot 1	Nó 1
+	Amount 1	Quantidade 1
+	Knot 2	Nó 2
+	Amount 2	Quantidade 2
+	Tile Edges	Repetir bordas
+	Antialiasing	Suavização de serrilhado
+	Dual Split Warp	Distorção de divisão dupla
+	Point A	Ponto A
+	Point B	Ponto B
+	Split 1	Divisão 1
+	Split 2	Divisão 2
+	Flexible Bend	Dobra flexível
+	Bend	Dobra
+	Marilyn	Marilyn
+	Sharp	Nítida
+	Boxer	Boxer
+	Adjust To Distance	Ajustar à distância
+	Base	Base
+	Convergence	Convergência
+	Optics Compensation	Compensação óptica
+	Field Of View (FOV)	Campo de visão (FOV)
+	Reverse Lens Distortion	Inverter distorção da lente
+	FOV Orientation	Orientação do FOV
+	Diagonal	Diagonal
+	View Center	Centro da vista
+	Optimal Pixels (Invalidates Resize)	Pixels ideais (invalida Redimensionar)
+	Resize	Redimensionar
+	Max 2X	Máx. 2X
+	Max 4X	Máx. 4X
+	Unlimited	Ilimitado
+	Organic Displacement	Deslocamento orgânico
+	Cut Away	Recorte
+	Using	Usando
+	Effect Light	Luz do efeito
+	AE Lights	Luzes da composição
+	Distant Light	Luz distante
+	Point Light	Luz pontual
+	Light Height	Altura da luz
+	Light Position	Posição da luz
+	Light Direction	Direção da luz
+	Ambient	Ambiente
+	Diffuse	Difusa
+	Specular	Especular
+	Roughness	Aspereza
+	Metal	Metal
+	Page Curl	Página virando
+	Controls	Controles
+	Classic UI	Interface clássica
+	Top Left Corner	Canto superior esquerdo
+	Top Right Corner	Canto superior direito
+	Bottom Left Corner	Canto inferior esquerdo
+	Bottom Right Corner	Canto inferior direito
+	Fold Position	Posição da dobra
+	Fold Direction	Direção da dobra
+	Fold Radius	Raio da dobra
+	Render	Renderizar
+	Front & Back Page	Frente e verso
+	Back Page	Verso
+	Front Page	Frente
+	Back Opacity	Opacidade do verso
+	Paper Color	Cor do papel
+	Polar Coordinates	Coordenadas polares
+	Type of Conversion	Tipo de conversão
+	Rect to Polar	Retangular para polar
+	Polar to Rect	Polar para retangular
+	Pulsed Ripple	Ondulação em pulso
+	Pulse Level (animate)	Nível do pulso (anime)
+	Time Span (sec)	Intervalo de tempo (s)
+	Render Bump As Well	Renderizar relevo também
+	Scaled Tiles	Blocos em escala
+	Slant	Inclinação
+	Stretching	Esticamento
+	Floor	Chão
+	Set Color	Definir cor
+	Split Warp	Distorção dividida
+	Tile Grid	Grade de blocos
+	Horizontal Scale	Escala horizontal
+	Vertical Scale	Escala vertical
+	Tile Size	Tamanho do bloco
+	Cut Tiles	Cortar blocos
+	Two-Point Bend	Dobra de dois pontos
+	Render Prestart	Renderizar antes do início
+	Static	Estático
+	Preserve Length	Preservar comprimento
+	Advanced Lightning	Raio elétrico avançado
+	Lightning Type	Tipo de raio
+	Strike	Descarga
+	Breaking	Quebrado
+	Bouncy	Saltitante
+	Anywhere	Em qualquer lugar
+	Two-Way Strike	Descarga dupla
+	Origin	Origem
+	Conductivity State	Estado de condutividade
+	Core Radius	Raio do núcleo
+	Core Settings	Ajustes do núcleo
+	Core Opacity	Opacidade do núcleo
+	Core Color	Cor do núcleo
+	Glow Settings	Ajustes do brilho
+	Glow Opacity	Opacidade do brilho
+	Turbulence	Turbulência
+	Forking	Ramificação
+	Decay Main Core	Enfraquecer núcleo principal
+	Alpha Obstacle	Obstáculo de alfa
+	Composite On Original	Compor sobre o original
+	Expert Settings	Ajustes avançados
+	Min Fork Distance	Distância mínima entre ramos
+	Termination Threshold	Limite de término
+	Main Core Collision Only	Só o núcleo colide
+	Semi-Linear	Semilinear
+	Spline	Spline
+	Core Drain	Desgaste do núcleo
+	Fork Strength	Força dos ramos
+	Fork Variation	Variação dos ramos
+	Beam	Feixe
+	Starting Point	Ponto inicial
+	Ending Point	Ponto final
+	Starting Thickness	Espessura inicial
+	Ending Thickness	Espessura final
+	3D Perspective	Perspectiva 3D
+	Light Rays	Raios de luz
+	Warp Softness	Suavidade da distorção
+	Round	Redondo
+	Away From Center	Para fora do centro
+	Toward Center	Para o centro
+	Color from Source	Cor da imagem
+	Allow Brightening	Permitir clarear
+	Sweep Intensity	Intensidade da varredura
+	Edge Intensity	Intensidade da borda
+	Light Reception	Recepção da luz
+	Cutout	Recortado
+	Radial Light Burst	Explosão de luz radial
+	Burst	Explosão
+	Halo Alpha	Halo no alfa
+	Radio Waves	Ondas de rádio
+	Producer Point	Ponto de emissão
+	Parameters Are Set At	Parâmetros definidos em
+	Birth	Nascimento
+	Each Frame	Cada quadro
+	Render Quality	Qualidade de renderização
+	Wave Type	Tipo de onda
+	Image Contours	Contornos da imagem
+	Sides	Lados
+	Curve Size	Tamanho da curva
+	Curvyness	Curvatura
+	Star Depth	Profundidade da estrela
+	Source Center	Centro da origem
+	Image Contour	Contorno da imagem
+	Value Channel	Canal de valor
+	Invert Input	Inverter entrada
+	Value Threshold	Limiar de valor
+	Pre-Blur	Desfoque prévio
+	Contour	Contorno
+	Wave Motion	Movimento da onda
+	Lifespan (sec)	Duração (s)
+	Reflection	Reflexo
+	Taper Front	Afinar no início
+	Taper Back	Afinar no fim
+	Taper Both	Afinar nos dois
+	Sine	Senoidal
+	Sawtooth Out	Dente de serra para fora
+	Sawtooth In	Dente de serra para dentro
+	Fade-in Time	Tempo de surgimento
+	Fade-out Time	Tempo de sumiço
+	Start Width	Largura inicial
+	End Width	Largura final
+	Woven Threads	Fios trançados
+	Overlaps	Sobreposições
+	Coverage	Cobertura
+	Shadowing	Sombreamento
+	Texture	Textura
+	Fractal Noise	Ruído fractal
+	Turbulent Basic	Turbulento básico
+	Dynamic	Dinâmico
+	Dynamic Twist	Dinâmico torcido
+	Dynamic Progressive	Dinâmico progressivo
+	Strings	Cordas
+	Block	Bloco
+	Soft Linear	Linear suave
+	Allow HDR Results	Permitir resultados HDR
+	Uniform Scaling	Escala uniforme
+	Offset Turbulence	Deslocar turbulência
+	Perspective Offset	Deslocamento em perspectiva
+	Sub Influence (%)	Influência das camadas (%)
+	Sub Settings	Ajustes das camadas
+	Sub Scaling	Escala das camadas
+	Sub Rotation	Rotação das camadas
+	Sub Offset	Deslocamento das camadas
+	Center Subscale	Centralizar subescala
+	Stencil Alpha	Estêncil de alfa
+	Stencil Luma	Estêncil de luma
+	Silhouette Alpha	Silhueta de alfa
+	Silhouette Luma	Silhueta de luma
+	Alpha Add	Somar alfa
+	Luminescent Premul	Pré-multiplicado luminoso
+	Turbulent Noise	Ruído turbulento
+	Turbulence Factor	Fator de turbulência
+	Cylinder Wrap	Enrolar em cilindro
+	Position Z	Posição Z
+	Rotation X	Rotação X
+	Rotation Y	Rotação Y
+	Rotation Z	Rotação Z
+	Rotation Order	Ordem de rotação
+	X, Y, Z	X, Y, Z
+	X, Z, Y	X, Z, Y
+	Y, X, Z	Y, X, Z
+	Y, Z, X	Y, Z, X
+	Z, X, Y	Z, X, Y
+	Z, Y, X	Z, Y, X
+	Radial Shadow	Sombra radial
+	Light Source	Fonte de luz
+	Projection Distance	Distância da projeção
+	Regular	Normal
+	Glass Edge	Borda de vidro
+	Color Influence	Influência da cor
+	Resize Layer	Redimensionar camada
+	Sphere Wrap	Enrolar em esfera
+	Reflective	Reflexivo
+	Internal Shadows	Sombras internas
+	Transparency Falloff	Queda da transparência
+	Surface Spotlight	Holofote na superfície
+	Light Only	Só a luz
+	Ball Grid	Grade de bolinhas
+	Grid Spacing	Espaço da grade
+	Ball Size	Tamanho da bolinha
+	Coloring	Coloração
+	Crisp	Nítido
+	Shading	Sombreado
+	Scatter	Espalhar
+	Scatter Motion	Movimento de espalhamento
+	Displace	Deslocar
+	Displace Property	Propriedade do deslocamento
+	Twist Angle	Ângulo de torção
+	Twist Property	Propriedade da torção
+	X Axis	Eixo X
+	Y Axis	Eixo Y
+	Rotation Axis	Eixo de rotação
+	Z Axis	Eixo Z
+	XY Axis	Eixo XY
+	XZ Axis	Eixo XZ
+	YZ Axis	Eixo YZ
+	XYZ Axis	Eixo XYZ
+	Bubble Amount	Quantidade de bolhas
+	Bubble Speed	Velocidade das bolhas
+	Wobble Amplitude	Amplitude da oscilação
+	Wobble Frequency	Frequência da oscilação
+	Bubble Size	Tamanho da bolha
+	Reflection Type	Tipo de reflexo
+	Liquid	Líquido
+	Shading Type	Tipo de sombreamento
+	Fade Inwards	Esmaecer para dentro
+	Fade Outwards	Esmaecer para fora
+	Foam	Espuma
+	Draft + Flow Map	Rascunho + mapa de fluxo
+	Rendered	Renderizado
+	Producer	Emissor
+	Producer X Size	Tamanho X do emissor
+	Producer Y Size	Tamanho Y do emissor
+	Producer Orientation	Orientação do emissor
+	Zoom Producer Point	Zoom no ponto de emissão
+	Production Rate	Taxa de produção
+	Size Variance	Variação de tamanho
+	Lifespan	Tempo de vida
+	Bubble Growth Speed	Velocidade de crescimento
+	Initial Speed	Velocidade inicial
+	Physics	Física
+	Initial Direction	Direção inicial
+	Wind Speed	Velocidade do vento
+	Wind Direction	Direção do vento
+	Wobble Amount	Quantidade de oscilação
+	Repulsion	Repulsão
+	Pop Velocity	Velocidade de estouro
+	Viscosity	Viscosidade
+	Stickiness	Aderência
+	Universe Size	Tamanho do universo
+	Rendering	Renderização
+	Transparent	Transparente
+	Solid Old on Top	Sólido, antigas na frente
+	Solid New on Top	Sólido, novas na frente
+	Bubble Texture	Textura da bolha
+	Default Bubble	Bolha padrão
+	Spit	Saliva
+	Bubblegum	Chiclete
+	Dishwater	Detergente
+	Milky	Leitosa
+	User Defined	Definida pelo usuário
+	Bubble Orientation	Orientação da bolha
+	Fixed	Fixa
+	Physical Orientation	Orientação física
+	Bubble Velocity	Velocidade da bolha
+	Reflection Strength	Força do reflexo
+	Reflection Convergence	Convergência do reflexo
+	Flow Map Steepness	Inclinação do mapa de fluxo
+	Flow Map	Mapa de fluxo
+	Flow Map Fits	Mapa de fluxo se ajusta a
+	Universe	Universo
+	Simulation Quality	Qualidade da simulação
+	Intense	Intensa
+	Liquid Particles	Partículas líquidas
+	Birth Rate	Taxa de nascimento
+	Longevity (sec)	Tempo de vida (s)
+	Gravity	Gravidade
+	Resistance	Resistência
+	Extra	Extra
+	Explosive	Explosiva
+	Direction Axis	Eixo de direção
+	Cone Axis	Cone no eixo
+	Viscouse	Viscosa
+	Twirly	Torcida
+	Vortex	Vórtice
+	Jet Sideways	Jato lateral
+	Fractal Omni	Fractal em todas as direções
+	Fractal Uni	Fractal em uma direção
+	Blob Influence	Influência da gota
+	Influence Map	Mapa de influência
+	Constant Blobs	Gotas constantes
+	Blob In	Gota surgindo
+	Blob Out	Gota sumindo
+	Blob In & Out	Gota surgindo e sumindo
+	Blob Birth Size	Tamanho da gota ao nascer
+	Blob Death Size	Tamanho da gota ao morrer
+	Comp Lights	Luzes da comp.
+	Material Opacity	Opacidade do material
+	Particle Emitter 2D	Emissor de partículas 2D
+	Inherit Velocity %	Herdar velocidade %
+	Particle Type	Tipo de partícula
+	Particle	Partícula
+	Line	Linha
+	Shaded Sphere	Esfera sombreada
+	Faded Sphere	Esfera esmaecida
+	Bubble	Bolha
+	Motion Polygon	Polígono em movimento
+	Tri-Polygon	Triângulo
+	Cube	Cubo
+	Textured Square	Quadrado com textura
+	Birth Size	Tamanho ao nascer
+	Death Size	Tamanho ao morrer
+	Size Variation	Variação do tamanho
+	Opacity Map	Mapa de opacidade
+	Fade In and Out	Surgir e sumir
+	Constant	Constante
+	Max Opacity	Opacidade máxima
+	Source Alpha Inheritance	Herança do alfa da origem
+	Color Map	Mapa de cor
+	Birth to Death	Do nascimento à morte
+	Origin to Death	Da origem à morte
+	Origin Constant	Constante da origem
+	Birth Color	Cor ao nascer
+	Death Color	Cor ao morrer
+	Black Matte	Fosco preto
+	Particle Emitter 3D	Emissor de partículas 3D
+	Position X	Posição X
+	Position Y	Posição Y
+	Radius Z	Raio Z
+	Extra Angle	Ângulo extra
+	Floor Position	Posição do chão
+	Particle Visibility	Visibilidade das partículas
+	Above Floor	Acima do chão
+	Below Floor	Abaixo do chão
+	Render Animation	Renderizar animação
+	Floor Action	Ação no chão
+	Stick	Grudar
+	Bounciness	Elasticidade
+	Random Bounciness	Elasticidade aleatória
+	Bounce Spread	Espalhamento do quique
+	Axis X	Eixo X da direção
+	Axis Y	Eixo Y da direção
+	Axis Z	Eixo Z da direção
+	Gravity X	Gravidade X
+	Gravity Y	Gravidade Y
+	Gravity Z	Gravidade Z
+	Texture Time	Tempo da textura
+	Current	Atual
+	Align To Direction	Alinhar à direção
+	Rotation Speed (°/s)	Velocidade de rotação (°/s)
+	Initial Rotation	Rotação inicial
+	Random Initial Rotation	Rotação inicial aleatória
+	Random Rotation Speed	Velocidade de rotação aleatória
+	Random Axis	Eixo aleatório
+	Color At Birth	Cor ao nascer (0%)
+	Color At 25%	Cor em 25%
+	Color At 50%	Cor em 50%
+	Color At 75%	Cor em 75%
+	Color At Death	Cor ao morrer (100%)
+	Volume Shade (approx.)	Sombra de volume (aprox.)
+	Extras	Extras
+	FOV	Campo de visão
+	Fog	Névoa
+	Fog Color	Cor da névoa
+	Light X	Luz X
+	Light Y	Luz Y
+	Light Z	Luz Z
+	Hold Particle Release	Segurar emissão de partículas
+	Composite With Original	Compor com o original
+	Pixel Scatter	Espalhar pixels
+	Right Twist	Torção à direita
+	Left Twist	Torção à esquerda
+	Pixel Shatter	Estilhaçar pixels
+	Force	Força
+	Spinning	Giro
+	Force Center	Centro da força
+	Direction Randomness	Direção aleatória
+	Speed Randomness	Velocidade aleatória
+	Object	Objeto
+	Textured Polygon	Polígono com textura
+	Enable Depth Sort	Ativar ordem de profundidade
+	Start Time (sec)	Tempo de início (s)
+	Rainfall	Chuva
+	Drops	Gotas
+	Scene Depth	Profundidade da cena
+	Wind	Vento
+	Variation % (Wind)	Variação % (vento)
+	Influence %	Influência %
+	Background Reflection	Reflexo do fundo
+	Spread Width	Largura do espalhamento
+	Spread Height	Altura do espalhamento
+	Refracting	Refratando
+	Soft Solid	Sólido suave
+	Ground Level %	Nível do chão %
+	Embed Depth %	Profundidade de inserção %
+	Snowfall	Neve
+	Flakes	Flocos
+	Variation % (Size)	Variação % (tamanho)
+	Variation % (Speed)	Variação % (velocidade)
+	Variation % (Amount)	Variação % (quantidade)
+	Variation % (Frequency)	Variação % (frequência)
+	Stochastic Wiggle	Oscilação aleatória
+	Flake Flatness %	Achatamento do floco %
+	Background Illumination	Iluminação do fundo
+	Starfield	Campo de estrelas
+	Phase	Fase
+	Water Ripples	Ondulações na água
+	Drip Rate	Taxa de gotas
+	Rippling	Ondulação
+	Ripple Height	Altura da ondulação
+	Spreading	Propagação
+	Block Reveal	Revelar em blocos
+	Completion	Conclusão
+	Scans	Varreduras
+	Scanlines	Linhas de varredura
+	Smoothing	Suavização
+	Start Cleared	Começar vazio
+	Bilinear	Bilinear
+	Cartoon	Desenho animado
+	Edges	Bordas
+	Fill & Edges	Preenchimento e bordas
+	Detail Radius	Raio do detalhe
+	Detail Threshold	Limiar do detalhe
+	Shading Steps	Níveis de sombra
+	Shading Smoothness	Suavidade da sombra
+	Edge	Borda
+	Edge Enhancement	Realce da borda
+	Edge Black Level	Nível de preto da borda
+	Edge Contrast	Contraste da borda
+	Edge Tile Repeat	Repetir bordas em blocos
+	Expand Right	Expandir à direita
+	Expand Left	Expandir à esquerda
+	Expand Down	Expandir para baixo
+	Expand Up	Expandir para cima
+	Tiling	Repetição em blocos
+	Repeat	Repetir
+	Unfold	Desdobrar
+	Checker Flip H	Xadrez espelhado H
+	Checker Flip V	Xadrez espelhado V
+	Checker Flip	Xadrez espelhado
+	Blend Borders	Misturar bordas
+	Film Burn	Filme queimando
+	Burn	Queima
+	Glass Relief	Relevo de vidro
+	Glow Based On	Brilho baseado em
+	Color Channels	Canais de cor
+	Glow Threshold	Limiar do brilho
+	Glow Intensity	Intensidade do brilho
+	Composite Original	Compor o original
+	On Top	Na frente
+	Glow Operation	Operação do brilho
+	Glow Colors	Cores do brilho
+	Original Colors	Cores originais
+	A & B Colors	Cores A e B
+	Arbitrary Map	Mapa arbitrário
+	Color Looping	Repetição de cores
+	Sawtooth A>B	Dente de serra A>B
+	Sawtooth B>A	Dente de serra B>A
+	Triangle A>B>A	Triângulo A>B>A
+	Triangle B>A>B	Triângulo B>A>B
+	Color Loops	Ciclos de cor
+	Color Phase	Fase da cor
+	A & B Midpoint	Ponto médio A e B
+	Color A	Cor A
+	Color B	Cor B
+	Glow Dimensions	Dimensões do brilho
+	Hexagonal Tiles	Blocos hexagonais
+	Mirrored	Espelhado
+	Rotated	Girado
+	Lock Center Tile	Travar bloco central
+	Smearing	Borrão
+	Mirroring	Espelhamento
+	Flower	Flor
+	Starlish	Estrela
+	Wheel	Roda
+	Triangles	Triângulos
+	Floating Center	Centro flutuante
+	Tile Center	Centro do bloco
+	Tile Width	Largura do bloco
+	Tile Height	Altura do bloco
+	Output Width	Largura da saída
+	Output Height	Altura da saída
+	Mirror Edges	Espelhar bordas
+	Horizontal Phase Shift	Mudança de fase horizontal
+	Plastic Shading	Sombreamento plástico
+	Cut Min	Corte mínimo
+	Cut Max	Corte máximo
+	Ambient Light Color	Cor da luz ambiente
+	Dust	Poeira
+	Scatter Amount	Quantidade de espalhamento
+	Grain	Grão
+	Both	Ambos
+	Scatter Randomness	Espalhamento aleatório
+	Grid Wipe	Revelar em grade
+	Tiles	Blocos
+	Doors	Portas
+	Rectangular	Retangular
+	Reverse Transition	Inverter transição
+	Iris Wipe	Revelar em íris
+	Iris Center	Centro da íris
+	Iris Points	Pontos da íris
+	Outer Radius	Raio externo
+	Use Inner Radius	Usar raio interno
+	Light Wipe	Revelar com luz
+	Radial Scale Wipe	Revelar em escala radial
+	Wipe Center	Centro da transição
+	Counterclockwise	Anti-horário
+	Serrated Wipe	Revelar com serra
+	Spikes	Pontas
+	RoboJaw	Garra robô
+	Waves	Ondas
+	Twist Wipe	Revelar com torção
+	Axis	Eixo
+	Tile and Mirror	Repetir e espelhar
+	Motion: Particles	Motion: partículas
+	Motion: Light and Energy	Motion: luz e energia
+	Motion: Style	Motion: estilo
+	Motion: Distort	Motion: distorção
+	Motion: Reveal	Motion: revelar
+	Rise	Subir
+	Drop	Cair
+	To the Left	Para a esquerda
+	To the Right	Para a direita
+	Pop	Estourar
+	All Together	Tudo junto
+	Word by Word	Palavra por palavra
+	Letter by Letter	Letra por letra
+	Words said	Palavras faladas
+	Stop Following	Parar de seguir
+	Animate Text	Animar texto
+	Graph Editor	Editor de gráficos
+	Times per second	Vezes por segundo
+	times/s	vezes/s
+	Add Keyframe	Adicionar quadro-chave
+	Remove Keyframe	Remover quadro-chave
+	Select a clip to see how its properties move	Selecione um clipe para ver como as propriedades dele se movem
+	Open in Graph Editor	Abrir no editor de gráficos

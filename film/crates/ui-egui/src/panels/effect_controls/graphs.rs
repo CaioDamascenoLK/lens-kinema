@@ -1,6 +1,6 @@
 //! Inline value and velocity graphs for an effect parameter.
 
-use craft::timeline::ui::{Cell, DragEvent, GraphCurve, GraphEditor, GraphKey, GraphLayout, GraphMode, GraphRange, GraphScale, HandleSide, KeyframeId};
+use craft::timeline::ui::{Cell, DragEvent, GraphCurve, GraphEditor, GraphKey, GraphLayout, GraphMode, GraphRange, GraphScale, GraphAction, HandleSide, KeyframeId};
 use craft::ui::contract::{Bind, Props as _, Show as _};
 use craft::ui::runtime::env::Env;
 use kinema_film_project::{ClipId, Interpolation, ParamDef, ParamKind, ParamValue};
@@ -71,6 +71,16 @@ fn speed_steps(n: usize, frame: f64) -> usize {
 
 /// Fills one detail cell with the parameter's inline graph or its range labels.
 pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, cell: Cell, at: ParamAt<'_>, speed: bool) {
+    graph(app, ui, cell, at, speed, None);
+}
+
+/// The parameter's graph over `area`, with the bar that switches between value and speed, fits the view and eases
+/// (the Graph Editor panel).
+pub(super) fn full(app: &mut FilmcraftApp, ui: &mut egui::Ui, at: ParamAt<'_>, area: egui::Rect, playhead: Tick) {
+    graph(app, ui, Cell::DetailLane, at, false, Some((area, playhead)));
+}
+
+fn graph(app: &mut FilmcraftApp, ui: &mut egui::Ui, cell: Cell, at: ParamAt<'_>, speed: bool, full: Option<(egui::Rect, Tick)>) {
     let ParamAt { clip, it, idx, e, mask, pd } = at;
     let param = match mask {
         Some(m) => e.masks.get(m).and_then(|m| m.param(pd.id)),
@@ -78,7 +88,12 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, cell: Cell, at: Pa
     };
     let Some(param) = param else { return };
     let pkey = mask.map_or_else(|| pd.id.to_owned(), |m| format!("mask{m}.{}", pd.id));
-    let range_key = format!("{}:{speed}", rows::graph_key(clip, idx, &pkey));
+    let range_key = match full {
+        Some(_) => format!("{}:full", rows::graph_key(clip, idx, &pkey)),
+        None => format!("{}:{speed}", rows::graph_key(clip, idx, &pkey)),
+    };
+    // the large graph's own buttons choose what it shows
+    let speed = if full.is_some() { app.ui.graph_ranges.get(&range_key).is_some_and(|r| r.mode == GraphMode::Speed) } else { speed };
     let n = (ui.available_width() / 2.0).max(8.0) as usize;
     let duration = it.duration.0.max(1) as f64;
     let rate = it.speed.abs().max(1e-6);
@@ -178,10 +193,42 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, cell: Cell, at: Pa
     }
     // read before the editor runs: its plot takes the clicks
     let double = ui.input(|i| i.pointer.button_double_clicked(egui::PointerButton::Primary).then(|| i.pointer.interact_pos()).flatten());
-    let output = GraphEditor::new(rows::param_label(pd), Bind::bound(&mut range), &curves, &selected)
-        .layout(GraphLayout::Inline)
-        .automation_key(format!("effectControls.{}.graph", pd.id))
-        .show(ui);
+    let editor = GraphEditor::new(rows::param_label(pd), Bind::bound(&mut range), &curves, &selected);
+    let output = match full {
+        Some((area, playhead)) => editor.playhead(playhead).automation_key("graphEditor.graph").show_at(ui, area),
+        None => editor.layout(GraphLayout::Inline).automation_key(format!("effectControls.{}.graph", pd.id)).show(ui),
+    };
+    for action in &output.actions {
+        let done = match action {
+            GraphAction::Delete => {
+                keys::delete_selection(app);
+                Ok(())
+            }
+            GraphAction::FitSelection => {
+                let values = curves.iter().flat_map(|c| &c.keys).filter(|k| selected.contains(&k.id)).map(|k| k.value);
+                let (low, high) = values.fold((f64::INFINITY, f64::NEG_INFINITY), |(low, high), v| (low.min(v), high.max(v)));
+                if low <= high {
+                    let room = ((high - low) * 0.1).max(0.5);
+                    (range.low, range.high, range.auto_zoom) = (low - room, high + room, false);
+                }
+                Ok(())
+            }
+            GraphAction::FitAll => {
+                (range.low, range.high) = craft::timeline::ui::auto_range(&curves, range.mode);
+                Ok(())
+            }
+            GraphAction::EasyEase => keys::easy_ease(app, "autoBezier").map(drop),
+            GraphAction::EasyEaseIn => keys::easy_ease(app, "easeIn").map(drop),
+            GraphAction::EasyEaseOut => keys::easy_ease(app, "easeOut").map(drop),
+            GraphAction::Hold => keys::convert_selection(app, "hold"),
+            GraphAction::Linear => keys::convert_selection(app, "linear"),
+            GraphAction::AutoBezier => keys::convert_selection(app, "autoBezier"),
+            _ => Ok(()),
+        };
+        if let Err(error) = done {
+            app.ui.status = error;
+        }
+    }
     app.ui.graph_ranges.insert(range_key, range);
     if !speed {
         insert_on_double_click(app, ui, double, &output.response, at, &curves, range);
@@ -204,15 +251,28 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, cell: Cell, at: Pa
                 edits.push(params);
             }
         }
-        if !edits.is_empty() {
+        if moved.delta_value == 0.0 {
+            edits.clear();
+        }
+        // The large graph moves keys in time too, by whole frames; the small one never does.
+        let rate = app.session.sequence_rate();
+        let delta = rate.snap_nearest(moved.delta_time);
+        let picked = app.ui.keyframe_selection.clone();
+        if !edits.is_empty() || delta != Tick::ZERO && !picked.is_empty() {
             let result = app.session.edit_group("Keyframe", |session| {
                 for params in edits {
                     session.execute("effects.setKeyframe", params)?;
                 }
-                Ok(())
+                if delta == Tick::ZERO || picked.is_empty() {
+                    return Ok(None);
+                }
+                let moved = session.execute("effects.moveKeyframes", json!({"keyframes": picked, "delta": delta.0}))?;
+                Ok(serde_json::from_value::<Vec<KeyframeRef>>(moved["keyframes"].clone()).ok())
             });
-            if let Err(error) = result {
-                app.ui.status = error.to_string();
+            match result {
+                Ok(Some(selection)) => app.ui.keyframe_selection = selection,
+                Ok(None) => {}
+                Err(error) => app.ui.status = error.to_string(),
             }
         }
     }

@@ -26,6 +26,7 @@ pub mod mixer;
 pub mod multicam;
 pub mod narration;
 pub mod script;
+pub mod text_animation;
 pub mod transcript;
 pub mod vtransition;
 
@@ -41,7 +42,7 @@ pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, eff
 pub use essential::{AudioType, EssentialSound};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, GraphicMeta, LayerExtra, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
-pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
+pub use keyframe::{Interpolation, Keyframe, Param, ParamValue, Wiggle};
 pub use mask::{Mask, MaskMode, MaskPath, MaskVertex, TrackMethod};
 pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
@@ -50,6 +51,7 @@ pub use script::{
     ScriptColor, ScriptDocument, ScriptElement, ScriptLine, ScriptLineColor, ScriptLineId, ScriptMark, ScriptMarkId, ScriptSlate, ScriptSlateId, ScriptTake,
     ScriptTakeId,
 };
+pub use text_animation::{Pose, SaidWords, TextAnimation, TextMove, TextUnit};
 pub use transcript::{Speaker, Transcript, Word};
 
 macro_rules! id_type {

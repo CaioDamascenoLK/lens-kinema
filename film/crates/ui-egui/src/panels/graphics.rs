@@ -35,6 +35,7 @@ use serde_json::{Value, json};
 use crate::FilmcraftApp;
 use crate::state::{GfxEdit, Tool};
 
+mod animation;
 mod canvas;
 mod handles;
 mod layer_identity;

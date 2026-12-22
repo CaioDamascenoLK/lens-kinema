@@ -7,6 +7,8 @@
 //! through Responsive Design – Time, per-character style runs, responsive pins resolved (pinned
 //! layers move, pinned shapes resize), and the roll / crawl offset applied to every layer.
 
+mod animation;
+
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -411,6 +413,18 @@ fn paint_mixed_gradient(input: MixedGradient<'_>) {
     }
 }
 
+/// `layout` with only the glyphs of the bytes `part`, in their places. The lines under and through
+/// the text go with the empty part.
+fn part_of(layout: &Layout, part: &std::ops::Range<usize>) -> Layout {
+    let mut l = layout.clone();
+    l.glyphs.retain(|g| part.contains(&g.cluster));
+    if !part.is_empty() {
+        l.underlines.clear();
+        l.underline_runs.clear();
+    }
+    l
+}
+
 /// Rasterise one layer with layer→device transform `m`, clipped to a `cw`×`ch` canvas.
 pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
     if !spec.enabled || spec.transform.opacity <= 0.0 {
@@ -420,7 +434,10 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     let ap = &spec.appearance;
     let text = match &spec.content {
         LayerContent::Text(t) => {
-            let l = text_layout(t);
+            let l = match &spec.only {
+                Some(part) => Arc::new(part_of(&text_layout(t), part)),
+                None => text_layout(t),
+            };
             if l.glyphs.is_empty() && l.underlines.is_empty() && ap.background.is_none() {
                 return None;
             }
@@ -487,6 +504,11 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     let strokes: Vec<_> = ap.strokes.iter().map(|stroke| stroke_cover.prepare(stroke)).collect();
     let outer = |k: u32| k != 1 && k != 2;
     let bg = ap.background.map(|(c, pad, r)| {
+        // a word's box is the word's; the text's is there without its letters (`only` is empty)
+        let lb = match (&text, &spec.only) {
+            (Some(l), Some(part)) if !part.is_empty() => animation::part_bounds(l, part),
+            _ => lb,
+        };
         let p = kinema_film_text::Path::round_rect(lb[0] - pad, lb[1] - pad, lb[2] + pad, lb[3] + pad, r).transformed(m);
         let mut bm = Mask::new(w, h);
         fill_into(&p, &mut bm, -x0 as f32, -y0 as f32);
@@ -726,8 +748,19 @@ pub fn apply_roll(meta: &GraphicMeta, specs: &mut [LayerSpec], u: Tick, d: Tick,
 /// Draw all layers of a graphic clip at media time `mt` onto `out`; `m` maps graphic canvas
 /// pixels to `out` pixels.
 pub fn render_graphic(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image) {
-    let specs: Vec<LayerSpec> = item_layer_specs(item, mt, canvas).into_iter().map(|(_, s)| s).collect();
-    draw_specs(&specs, m, out);
+    draw_specs(&drawn_specs(item, mt, canvas), m, out);
+}
+
+/// [`item_layer_specs`] as they are drawn: taken apart and moved by the clip's animation.
+fn drawn_specs(item: &TrackItem, mt: Tick, canvas: (u32, u32)) -> Vec<LayerSpec> {
+    let specs = item_layer_specs(item, mt, canvas).into_iter().map(|(_, s)| s).collect();
+    match item.graphic.as_deref().and_then(|m| m.animation.as_ref()) {
+        Some(a) => {
+            let (_, u, d) = graphic_time(item, mt);
+            animation::animate(a, specs, u, d, canvas)
+        }
+        None => specs,
+    }
 }
 
 /// Draw a graphic's layers (an effect list, without clip settings) at time `t` onto `out`.
@@ -747,7 +780,7 @@ fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image) {
 /// All layers composed into one tight image (for the GPU plan): `(image, x, y)` in output pixels.
 pub fn render_graphic_tight(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, w: usize, h: usize) -> Option<(Image, i32, i32)> {
     let rasters: Vec<Arc<LayerRaster>> =
-        item_layer_specs(item, mt, canvas).iter().filter_map(|(_, spec)| raster_layer_cached(spec, &xform(&m.then_apply(&layer_matrix(spec))), w, h)).collect();
+        drawn_specs(item, mt, canvas).iter().filter_map(|spec| raster_layer_cached(spec, &xform(&m.then_apply(&layer_matrix(spec))), w, h)).collect();
     let x0 = rasters.iter().map(|r| r.x).min()?.max(0);
     let y0 = rasters.iter().map(|r| r.y).min()?.max(0);
     let x1 = rasters.iter().map(|r| r.x + r.img.w as i32).max()?.min(w as i32);

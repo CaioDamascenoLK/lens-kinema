@@ -7,7 +7,7 @@ fn set(e: &mut EffectInstance, k: &str, v: ParamValue) {
 }
 
 /// A 5 s graphic clip holding `layers` (canvas 400×300 at 25 fps).
-fn graphic_item(layers: Vec<EffectInstance>) -> TrackItem {
+pub(super) fn graphic_item(layers: Vec<EffectInstance>) -> TrackItem {
     let mut p = kinema_film_project::Project::new("t");
     let rate = kinema_film_time::FrameRate::FPS_25;
     let g = p.add_item("G", kinema_film_project::Label::Rose, kinema_film_project::ItemKind::Graphic { width: 400, height: 300, rate }, None);

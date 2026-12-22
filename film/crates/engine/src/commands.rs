@@ -4146,6 +4146,15 @@ fn build() -> Vec<CommandSpec> {
             }
         ),
         cmd!(
+            "effects.setWiggle",
+            "Wiggle",
+            [],
+            None,
+            r#"{"clip":id,"effect":str|index,"param":str,"mask":n?,"frequency":perSecond?,"amount":n?,"seed":n?,"off":bool?,"merge":bool?}"#,
+            has_seq,
+            set_wiggle
+        ),
+        cmd!(
             "effects.toggleAnimation",
             "Toggle Animation",
             [],
@@ -4681,6 +4690,53 @@ fn parse_interpolation(name: &str) -> kinema_film_project::Interpolation {
 /// the playhead fallback is pinned to the clip's last tick. `add` replies `{added, mediaTime}`:
 /// whether it added the keyframe or (it is a toggle) removed the one there, and the media time of
 /// that keyframe. `delete` replies `{removed}`: whether a keyframe sat exactly at `mediaTime`.
+/// A number or a point that never stands still ([`kinema_film_project::Wiggle`]), with or without
+/// keyframes. What is left out keeps its value, or starts from a gentle one.
+fn set_wiggle(s: &mut Session, p: &Value) -> Result<Value> {
+    const ID: &str = "effects.setWiggle";
+    let c = clip_p(p, "clip").ok_or_else(|| bad(ID, "need `clip`"))?;
+    let pid = str_p(p, "param").ok_or_else(|| bad(ID, "need `param`"))?.to_string();
+    let eff = p.get("effect").cloned().unwrap_or(json!("motion"));
+    let number = |key: &str, max: f64| match f64_p(p, key) {
+        Some(v) if v.is_finite() && (0.0..=max).contains(&v) => Ok(Some(v)),
+        Some(_) => Err(bad(ID, format!("`{key}` must be between 0 and {max}"))),
+        None => Ok(None),
+    };
+    let (frequency, amount) = (number("frequency", 60.0)?, number("amount", 100_000.0)?);
+    let seed = u64_p(p, "seed").map(|v| v as u32);
+    let off = bool_p(p, "off").unwrap_or(false);
+    let merge = merge_key_p(p, || format!("wiggle:{}:{eff}:{pid}:{}", c.0, p.get("mask").unwrap_or(&Value::Null)));
+    s.edit_sequence_as("Wiggle", merge.as_deref(), |q, _, _| {
+        let (_, it) = q.find_item_mut(c).ok_or(kinema_film_edit::EditError::NoItem(c))?;
+        let index = match &eff {
+            Value::Number(n) => n.as_u64().map(|n| n as usize),
+            Value::String(sid) => it.effects.iter().position(|e| &e.effect == sid),
+            _ => None,
+        };
+        let index = index.filter(|i| *i < it.effects.len()).ok_or_else(|| bad(ID, "no such effect"))?;
+        let prm = crate::masks::target_param(&mut it.effects[index], p, &pid).ok_or_else(|| bad(ID, "no such param"))?;
+        let gentle = match &prm.value {
+            // percent and degrees; a point moves in pixels
+            ParamValue::Float(_) => 5.0,
+            ParamValue::Vec2(_) => 20.0,
+            _ => return Err(bad(ID, format!("`{pid}` is not a number or a point"))),
+        };
+        prm.wiggle = if off {
+            None
+        } else {
+            // two properties of a clip don't move alike
+            let own = pid.bytes().fold(c.0 as u32 ^ index as u32, |h, b| h.wrapping_mul(31).wrapping_add(u32::from(b)));
+            let was = prm.wiggle.unwrap_or(kinema_film_project::Wiggle { frequency: 2.0, amount: gentle, seed: own });
+            Some(kinema_film_project::Wiggle {
+                frequency: frequency.unwrap_or(was.frequency),
+                amount: amount.unwrap_or(was.amount),
+                seed: seed.unwrap_or(was.seed),
+            })
+        };
+        Ok(json!({"wiggle": prm.wiggle}))
+    })
+}
+
 fn keyframe_op(s: &mut Session, p: &Value, op: &str) -> Result<Value> {
     let c = clip_p(p, "clip").ok_or_else(|| bad("keyframe", "need `clip`"))?;
     let pid = str_p(p, "param").ok_or_else(|| bad("keyframe", "need `param`"))?.to_string();

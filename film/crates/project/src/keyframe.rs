@@ -189,11 +189,55 @@ pub struct Param {
     /// Sorted by time. Empty = static.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub keyframes: Vec<Keyframe>,
+    /// A restless movement around the value, keyframed or not (After Effects' `wiggle`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wiggle: Option<Wiggle>,
+}
+
+/// A smooth random movement: `frequency` times a second, up to `amount` away from the value in its
+/// own units. The same `seed` always moves the same way.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Wiggle {
+    pub frequency: f64,
+    pub amount: f64,
+    #[serde(default)]
+    pub seed: u32,
+}
+
+impl Wiggle {
+    /// How far component `n` of the value is from its place at `t`, within ±`amount`.
+    pub fn offset(&self, t: Tick, n: usize) -> f64 {
+        if !(self.frequency.is_finite() && self.amount.is_finite()) || self.frequency <= 0.0 {
+            return 0.0;
+        }
+        let x = t.seconds() * self.frequency;
+        // a broad move with a finer one on it, so it doesn't look like a pendulum
+        let noise = smooth_noise(x, self.seed, n as u64 * 2) * 0.75 + smooth_noise(x * 2.0 + 0.37, self.seed, n as u64 * 2 + 1) * 0.25;
+        noise * self.amount
+    }
+}
+
+/// Smooth noise in −1..1 with a new random value at every whole `x`.
+fn smooth_noise(x: f64, seed: u32, channel: u64) -> f64 {
+    let at = |i: i64| {
+        let mut h = (i as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ (u64::from(seed) << 32 | channel).wrapping_mul(0xC2B2_AE3D_27D4_EB4F);
+        h = (h ^ (h >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        h = (h ^ (h >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        ((h ^ (h >> 31)) >> 11) as f64 / (1u64 << 53) as f64 * 2.0 - 1.0
+    };
+    let i = x.floor();
+    let u = x - i;
+    let (a, b) = (at(i as i64), at(i as i64 + 1));
+    a + (b - a) * u * u * (3.0 - 2.0 * u)
 }
 
 impl Param {
     pub fn new(value: ParamValue) -> Self {
-        Self { value, keyframes: Vec::new() }
+        Self { value, keyframes: Vec::new(), wiggle: None }
+    }
+    /// Whether the value changes over time, by keyframes or by a wiggle.
+    pub fn moves(&self) -> bool {
+        self.is_animated() || self.wiggle.is_some()
     }
     pub fn is_animated(&self) -> bool {
         !self.keyframes.is_empty()
@@ -228,13 +272,13 @@ impl Param {
         if self.keyframes.is_empty() {
             self.keyframes.push(Keyframe::new(t, self.value.clone()));
         } else {
-            self.value = self.value_at(t);
+            self.value = self.rest_at(t);
             self.keyframes.clear();
         }
     }
 
     pub fn add_keyframe(&mut self, t: Tick) {
-        let v = self.value_at(t);
+        let v = self.rest_at(t);
         if self.keyframes.is_empty() {
             self.value = v.clone();
         }
@@ -265,8 +309,21 @@ impl Param {
         }
     }
 
-    /// Evaluate at clip time `t`.
+    /// Evaluate at clip time `t`, as drawn: the keyframes' value and the wiggle around it.
     pub fn value_at(&self, t: Tick) -> ParamValue {
+        let value = self.rest_at(t);
+        let Some(w) = self.wiggle else { return value };
+        match &value {
+            ParamValue::Float(_) | ParamValue::Vec2(_) => {
+                let moved: Vec<f64> = value.components().iter().enumerate().map(|(n, v)| v + w.offset(t, n)).collect();
+                ParamValue::from_components(&value, &moved)
+            }
+            _ => value,
+        }
+    }
+
+    /// The value at clip time `t` without its wiggle: what a control shows and edits.
+    pub fn rest_at(&self, t: Tick) -> ParamValue {
         let k = &self.keyframes;
         if k.is_empty() {
             return self.value.clone();
@@ -422,6 +479,23 @@ pub fn cubic_bezier_y_for_x(x1: f64, y1: f64, x2: f64, y2: f64, x: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_wiggle_moves_around_the_value_and_leaves_the_control_still() {
+        let mut p = Param::new(ParamValue::Vec2(Vec2::new(100.0, 50.0)));
+        p.wiggle = Some(Wiggle { frequency: 3.0, amount: 10.0, seed: 7 });
+        let at = |p: &Param, s: f64| p.value_at(Tick::from_seconds_f64(s)).as_vec2().unwrap();
+        let seen: Vec<Vec2> = (0..200).map(|i| at(&p, f64::from(i) * 0.05)).collect();
+        assert!(seen.iter().all(|v| (v.x - 100.0).abs() <= 10.0 && (v.y - 50.0).abs() <= 10.0));
+        assert!(seen.iter().any(|v| (v.x - 100.0).abs() > 5.0) && seen.iter().any(|v| (v.x - 100.0 - (v.y - 50.0)).abs() > 3.0), "x and y apart");
+        // smooth: no jump within a sixtieth of a second
+        assert!((0..600).all(|i| (at(&p, f64::from(i) / 60.0).x - at(&p, f64::from(i + 1) / 60.0).x).abs() < 4.0));
+        assert_eq!(at(&p, 1.3), at(&p.clone(), 1.3), "the same every time");
+        assert_eq!(p.rest_at(Tick::from_seconds_f64(1.3)), p.value);
+        assert!(p.moves() && !p.is_animated());
+        let json = serde_json::to_value(Param::new(ParamValue::Float(1.0))).unwrap();
+        assert!(json.get("wiggle").is_none(), "a still project saves as before");
+    }
 
     #[test]
     fn linear_and_hold() {

@@ -24,6 +24,7 @@ use kinema_film_project::gtemplate::{
     self, ControlKind, FontResource, GraphicsTemplate, TEMPLATE_EXTENSION, TemplateControl, base64_decode, base64_encode, builtin_templates, ensure_uids,
     layer_uid,
 };
+use kinema_film_project::{CaptionAnimation, CaptionWords, SaidWords, TextAnimation, TextMove, TextUnit};
 use kinema_film_project::{ClipId, EffectInstance, ItemId, ItemKind, Label, ParamValue, Project, TrackItem};
 use kinema_film_render::graphic_clip::{item_layer_specs, layer_bounds};
 use kinema_film_time::Tick;
@@ -680,6 +681,56 @@ fn set_roll(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"clip": clip.0, "roll": serde_json::to_value(&m.roll).unwrap_or_default()}))
 }
 
+/// How the graphic's text comes in and goes out ([`TextAnimation`]), on every graphic clip selected
+/// or named.
+fn set_animation(s: &mut Session, p: &Value) -> Result<Value> {
+    const ID: &str = "graphics.setAnimation";
+    let clips: Vec<ClipId> = match p.get("clips").and_then(Value::as_array) {
+        Some(a) => a.iter().filter_map(Value::as_u64).map(ClipId).collect(),
+        None if p.get("clip").is_some() => target_clip(s, p).into_iter().collect(),
+        None => {
+            let picked: Vec<ClipId> = s.state.selection.iter().copied().filter(|c| clip_item(s, *c).is_ok_and(|it| it.effects.iter().any(graphic::is_layer))).collect();
+            if picked.is_empty() { target_clip(s, p).into_iter().collect() } else { picked }
+        }
+    };
+    let Some(&first) = clips.first() else { return Err(bad(ID, "no graphic clip")) };
+    let way = |key: &str| match str_p(p, key) {
+        Some(m) => TextMove::from_id(m)
+            .map(Some)
+            .ok_or_else(|| bad(ID, format!("unknown `{key}` `{m}` ({})", TextMove::ALL.map(TextMove::id).join(", ")))),
+        None => Ok(None),
+    };
+    let (enter, exit) = (way("enter")?, way("exit")?);
+    let by = match str_p(p, "by") {
+        Some(u) => Some(TextUnit::from_id(u).ok_or_else(|| bad(ID, format!("unknown `by` `{u}` ({})", TextUnit::ALL.map(TextUnit::id).join(", "))))?),
+        None => None,
+    };
+    let (enter_time, exit_time) = (dur_p(s, p, "enter"), dur_p(s, p, "exit"));
+    let words = bool_p(p, "words");
+    let merge = gesture_merge(s, p, ID, first);
+    let shown = s.edit_sequence_as("Animate Text", merge.as_deref(), |q, _, _| {
+        let mut shown = None;
+        for clip in &clips {
+            let (_, it) = q.find_item_mut(*clip).ok_or(kinema_film_edit::EditError::NoItem(*clip))?;
+            let mut m = it.graphic.as_deref().cloned().unwrap_or_default();
+            let mut a = m.animation.take().unwrap_or_default();
+            a.enter = enter.unwrap_or(a.enter);
+            a.exit = exit.unwrap_or(a.exit);
+            a.by = by.unwrap_or(a.by);
+            a.enter_time = enter_time.unwrap_or(a.enter_time).max(Tick(1));
+            a.exit_time = exit_time.unwrap_or(a.exit_time).max(Tick(1));
+            if words == Some(false) {
+                a.said = None;
+            }
+            shown.get_or_insert_with(|| a.clone());
+            m.animation = (a != TextAnimation::default()).then_some(a);
+            it.graphic = (!m.is_empty()).then(|| Box::new(m));
+        }
+        Ok(shown)
+    })?;
+    Ok(json!({"clips": clips.iter().map(|c| c.0).collect::<Vec<_>>(), "animation": serde_json::to_value(&shown).unwrap_or_default()}))
+}
+
 fn set_responsive_time(s: &mut Session, p: &Value) -> Result<Value> {
     let clip = target_clip(s, p).ok_or_else(|| bad("graphics.setResponsiveTime", "no graphic clip"))?;
     let (intro, outro) = (dur_p(s, p, "intro"), dur_p(s, p, "outro"));
@@ -1024,6 +1075,15 @@ fn upgrade_captions(s: &mut Session, p: &Value) -> Result<Value> {
         let clip = place_video_clip(s, "graphics.upgradeCaption", &name, &q, "Upgrade Caption to Graphic", vec![layer], move |pr, (w, h, rate)| {
             (crate::graphics::graphic_source(pr, w, h, rate), dur)
         })?;
+        // its words keep moving as they are said
+        if st.animation != CaptionAnimation::None {
+            let words = CaptionWords { duration: c.duration, starts: c.word_starts() };
+            let said = SaidWords { look: st.animation, highlight: st.highlight_color, words };
+            edit_meta(s, clip, "Upgrade Caption to Graphic", None, |m, _| {
+                m.animation = Some(TextAnimation { said: Some(said), ..Default::default() });
+                Ok(())
+            })?;
+        }
         clips.push(clip.0);
     }
     let del: Vec<ClipId> = jobs.iter().map(|j| j.0.id).collect();
@@ -1331,6 +1391,14 @@ pub fn commands() -> Vec<CommandSpec> {
             r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_roll,
+        ),
+        spec(
+            "graphics.setAnimation",
+            "Animate Text",
+            &[],
+            r#"{"clip":id?,"clips":[id]?,"enter":"none|fade|rise|drop|left|right|zoom|pop|bounce|typewriter"?,"exit":(same)?,"by":"whole|word|letter"?,"enterSeconds":s?,"exitSeconds":s? (or …Frames),"words":false? (stop following the words said),"merge":bool|key?,"begin":bool?}"#,
+            has_graphic,
+            set_animation,
         ),
         spec(
             "graphics.setResponsiveTime",

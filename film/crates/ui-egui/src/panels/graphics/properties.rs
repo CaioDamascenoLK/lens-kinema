@@ -541,6 +541,8 @@ pub fn properties(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
                     layers_section(app, ui, clip, &it, sel);
                     // ---- template properties (a graphic made from a graphics template)
                     crate::panels::graphics_templates::template_controls(app, ui, clip, &it, mt);
+                    // ---- how it comes in and goes out
+                    show_section(ui, app, "Animation", |ui| super::animation::rows(ui, &it, &mut actions));
                     let Some(l) = sel else {
                         crate::panels::graphics_templates::responsive_time(app, ui, clip, &it);
                         craft::ui::display::Text::new(tl!("Select a layer to edit its properties.")).shade(craft::ui::display::Shade::Faint).show(ui);

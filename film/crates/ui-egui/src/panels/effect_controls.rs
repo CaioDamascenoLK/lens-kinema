@@ -13,6 +13,7 @@ use serde_json::json;
 use crate::FilmcraftApp;
 use crate::state::KeyframeRef;
 
+pub(crate) mod graph_panel;
 pub(crate) mod graphs;
 pub(crate) mod keys;
 mod properties;
@@ -424,7 +425,7 @@ fn show_body(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect, clips: &[(Cl
                                     if mask.is_none() && e.effect == "warp_stabilizer" && pd.id == "stabilize" {
                                         stabilize_button(app, ui, *clip, *effect, e);
                                     } else {
-                                        let value = p.value_at(effect_time_now(item, playhead));
+                                        let value = p.rest_at(effect_time_now(item, playhead));
                                         values::show(app, ui, &values::ParamTarget::Effect { clip: *clip, idx: *effect, mask: *mask }, pd, &value);
                                     }
                                 } else if let rows::RowContent::Detail { speed, .. } = content {
@@ -570,7 +571,7 @@ mod graph_drag_tests {
         first.interp = Interpolation::Bezier;
         second.interp = Interpolation::Bezier;
         let index = item.effects.iter().position(|effect| effect.effect == "motion").unwrap();
-        item.effects[index].params.insert("position".into(), Param { value: first.value.clone(), keyframes: vec![first.clone(), second.clone()] });
+        item.effects[index].params.insert("position".into(), Param { value: first.value.clone(), keyframes: vec![first.clone(), second.clone()], wiggle: None });
         let mut app = FilmcraftApp::new(session, &egui::Context::default());
         app.ui.keyframe_selection = vec![KeyframeRef { clip: clip.0, effect: index, param: "position".into(), mask: None, time: first.time }];
         let mut harness = ui_harness(vec2(800.0, 300.0), app, move |ui, app| {
@@ -624,7 +625,7 @@ mod graph_drag_tests {
         let first = Keyframe::new(item.source_in + Tick(item.duration.0 / 4), ParamValue::Float(20.0));
         let second = Keyframe::new(item.source_in + Tick(item.duration.0 * 3 / 4), ParamValue::Float(80.0));
         let index = item.effects.iter().position(|effect| effect.effect == "motion").unwrap();
-        item.effects[index].params.insert("rotation".into(), Param { value: first.value.clone(), keyframes: vec![first, second] });
+        item.effects[index].params.insert("rotation".into(), Param { value: first.value.clone(), keyframes: vec![first, second], wiggle: None });
         let app = FilmcraftApp::new(session, &egui::Context::default());
         let mut harness = ui_harness(vec2(800.0, 300.0), app, move |ui, app| {
             let item = app.session.active_sequence().unwrap().find_item(clip).unwrap().1.clone();
@@ -682,7 +683,7 @@ mod frame_hold_tests {
     fn animate(it: &mut TrackItem, effect: &str, param: &str, from: ParamValue, to: ParamValue) {
         let (a, b) = (it.moving_source_time_at(it.start), it.moving_source_time_at(it.end() - Tick(1)));
         let e = it.effects.iter_mut().find(|e| e.effect == effect).unwrap();
-        e.params.insert(param.into(), Param { value: from.clone(), keyframes: vec![Keyframe::new(a, from), Keyframe::new(b, to)] });
+        e.params.insert(param.into(), Param { value: from.clone(), keyframes: vec![Keyframe::new(a, from), Keyframe::new(b, to)], wiggle: None });
     }
 
     /// A V1 clip and an A1 clip under the playhead, their effects animated from

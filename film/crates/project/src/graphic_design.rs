@@ -503,6 +503,9 @@ pub struct GraphicMeta {
     /// The graphics template this graphic was made from, with its editable properties.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub template: Option<crate::gtemplate::TemplateLink>,
+    /// How the text comes in, goes out and follows the words said.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animation: Option<crate::text_animation::TextAnimation>,
 }
 
 fn is_roll_off(r: &Roll) -> bool {

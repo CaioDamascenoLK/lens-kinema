@@ -19,6 +19,7 @@ pub(crate) use color::cdl;
 mod distort;
 mod immersive;
 mod lights;
+mod motion;
 mod stylize;
 mod temporal;
 mod text;
@@ -608,6 +609,8 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx) -> bool {
         "simple_text" => text::simple_text(img, e, cx),
         "metadata_burnin" => text::metadata_burnin(img, e, cx),
         id if id.starts_with("vr_") => immersive::apply(img, e, cx),
+        // The Motion floor's effects
+        id if kinema_film_project::effect::motion::is_motion(id) => return motion::apply(img, e, cx),
         _ => return false,
     }
     true

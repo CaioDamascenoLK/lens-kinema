@@ -98,7 +98,7 @@ pub fn auto_point(effect: &str, param: &str) -> Option<(f64, f64)> {
         ("four_color_gradient", "p2") => (0.75, 0.25),
         ("four_color_gradient", "p3") => (0.25, 0.75),
         ("four_color_gradient", "p4") => (0.75, 0.75),
-        _ => return None,
+        _ => return super::motion::auto_point(effect, param),
     })
 }
 
@@ -1318,7 +1318,7 @@ mod tests {
         assert_eq!(fill.kind, EffectKind::Video);
         assert_eq!(fill.category, &["Video Effects", "Generate"]);
         assert_eq!((fill.accelerated, fill.float32, fill.yuv), (false, true, false));
-        for d in effect_defs().iter().filter(|d| d.kind == EffectKind::Video && d.category.first() == Some(&"Video Effects")) {
+        for d in effect_defs().iter().filter(|d| d.kind == EffectKind::Video && d.category.first() == Some(&"Video Effects") && !super::super::motion::is_motion(d.id)) {
             let f = d.category[1];
             if f == "Obsolete" {
                 continue;

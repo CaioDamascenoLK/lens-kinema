@@ -431,3 +431,20 @@ fn lens_distortion_fill_alpha_refuses_new_keys_and_allows_removing_old_ones() {
     s.execute("effects.deleteKeyframe", json!({"clip": clip, "effect": idx, "param": "fill_alpha", "mediaTime": 0})).unwrap();
     assert_eq!(keys(&s), 0);
 }
+
+#[test]
+fn a_wiggle_goes_on_and_off_and_undoes() {
+    let mut s = demo();
+    let clip = s.active_sequence().unwrap().video_tracks[0].items[0].id;
+    let wiggle = |s: &Session| s.active_sequence().unwrap().find_item(clip).unwrap().1.effect("motion").unwrap().param("position").unwrap().wiggle;
+    s.execute("effects.setWiggle", json!({"clip": clip.0, "param": "position", "amount": 40})).unwrap();
+    let w = wiggle(&s).unwrap();
+    assert_eq!((w.frequency, w.amount), (2.0, 40.0));
+    s.execute("effects.setWiggle", json!({"clip": clip.0, "param": "position", "frequency": 5})).unwrap();
+    assert_eq!(wiggle(&s).map(|w| (w.frequency, w.amount, w.seed)), Some((5.0, 40.0, w.seed)));
+    assert!(s.execute("effects.setWiggle", json!({"clip": clip.0, "param": "position", "frequency": -1})).is_err());
+    s.execute("effects.setWiggle", json!({"clip": clip.0, "param": "position", "off": true})).unwrap();
+    assert_eq!(wiggle(&s), None);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(wiggle(&s).is_some());
+}
