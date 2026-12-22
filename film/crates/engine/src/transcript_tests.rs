@@ -992,3 +992,61 @@ fn auto_captions_keep_the_captions_request_across_the_model_download() {
     assert_eq!(cmd, "transcript.generate");
     assert!(p["captions"].is_object(), "{p}");
 }
+
+/// Captions made from speech know when each word is said, take a look, and break into short ones timed by the words.
+#[test]
+fn spoken_captions_animate_and_break_up_by_their_words() {
+    let (mut s, item, _) = session();
+    s.execute("transcript.autoCaptions", json!({"items": [item.0]})).unwrap();
+    let first = s.active_sequence().unwrap().caption_tracks[0].captions[0].clone();
+    assert_eq!(first.text, "Hello um world.");
+    let said = first.word_starts();
+    let sec = |i: usize| said[i].seconds();
+    assert!((sec(1) - sec(0) - 0.4).abs() < 0.05 && (sec(2) - sec(1) - 0.4).abs() < 0.05, "the transcript's times, not an even spread: {said:?}");
+
+    s.execute("captions.setStyle", json!({"track": "C1", "position": [0.5, 0.4]})).unwrap();
+    let undo = s.history.undo.len();
+    for look in crate::captions::LOOKS {
+        s.execute("captions.applyLook", json!({"track": "C1", "look": look.id})).unwrap();
+        let style = &s.active_sequence().unwrap().caption_tracks[0].style;
+        assert_eq!((style.animation, style.position), (look.animation, Some([0.5, 0.4])), "{}: the place stays", look.id);
+    }
+    assert_eq!(s.history.undo.len(), undo + crate::captions::LOOKS.len());
+    assert!(s.execute("captions.applyLook", json!({"track": "C1", "look": "nope"})).is_err());
+    assert!(s.execute("captions.setStyle", json!({"track": "C1", "animation": "spin"})).is_err());
+    // an edge of the frame takes it back from where it was dragged
+    s.execute("captions.setStyle", json!({"track": "C1", "anchor": "top"})).unwrap();
+    assert_eq!(s.active_sequence().unwrap().caption_tracks[0].style.position, None);
+
+    let end = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].end();
+    let (before, last) = (s.active_sequence().unwrap().caption_tracks[0].captions.len(), end(&s));
+    let r = s.execute("captions.breakUp", json!({"track": "C1", "words": 1})).unwrap();
+    let q = s.active_sequence().unwrap();
+    q.check().unwrap();
+    let texts: Vec<&str> = q.caption_tracks[0].captions.iter().map(|c| c.text.as_str()).collect();
+    assert_eq!(texts, ["Hello", "um", "world.", "Second", "speaker", "here."], "{r}");
+    assert_eq!(q.caption_tracks[0].captions[1].start, first.start + said[1]);
+    assert_eq!(end(&s), last);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.active_sequence().unwrap().caption_tracks[0].captions.len(), before, "one undo step");
+}
+
+/// Dragging a caption in the monitor is one undo step, and its element stands where the caption did.
+#[test]
+fn a_dragged_caption_is_one_step_and_keeps_its_place_as_an_element() {
+    let (mut s, item, _) = session();
+    s.execute("transcript.autoCaptions", json!({"items": [item.0]})).unwrap();
+    let undo = s.history.undo.len();
+    for (i, x) in [0.45, 0.4, 0.3].into_iter().enumerate() {
+        s.execute("captions.setStyle", json!({"track": "C1", "position": [x, 0.25], "merge": "drag", "begin": i == 0})).unwrap();
+    }
+    assert_eq!(s.history.undo.len(), undo + 1);
+    let q = s.active_sequence().unwrap();
+    let (c, h) = (q.caption_tracks[0].captions[0].id, f64::from(q.settings.height));
+    let r = s.execute("graphics.upgradeCaption", json!({"captions": [c.0]})).unwrap();
+    let clip = kinema_film_project::ClipId(r["clips"][0].as_u64().unwrap());
+    let it = s.active_sequence().unwrap().find_item(clip).unwrap().1;
+    let layer = &it.effects[kinema_film_project::graphic::layer_indices(&it.effects)[0]];
+    let at = layer.vec2_at("position", Tick::ZERO);
+    assert!((at.y - h * 0.25).abs() < h * 0.05, "{at:?}");
+}

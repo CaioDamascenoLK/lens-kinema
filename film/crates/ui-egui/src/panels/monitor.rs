@@ -322,6 +322,7 @@ fn picture_canvas(app: &mut FilmcraftApp, ui: &mut egui::Ui, picture: PicturePas
                 crate::panels::graphics::session::show(app, ui);
                 crate::panels::masks::canvas_controls(app, ui);
                 crate::panels::transform_handles::canvas_controls(app, ui, frame);
+                crate::panels::caption_canvas::canvas_controls(app, ui);
             }
             if !reference && !cinema {
                 if let Some(space) = canvas_space(&body.env) {

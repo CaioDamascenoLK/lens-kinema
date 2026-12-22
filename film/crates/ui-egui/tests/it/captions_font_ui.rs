@@ -261,8 +261,8 @@ fn caption_style_strip_keeps_its_groups_whole_in_a_narrow_panel() {
                 if b[1] + b[3] <= panel[1] + panel[3] {
                     break;
                 }
-                let menu = d.expect_rect("text.captions.style.menu");
-                d.ok("ui.scroll", json!({"x": menu[0] + menu[2] / 2.0, "y": menu[1] + menu[3] / 2.0, "dy": -40.0}));
+                // the strip is the panel's foot; its own first controls scroll out of view
+                d.ok("ui.scroll", json!({"x": (left + right) / 2.0, "y": panel[1] + panel[3] - 24.0, "dy": -40.0}));
                 d.frames(3);
             }
             let button = d.expect_rect(first);

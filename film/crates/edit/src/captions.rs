@@ -47,7 +47,7 @@ pub fn add_caption(seq: &mut Sequence, track: TrackId, start: Tick, duration: Ti
         return Err(EditError::TooShort);
     }
     let id = ClipId(ctx.alloc());
-    t.captions.push(Caption { id, start, duration: dur, text: text.to_string(), speaker: None, cue_id: None, settings: String::new() });
+    t.captions.push(Caption { id, start, duration: dur, text: text.to_string(), speaker: None, cue_id: None, words: None, settings: String::new() });
     t.sort();
     Ok(id)
 }
@@ -84,6 +84,51 @@ pub fn split_captions_at(seq: &mut Sequence, tracks: &[TrackId], t: Tick, ctx: &
         .filter_map(|tr| tr.caption_at(t).filter(|c| c.start < t).map(|c| c.id))
         .collect();
     ids.into_iter().filter_map(|id| split_caption(seq, id, t, ctx).ok()).collect()
+}
+
+/// Break the captions of `track` into captions of at most `words` words, each on screen from its first word until the next
+/// one's (or the caption's end). Returns how many there are now. Speakers and cue settings stay.
+pub fn break_captions(seq: &mut Sequence, track: TrackId, words: usize, ctx: &mut EditCtx) -> Result<usize> {
+    let min = ctx.min_duration;
+    let words = words.max(1);
+    let tr = track_mut(seq, track)?;
+    let mut out = Vec::with_capacity(tr.captions.len());
+    for c in std::mem::take(&mut tr.captions) {
+        let text = kinema_film_project::plain_text(&c.text);
+        let said: Vec<&str> = text.split_whitespace().collect();
+        let starts = c.word_starts();
+        // the first word of each piece; a piece too short to show joins the one before it
+        let mut firsts = vec![0usize];
+        for i in (words..said.len()).step_by(words) {
+            let before = firsts.last().map_or(Tick::ZERO, |f| if *f == 0 { Tick::ZERO } else { starts[*f] });
+            if starts[i] - before >= min && c.duration - starts[i] >= min {
+                firsts.push(i);
+            }
+        }
+        if firsts.len() < 2 {
+            out.push(c);
+            continue;
+        }
+        for (n, &a) in firsts.iter().enumerate() {
+            let b = firsts.get(n + 1).copied();
+            let from = if n == 0 { Tick::ZERO } else { starts[a] };
+            let duration = b.map_or(c.duration, |b| starts[b]) - from;
+            let end = b.unwrap_or(said.len());
+            out.push(Caption {
+                id: if n == 0 { c.id } else { ClipId(ctx.alloc()) },
+                start: c.start + from,
+                duration,
+                text: said[a..end].join(" "),
+                speaker: c.speaker.clone(),
+                cue_id: if n == 0 { c.cue_id.clone() } else { None },
+                words: Some(kinema_film_project::CaptionWords { duration, starts: starts[a..end].iter().map(|t| (*t - from).max(Tick::ZERO)).collect() }),
+                settings: c.settings.clone(),
+            });
+        }
+    }
+    tr.captions = out;
+    tr.sort();
+    Ok(tr.captions.len())
 }
 
 /// Merge captions on one track into the first: it spans from the first start to the last end and
@@ -373,6 +418,7 @@ mod tests {
                 text: t.to_string(),
                 speaker: None,
                 cue_id: None,
+                words: None,
                 settings: String::new(),
             });
         }
@@ -458,6 +504,7 @@ mod tests {
             text: t.into(),
             speaker: None,
             cue_id: Some("x".into()),
+            words: None,
             settings: String::new(),
         };
         // across a's tail and all of b; then inside c (c is split around it)

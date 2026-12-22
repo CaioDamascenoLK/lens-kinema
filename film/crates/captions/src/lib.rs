@@ -54,6 +54,7 @@ pub fn track_from_document(doc: &Document, id: TrackId, name: &str, format: Capt
             text: c.text.clone(),
             speaker: c.speaker.clone(),
             cue_id: c.id.clone(),
+            words: None,
             settings: c.settings.clone(),
         })
         .collect();

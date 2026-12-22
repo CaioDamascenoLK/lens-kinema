@@ -21,7 +21,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use kinema_film_project::{Caption, ClipId, ItemId, Sequence, TrackId, Transcript};
+use kinema_film_project::{Caption, CaptionWords, ClipId, ItemId, Sequence, TrackId, Transcript};
 use kinema_film_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 
 use crate::EditCtx;
@@ -526,7 +526,9 @@ pub fn caption_blocks(words: &[SeqWord], rules: &CaptionRules, rate: FrameRate) 
 }
 
 /// Caption blocks as captions (ids from `ctx`).
-pub fn blocks_to_captions(blocks: &[CaptionBlock], ctx: &mut EditCtx) -> Vec<Caption> {
+///
+/// Each keeps when its words are said, taken from `words`, the ones the blocks were laid out from.
+pub fn blocks_to_captions(blocks: &[CaptionBlock], words: &[SeqWord], ctx: &mut EditCtx) -> Vec<Caption> {
     blocks
         .iter()
         .map(|b| Caption {
@@ -536,6 +538,15 @@ pub fn blocks_to_captions(blocks: &[CaptionBlock], ctx: &mut EditCtx) -> Vec<Cap
             text: b.text.clone(),
             speaker: b.speaker.clone(),
             cue_id: None,
+            words: words.get(b.words.clone()).map(|said| {
+                let duration = b.end - b.start;
+                let mut starts = Vec::new();
+                for w in said {
+                    // a transcript word can hold a space ("New York"): each part drawn apart starts with it
+                    starts.extend(w.text.split_whitespace().map(|_| (w.start - b.start).clamp(Tick::ZERO, duration)));
+                }
+                CaptionWords { duration, starts }
+            }),
             settings: String::new(),
         })
         .collect()

@@ -70,6 +70,49 @@ pub enum CaptionAnchor {
     Bottom,
 }
 
+/// How a caption moves with the speech: the word being said stands out, or words arrive as they are said.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum CaptionAnimation {
+    /// Still text.
+    #[default]
+    None,
+    /// The word being said takes the highlight colour.
+    Highlight,
+    /// The word being said takes the highlight colour, grows and hops.
+    Bounce,
+    /// The word being said stands on a box in the highlight colour.
+    Box,
+    /// Words take the highlight colour as they are said, and keep it.
+    Karaoke,
+    /// Words pop up as they are said.
+    Pop,
+}
+
+impl CaptionAnimation {
+    pub const ALL: [CaptionAnimation; 6] = [
+        CaptionAnimation::None,
+        CaptionAnimation::Highlight,
+        CaptionAnimation::Bounce,
+        CaptionAnimation::Box,
+        CaptionAnimation::Karaoke,
+        CaptionAnimation::Pop,
+    ];
+    /// The name commands use.
+    pub fn name(self) -> &'static str {
+        match self {
+            CaptionAnimation::None => "none",
+            CaptionAnimation::Highlight => "highlight",
+            CaptionAnimation::Bounce => "bounce",
+            CaptionAnimation::Box => "box",
+            CaptionAnimation::Karaoke => "karaoke",
+            CaptionAnimation::Pop => "pop",
+        }
+    }
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|a| a.name().eq_ignore_ascii_case(name.trim()))
+    }
+}
+
 /// Track-level caption style (Premiere's caption track style / Essential Graphics text settings).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -96,6 +139,13 @@ pub struct CaptionStyle {
     /// Font style within the family (`Regular`, `Medium`, `SemiBold`, `Bold Italic`…), resolved
     /// like graphic text: the nearest weight when the family has no face of that name.
     pub font_style: String,
+    /// How the words move with the speech.
+    pub animation: CaptionAnimation,
+    /// The colour of the word being said, sRGB + alpha.
+    pub highlight_color: [u8; 4],
+    /// Where the middle of the caption stands, as fractions of the frame's width and height: set by dragging it in the
+    /// Program monitor. `None`: `anchor`, `margin` and `align` place it.
+    pub position: Option<[f32; 2]>,
 }
 
 impl Default for CaptionStyle {
@@ -113,8 +163,20 @@ impl Default for CaptionStyle {
             outline: 0.0,
             outline_color: [0, 0, 0, 255],
             font_style: "SemiBold".into(),
+            animation: CaptionAnimation::None,
+            highlight_color: [255, 214, 10, 255],
+            position: None,
         }
     }
+}
+
+/// When each word of a caption is said, from its transcript.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CaptionWords {
+    /// The caption's duration these times are for: trimming or splitting it leaves them behind.
+    pub duration: Tick,
+    /// Each word's start, from the caption's start.
+    pub starts: Vec<Tick>,
 }
 
 /// One caption block on a caption track.
@@ -132,6 +194,9 @@ pub struct Caption {
     /// WebVTT cue identifier, kept for round trips.
     #[serde(default)]
     pub cue_id: Option<String>,
+    /// When each word is said; `None` for captions typed or imported ([`Caption::word_starts`] spreads them).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub words: Option<CaptionWords>,
     /// WebVTT cue settings (`line:90% align:start`…), kept verbatim.
     #[serde(default)]
     pub settings: String,
@@ -147,6 +212,28 @@ impl Caption {
     /// The caption's text with markup removed and entities decoded (what is drawn).
     pub fn plain_lines(&self) -> Vec<String> {
         plain_text(&self.text).lines().map(str::to_string).collect()
+    }
+    /// The start of each word drawn, from the caption's start: the transcript's while they still fit the text and the
+    /// duration, else spread over the caption by the words' lengths.
+    pub fn word_starts(&self) -> Vec<Tick> {
+        let text = plain_text(&self.text);
+        let lengths: Vec<i64> = text.split_whitespace().map(|w| w.chars().count() as i64 + 1).collect();
+        if let Some(words) = &self.words
+            && words.duration == self.duration
+            && words.starts.len() == lengths.len()
+        {
+            return words.starts.clone();
+        }
+        let total = lengths.iter().sum::<i64>().max(1);
+        let mut before = 0i64;
+        lengths
+            .into_iter()
+            .map(|n| {
+                let at = Tick((i128::from(self.duration.0) * i128::from(before) / i128::from(total)) as i64);
+                before += n;
+                at
+            })
+            .collect()
     }
 }
 
@@ -343,6 +430,7 @@ mod tests {
                 text: format!("c{i}"),
                 speaker: None,
                 cue_id: None,
+                words: None,
                 settings: String::new(),
             });
         }
@@ -364,6 +452,7 @@ mod tests {
                 text: String::new(),
                 speaker: None,
                 cue_id: None,
+                words: None,
                 settings: String::new(),
             });
         }

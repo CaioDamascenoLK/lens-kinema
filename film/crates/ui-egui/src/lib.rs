@@ -288,6 +288,8 @@ pub struct FilmcraftApp {
     pub(crate) mask_pen: Option<panels::masks::MaskPen>,
     /// The armed eyedropper.
     pub(crate) eyedropper: panels::eyedropper::EyedropperSession,
+    /// The caption whose text is open on the Program picture.
+    pub(crate) caption_edit: Option<panels::caption_canvas::CaptionEdit>,
     /// The click Follow with Camera waits for.
     pub(crate) follow: panels::follow::FollowSession,
     /// The graphics tools' state.

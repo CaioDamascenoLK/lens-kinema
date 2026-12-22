@@ -155,6 +155,10 @@ fn apply(app: &mut FilmcraftApp, doc: Rect, frame: (u32, u32), action: Action) {
             super::session::start(app, clip, layer, TextSelection::new(anchor, caret));
         }
         Action::SelectClipAt(at) => {
+            // captions stand over every clip
+            if crate::panels::caption_canvas::select_at(app, Vec2::new(at.x, at.y)) {
+                return;
+            }
             // the clips' pictures are placed in sequence pixels
             let aspect = f64::from(doc.width()) / f64::from(frame.0.max(1));
             crate::panels::transform_handles::select_clip_at(app, Vec2::new(at.x / aspect, at.y));

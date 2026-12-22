@@ -183,7 +183,7 @@ pub(crate) fn selected_placement(app: &FilmcraftApp, frame: (u32, u32)) -> Optio
 /// The selected effect's box (or Corner Pin's corners) on the Program canvas, while the Selection
 /// tool is on and neither the mask pen nor the eyedropper holds the canvas.
 pub(crate) fn canvas_controls(app: &mut FilmcraftApp, ui: &mut egui::Ui, frame: (u32, u32)) {
-    if app.ui.tool != Tool::Selection || app.mask_pen.is_some() || crate::panels::eyedropper::tool(app).is_some() || crate::panels::follow::armed(app) {
+    if app.ui.tool != Tool::Selection || app.mask_pen.is_some() || crate::panels::eyedropper::tool(app).is_some() || crate::panels::follow::armed(app) || crate::panels::caption_canvas::active(app) {
         return;
     }
     let room = ui.max_rect();

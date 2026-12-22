@@ -385,6 +385,7 @@ fn caption_burn_in_h264_ffmpeg_oracle() {
         text: "BURNED IN".into(),
         speaker: None,
         cue_id: None,
+        words: None,
         settings: String::new(),
     });
     let q = p.sequence_mut(seq).unwrap();

@@ -85,6 +85,7 @@ pub(super) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect) {
     let styles = StyleMenu {
         presets: app.session.caption_style_presets.all().iter().map(|preset| preset.name.clone()).collect(),
         can_paste: app.session.caption_style_clipboard.is_some(),
+        elements: if sel.is_empty() { track.caption_at(ph).map(|c| c.id.0).into_iter().collect() } else { sel.iter().map(|c| c.0).collect() },
     };
     let mut footer_actions = Vec::<(String, Value)>::new();
     let mut actions = Vec::<(String, Value)>::new();
@@ -273,6 +274,8 @@ const OPEN_PRESET_SAVE: &str = "text.captions.stylePreset.openSave";
 struct StyleMenu {
     presets: Vec<String>,
     can_paste: bool,
+    /// The captions Turn into Element acts on: the selected ones, or the one under the playhead.
+    elements: Vec<u64>,
 }
 
 /// The Save Caption Style Preset form, bound to the track it was opened for: picking another track meanwhile does not
@@ -351,9 +354,69 @@ fn style_menu(ui: &mut egui::Ui, tr: &kinema_film_project::CaptionTrack, menu: &
     });
 }
 
+/// The ready-made looks, one click each, and what turns captions into short ones or into clips.
+fn looks_strip(ui: &mut egui::Ui, tr: &kinema_film_project::CaptionTrack, menu: &StyleMenu, actions: &mut Vec<(String, Value)>) {
+    use craft::ui::buttons::Button;
+
+    let track = tr.id.0;
+    Bar::new(tl!("Caption looks"), BarKind::Options).wrap().show(ui, |ui, _| {
+        for look in kinema_film_engine::captions::LOOKS {
+            let name = crate::i18n::I18N.t(crate::i18n::lang(), look.name);
+            if Button::new(name).tooltip(tl!("Give this look to the whole track")).automation_key(format!("text.captions.look.{}", look.id)).show(ui).clicked() {
+                actions.push(("captions.applyLook".into(), json!({"track": track, "look": look.id})));
+            }
+        }
+        let short = Button::new(tl!("Short Captions")).tooltip(tl!("Up to three words at a time, in step with the speech"));
+        if short.enabled(!tr.captions.is_empty() && !tr.locked).automation_key("text.captions.breakUp").show(ui).clicked() {
+            actions.push(("captions.breakUp".into(), json!({"track": track, "words": 3})));
+        }
+        let element = Button::new(tl!("Turn into Element")).tooltip(tl!("Makes the selected captions text clips on the timeline, to move and animate"));
+        if element.enabled(!menu.elements.is_empty()).automation_key("text.captions.toElement").show(ui).clicked() {
+            actions.push(("graphics.upgradeCaption".into(), json!({"captions": menu.elements})));
+        }
+    });
+}
+
+/// The words' animation and the colour of the word being said.
+fn animation_controls(ui: &mut egui::Ui, tr: &kinema_film_project::CaptionTrack, actions: &mut Vec<(String, Value)>) {
+    use kinema_film_project::CaptionAnimation;
+
+    let st = &tr.style;
+    let entries: Vec<Entry<CaptionAnimation>> = CaptionAnimation::ALL
+        .into_iter()
+        .map(|a| {
+            let label = match a {
+                CaptionAnimation::None => tl!("No animation"),
+                CaptionAnimation::Highlight => tl!("Lit word"),
+                CaptionAnimation::Bounce => tl!("Jumping"),
+                CaptionAnimation::Box => tl!("Marker"),
+                CaptionAnimation::Karaoke => tl!("Karaoke"),
+                CaptionAnimation::Pop => tl!("Word by word"),
+            };
+            Entry::new(a, label)
+        })
+        .collect();
+    if let Some(a) = Select::new(tl!("Caption animation"), Bind::given(st.animation), &entries).automation_key("text.captions.style.animation").show(ui).value() {
+        actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "animation": a.name()})));
+    }
+    let [r, g, b, a] = st.highlight_color;
+    let color = craft::theme::Srgba::rgb(f32::from(r) / 255.0, f32::from(g) / 255.0, f32::from(b) / 255.0);
+    let picked = craft::color_ui::ui::ColorPopover::new(tl!("Colour of the word being said"), Bind::given(craft::color_ui::ui::PickedColor::rgb(color)))
+        .automation_key("text.captions.style.highlightColor")
+        .picker(|picker| picker.automation_key("text.captions.style.highlightColor.picker"))
+        .show(ui);
+    for event in &picked.events {
+        if let EditEvent::Commit { after, .. } | EditEvent::Set { after, .. } = event {
+            let [r, g, b, _] = after.color.to_rgba().0;
+            actions.push(("captions.setStyle".into(), json!({"track": tr.id.0, "highlightColor": [r, g, b, a]})));
+        }
+    }
+}
+
 /// The track style controls, wrapping at the width of the panel.
 fn style_strip(ui: &mut egui::Ui, tr: &kinema_film_project::CaptionTrack, menu: &StyleMenu, actions: &mut Vec<(String, Value)>) {
     let st = &tr.style;
+    looks_strip(ui, tr, menu, actions);
     Bar::new(tl!("Caption style"), BarKind::Options).wrap().show(ui, |ui, _| {
         style_menu(ui, tr, menu, actions);
         if let Some(font) = font_picker(ui, &st.font) {
@@ -402,6 +465,7 @@ fn style_strip(ui: &mut egui::Ui, tr: &kinema_film_project::CaptionTrack, menu: 
             }
         }
         outline_controls(ui, tr, actions);
+        animation_controls(ui, tr, actions);
         // Production's strip: a caption before each group, its segments by their letters, the full word as each
         // segment's hover text and description.
         let aligns = [

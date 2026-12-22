@@ -51,8 +51,11 @@ jobs:
       - name: Let Cargo reuse the cache (only changed files look new)
         run: python3 .github/scripts/cache_dates.py restore
 
+      - name: Captions
+        run: cargo test -p kinema-film-captions -p kinema-film-project -p kinema-film-edit --locked
+
       - name: Editing engine
-        run: cargo test -p kinema-film-engine --features whisper,speech-download --locked --lib -- transcript keyframe keyboard shortcut masks follow settings
+        run: cargo test -p kinema-film-engine --features whisper,speech-download --locked --lib -- transcript keyframe keyboard shortcut masks follow settings caption graphic
 
       - name: Edit floor, unit tests
         if: ${{ !cancelled() }}
@@ -60,7 +63,7 @@ jobs:
 
       - name: Edit floor, the interface driven by a robot
         if: ${{ !cancelled() }}
-        run: cargo test -p kinema-film-ui-egui --locked --test it -- keyframes_ui keyboard_ui marker_color_keys menus_ui transcribe_background_ui text_empty_state_ui speech_model_ui transcript_ui follow_ui
+        run: cargo test -p kinema-film-ui-egui --locked --test it -- keyframes_ui keyboard_ui marker_color_keys menus_ui transcribe_background_ui text_empty_state_ui speech_model_ui transcript_ui follow_ui caption graphics_handles transform
 
       - name: Record which commit the cache was built from
         if: ${{ !cancelled() }}

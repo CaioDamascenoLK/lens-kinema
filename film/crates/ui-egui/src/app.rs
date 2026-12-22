@@ -81,6 +81,7 @@ impl FilmcraftApp {
             mask_pen: None,
             eyedropper: Default::default(),
             follow: Default::default(),
+            caption_edit: None,
             graphics_tools: Default::default(),
             theme,
             catalog_cache: None,

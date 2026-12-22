@@ -408,6 +408,7 @@ fn next_id_is_raised_past_every_id_in_the_file() {
                     text: "Hi".into(),
                     speaker: None,
                     cue_id: None,
+                    words: None,
                     settings: String::new(),
                 });
                 p.sequence_mut(seq).unwrap().caption_tracks.push(track);

@@ -976,6 +976,23 @@ fn upgrade_captions(s: &mut Session, p: &Value) -> Result<Value> {
             kinema_film_project::CaptionAnchor::Top => margin + size,
             kinema_film_project::CaptionAnchor::Middle => h as f64 / 2.0 - (lines - 1.0) * line_h / 2.0 + size * 0.35,
         };
+        // where it was dragged in the monitor
+        let (x, first_baseline) = match st.position {
+            Some([px, py]) => {
+                let widest = if st.align == kinema_film_project::CaptionAlign::Center {
+                    0.0
+                } else {
+                    kinema_film_captions::burn::caption_bounds(c, st, w as usize, h as usize).map_or(0.0, |b| f64::from(b[2] - b[0]) - size * 0.6)
+                };
+                let side = match st.align {
+                    kinema_film_project::CaptionAlign::Left => -widest / 2.0,
+                    kinema_film_project::CaptionAlign::Center => 0.0,
+                    kinema_film_project::CaptionAlign::Right => widest / 2.0,
+                };
+                (f64::from(px) * w as f64 + side, f64::from(py) * h as f64 - (lines - 1.0) * line_h / 2.0 + size * 0.35)
+            }
+            None => (x, first_baseline),
+        };
         let mut layer = graphic::new_text_layer(&text, Vec2::new(x, first_baseline), size);
         let set = |e: &mut EffectInstance, k: &str, v: ParamValue| {
             e.params.insert(k.into(), kinema_film_project::Param::new(v));

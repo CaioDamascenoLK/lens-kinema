@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use kinema_film_captions::{Document, Format};
 use kinema_film_edit as edit;
 use kinema_film_edit::Edge;
-use kinema_film_project::{CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, ClipId, SequenceSettings, TrackId};
+use kinema_film_project::{CaptionAlign, CaptionAnchor, CaptionAnimation, CaptionFormat, CaptionStyle, CaptionTrack, ClipId, SequenceSettings, TrackId};
 use kinema_film_time::{Tick, TimeDisplay, format_time};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, f64_p, has_seq, str_p, time_p, u64_p};
@@ -146,6 +146,53 @@ impl CaptionStyleLibrary {
         kinema_film_format::atomic_write(&dir.join(STYLE_PRESET_FILE), &bytes).map_err(|e| e.to_string())
     }
 }
+
+/// A ready-made caption look: everything of a style but where it stands.
+pub struct CaptionLook {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub animation: CaptionAnimation,
+    font_style: &'static str,
+    size: f32,
+    color: [u8; 4],
+    highlight: [u8; 4],
+    outline: f32,
+    outline_color: [u8; 4],
+    background: Option<[u8; 4]>,
+}
+
+impl CaptionLook {
+    pub fn style(&self) -> CaptionStyle {
+        CaptionStyle {
+            font_style: self.font_style.into(),
+            size: self.size,
+            color: self.color,
+            highlight_color: self.highlight,
+            outline: self.outline,
+            outline_color: self.outline_color,
+            background: self.background.is_some(),
+            background_color: self.background.unwrap_or(CaptionStyle::default().background_color),
+            animation: self.animation,
+            ..CaptionStyle::default()
+        }
+    }
+}
+
+const WHITE: [u8; 4] = [255, 255, 255, 255];
+const BLACK: [u8; 4] = [0, 0, 0, 255];
+
+/// The looks the Captions tab offers, in its order.
+#[rustfmt::skip]
+pub const LOOKS: &[CaptionLook] = &[
+    CaptionLook { id: "classic", name: "Classic", animation: CaptionAnimation::None, font_style: "SemiBold", size: 54.0, color: WHITE, highlight: [255, 214, 10, 255], outline: 0.0, outline_color: BLACK, background: Some([0, 0, 0, 191]) },
+    CaptionLook { id: "glow", name: "Lit word", animation: CaptionAnimation::Highlight, font_style: "Bold", size: 78.0, color: WHITE, highlight: [255, 214, 10, 255], outline: 5.0, outline_color: BLACK, background: None },
+    CaptionLook { id: "jump", name: "Jumping", animation: CaptionAnimation::Bounce, font_style: "ExtraBold", size: 84.0, color: WHITE, highlight: [74, 222, 128, 255], outline: 6.0, outline_color: BLACK, background: None },
+    CaptionLook { id: "marker", name: "Marker", animation: CaptionAnimation::Box, font_style: "Bold", size: 76.0, color: WHITE, highlight: [124, 58, 237, 255], outline: 0.0, outline_color: BLACK, background: None },
+    CaptionLook { id: "karaoke", name: "Karaoke", animation: CaptionAnimation::Karaoke, font_style: "Bold", size: 74.0, color: WHITE, highlight: [56, 189, 248, 255], outline: 5.0, outline_color: [15, 23, 42, 255], background: None },
+    CaptionLook { id: "pop", name: "Word by word", animation: CaptionAnimation::Pop, font_style: "ExtraBold", size: 88.0, color: WHITE, highlight: [255, 214, 10, 255], outline: 6.0, outline_color: BLACK, background: None },
+    CaptionLook { id: "clean", name: "Clean", animation: CaptionAnimation::None, font_style: "Medium", size: 58.0, color: WHITE, highlight: [255, 214, 10, 255], outline: 2.0, outline_color: [0, 0, 0, 160], background: None },
+    CaptionLook { id: "neon", name: "Purple bat", animation: CaptionAnimation::Bounce, font_style: "Bold", size: 80.0, color: [243, 232, 255, 255], highlight: [232, 121, 249, 255], outline: 6.0, outline_color: [59, 7, 100, 255], background: None },
+];
 
 /// Normalize preset names with the same Unicode case-folding rule for saves and file validation.
 fn style_preset_name_key(name: &str) -> String {
@@ -451,7 +498,8 @@ fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
             "background": t.style.background, "backgroundColor": hex(t.style.background_color),
             "align": format!("{:?}", t.style.align).to_lowercase(), "anchor": format!("{:?}", t.style.anchor).to_lowercase(),
             "margin": t.style.margin, "lineSpacing": t.style.line_spacing, "outline": t.style.outline, "outlineColor": hex(t.style.outline_color),
-            "fontStyle": t.style.font_style,
+            "fontStyle": t.style.font_style, "animation": t.style.animation.name(), "highlightColor": hex(t.style.highlight_color),
+            "position": t.style.position,
         },
         "captions": t.captions.iter().map(|c| caption_json(s, c)).collect::<Vec<_>>(),
     })
@@ -623,7 +671,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Caption Track Style",
             &[],
             None,
-            r##"{"track":id|"C1","font":str?,"fontStyle":str="SemiBold" (Regular, Medium, Bold…)?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45 (fraction of frame height)?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"reset":bool?}"##,
+            r##"{"track":id|"C1","font":str?,"fontStyle":str="SemiBold" (Regular, Medium, Bold…)?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45 (fraction of frame height)?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"animation":"none|highlight|bounce|box|karaoke|pop"?,"highlightColor":str?,"position":[x,y] (the caption's middle, fractions of the frame)|null?,"reset":bool?,"merge":bool|key?,"begin":bool?}"##,
             has_caption_track,
             |s, p| {
                 let tid = track_param(s, p).ok_or_else(|| {
@@ -636,7 +684,11 @@ pub fn commands() -> Vec<CommandSpec> {
                     )
                 })?;
                 let p = p.clone();
-                s.edit("Caption Style", |pr, st| {
+                let merge = crate::commands::merge_key_p(&p, || format!("captions.setStyle:{}", tid.0));
+                if bool_p(&p, "begin").unwrap_or(false) {
+                    s.history.merge_key = None;
+                }
+                let change = |pr: &mut kinema_film_project::Project, st: &mut crate::EditorState| {
                     let seq = st.active_sequence.ok_or(EngineError::NoSequence)?;
                     let t = pr.sequence_mut(seq).and_then(|q| q.caption_track_mut(tid)).ok_or(EngineError::NoSequence)?;
                     let y = &mut t.style;
@@ -664,6 +716,23 @@ pub fn commands() -> Vec<CommandSpec> {
                     if let Some(c) = p.get("outlineColor").and_then(parse_color) {
                         y.outline_color = c;
                     }
+                    if let Some(c) = p.get("highlightColor").and_then(parse_color) {
+                        y.highlight_color = c;
+                    }
+                    if let Some(name) = str_p(&p, "animation") {
+                        y.animation = CaptionAnimation::from_name(name).ok_or_else(|| bad("captions.setStyle", format!("unknown animation `{name}`")))?;
+                    }
+                    match p.get("position") {
+                        Some(Value::Null) => y.position = None,
+                        Some(v) => {
+                            let at = |i: usize| v.get(i).and_then(Value::as_f64).filter(|f| f.is_finite()).map(|f| f.clamp(0.0, 1.0) as f32);
+                            let (Some(x), Some(z)) = (at(0), at(1)) else { return Err(bad("captions.setStyle", "`position`: [x, y], fractions of the frame")) };
+                            y.position = Some([x, z]);
+                        }
+                        // placing it by an edge of the frame lets go of where it was dragged
+                        None if p.get("anchor").is_some() || p.get("margin").is_some() => y.position = None,
+                        None => {}
+                    }
                     if let Some(v) = f64_p(&p, "outline") {
                         y.outline = (v as f32).clamp(0.0, 40.0);
                     }
@@ -688,8 +757,55 @@ pub fn commands() -> Vec<CommandSpec> {
                         None => {}
                     }
                     Ok(())
-                })?;
+                };
+                match merge {
+                    Some(key) => s.edit_merged("Caption Style", &key, change)?,
+                    None => s.edit("Caption Style", change)?,
+                }
                 Ok(Value::Null)
+            },
+        ),
+        spec(
+            "captions.applyLook",
+            "Caption Look",
+            &[],
+            None,
+            r#"{"track":id|"C1","look":"classic|glow|jump|marker|karaoke|pop|clean|neon"} (captions.looks lists them; where the caption stands is kept)"#,
+            has_caption_track,
+            |s, p| {
+                let tid = track_param(s, p).ok_or_else(|| bad("captions.applyLook", "no such caption track"))?;
+                let name = str_p(p, "look").unwrap_or_default();
+                let look = LOOKS.iter().find(|l| l.id == name).ok_or_else(|| bad("captions.applyLook", format!("unknown look `{name}`")))?;
+                s.edit("Caption Look", |pr, st| {
+                    let seq = st.active_sequence.ok_or(EngineError::NoSequence)?;
+                    let t = pr.sequence_mut(seq).and_then(|q| q.caption_track_mut(tid)).ok_or(EngineError::NoSequence)?;
+                    t.style = CaptionStyle { position: t.style.position, anchor: t.style.anchor, align: t.style.align, margin: t.style.margin, ..look.style() };
+                    Ok(())
+                })?;
+                Ok(json!({"track": tid.0, "look": look.id}))
+            },
+        ),
+        spec("captions.looks", "List Caption Looks", &[], None, "{}", crate::commands::always, |_, _| {
+            Ok(json!(LOOKS.iter().map(|l| json!({"id": l.id, "name": l.name, "animation": l.animation.name()})).collect::<Vec<_>>()))
+        }),
+        spec(
+            "captions.breakUp",
+            "Short Captions",
+            &[],
+            None,
+            r#"{"track":id|"C1","words":n=3} (captions of at most that many words, timed by the transcript)"#,
+            has_caption_track,
+            |s, p| {
+                let tid = track_param(s, p).ok_or_else(|| bad("captions.breakUp", "no such caption track"))?;
+                if s.active_sequence().and_then(|q| q.caption_track(tid)).is_some_and(|t| t.locked) {
+                    return Err(bad("captions.breakUp", "track is locked"));
+                }
+                let words = crate::commands::u64_p(p, "words").unwrap_or(3).clamp(1, 20) as usize;
+                let n = s.edit_sequence("Short Captions", |q, ctx, st| {
+                    st.caption_selection.clear();
+                    Ok(kinema_film_edit::captions::break_captions(q, tid, words, ctx)?)
+                })?;
+                Ok(json!({"track": tid.0, "captions": n}))
             },
         ),
         spec("captions.copyStyle", "Copy Caption Track Style", &[], None, r#"{"track":id|"C1"?}"#, has_caption_track, |s, p| {
