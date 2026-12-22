@@ -30,6 +30,10 @@ fn main() -> eframe::Result {
     let _logger = craft::platform::logs::install(craft::platform::logs::LogNames::new("lens-kinema"));
     log::info!("{APP_NAME} {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH);
 
+    if let Err(e) = kinema_film_ui_egui::os_window::set_display_version(env!("CARGO_PKG_VERSION").to_string()) {
+        log::warn!("{e}");
+    }
+
     // The editing engine's fonts (Inter, Noto Serif, JetBrains Mono) for titles and the UI.
     let fonts = craft::font_catalog::app::AppFonts { dirs: data_root().map(|d| vec![d.join("Fonts")]).unwrap_or_default(), ..Default::default() };
     kinema_film_ui_egui::framework::start_font_catalog(fonts);

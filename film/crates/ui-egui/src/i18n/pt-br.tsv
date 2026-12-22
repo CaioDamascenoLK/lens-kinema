@@ -3770,3 +3770,787 @@
 	{added} added to the export queue	{added} adicionados à fila de exportação
 	{added} added to the export queue, {skipped} skipped: {details}	{added} adicionados à fila de exportação, {skipped} ignorados: {details}
 	bin must be a Project bin id, not {value}	A pasta deve ser um ID de pasta do projeto, não {value}
+	Could not load the language font. Please try again.	Não foi possível carregar a fonte do idioma. Tente de novo.
+	Files can't be imported here	Não é possível importar arquivos aqui
+	All files	Todos os arquivos
+	Downloading	Baixando
+	Stabilizing	Estabilizando
+	Transcribing	Transcrevendo
+	track is locked	a faixa está bloqueada
+	Downloading natural voices	Baixando vozes naturais
+	Synthesizing speech	Sintetizando a fala
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	Nenhum dispositivo de saída de áudio encontrado: reproduzindo sem som (veja Preferências > Hardware de áudio)
+	Drag the tab to move the panel	Arraste a aba para mover o painel
+	video + audio	vídeo + áudio
+	video	vídeo
+	audio	áudio
+	The default graphics are used from the next start.	Os gráficos padrão valem a partir da próxima abertura.
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	Uma abertura anterior falhou com os gráficos padrão. Atualizar o driver de vídeo costuma resolver.
+	Use Default Graphics	Usar gráficos padrão
+	Loading language font…	Carregando a fonte do idioma…
+	no Hindi font is installed on this system; the interface stays in English	nenhuma fonte de hindi está instalada neste sistema; a interface continua em inglês
+	the installed fonts cannot draw this language; the interface stays in English	as fontes instaladas não conseguem desenhar este idioma; a interface continua em inglês
+	Saves this session's log and shows it in your file manager.	Salva o registro desta sessão e mostra no gerenciador de arquivos.
+	Shows a report on this computer.	Mostra um relatório neste computador.
+	Shows this computer's details to copy into a bug report.	Mostra os detalhes deste computador para copiar em um relato de erro.
+	Shows the version, community links and credits in a Lens Kinema window.	Mostra a versão, os links da comunidade e os créditos em uma janela do Lens Kinema.
+	Looks for a newer Lens Kinema release and offers to update.	Procura uma versão mais nova do Lens Kinema e oferece a atualização.
+	Open this address in your browser yourself:	Abra este endereço no seu navegador:
+	Couldn't open your web browser	Não foi possível abrir o navegador
+	Link address	Endereço do link
+	no Hindi font is installed on this system (for example Nirmala UI or Noto Sans Devanagari); the interface language is unchanged	nenhuma fonte de hindi está instalada neste sistema (por exemplo Nirmala UI ou Noto Sans Devanagari); o idioma da interface não mudou
+	Open a project clip in Source to insert or overwrite.	Abra um clipe do projeto na Origem para inserir ou sobrescrever.
+	Open or start a project first.	Abra ou crie um projeto primeiro.
+	A file dialog is already open	Já existe uma janela de arquivo aberta
+	No file service is available	Nenhum serviço de arquivos disponível
+	Label Color	Cor do rótulo
+	From:	De:
+	To:	Para:
+	Maintain Timing	Manter tempo
+	Stretch to Fit	Esticar para caber
+	Keyframes:	Quadros-chave:
+	Ticked attributes are removed from the selected clips.	Os atributos marcados são removidos dos clipes selecionados.
+	Don't show until next copy	Não mostrar até a próxima cópia
+	Transfer curve	Curva de transferência
+	Crossover 1	Divisão 1
+	Crossover 2	Divisão 2
+	Crossover 3	Divisão 3
+	Response	Resposta
+	Caption text	Texto da legenda
+	A Packet on Every Frame	Um pacote em cada quadro
+	For SDI and frame-wrapped MXF: a packet on every frame of a 29.97 fps sequence, not only on the frames with captions	Para SDI e MXF por quadro: um pacote em cada quadro de uma sequência de 29,97 fps, não só nos quadros com legendas
+	Caption Track	Faixa de legendas
+	Caption Export Settings	Configurações de exportação de legendas
+	Not every caption fits this format	Nem todas as legendas cabem neste formato
+	Part of the file was not imported as it is	Parte do arquivo não foi importada como está
+	Move down	Mover para baixo
+	Move up	Mover para cima
+	Attributes pasted with the last choice. Copy a clip to choose again.	Atributos colados com a última escolha. Copie um clipe para escolher de novo.
+	fr	qd
+	Subclip:	Subclipe:
+	This clip does not match the sequence settings.	Este clipe não combina com as configurações da sequência.
+	Clip Mismatch Warning	Aviso de clipe diferente
+	Change the sequence to match the clip's settings?	Mudar a sequência para combinar com as configurações do clipe?
+	Change Sequence Settings	Mudar a sequência
+	Keep Existing Settings	Manter como está
+	The clip or the sequence changed while the Clip Mismatch question was open; the edit was not made.	O clipe ou a sequência mudou enquanto a pergunta estava aberta; a edição não foi feita.
+	HLG to SDR conversion:	Conversão de HLG para SDR:
+	No file dialog is available here; type the path instead.	Não há janela de arquivos aqui; digite o caminho.
+	Files	Arquivos
+	Color Picker	Seletor de cores
+	Peak Amplitude:	Amplitude de pico:
+	Stabilize	Estabilizar
+	Needs analysis	Precisa de análise
+	Source and sequence	Origem e sequência
+	Time ruler	Régua de tempo
+	Effect properties	Propriedades do efeito
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Design responsivo – Tempo remapeia os quadros-chave das camadas do gráfico; efeitos de clipe como Opacidade e Movimento mantêm o tempo da mídia
+	Keyframe	Quadro-chave
+	Mask	Máscara
+	Apply Preset	Aplicar predefinição
+	No Presets for This Effect	Nenhuma predefinição para este efeito
+	The clip's effects changed while the LUT was chosen; the LUT was not set.	Os efeitos do clipe mudaram enquanto o LUT era escolhido; o LUT não foi aplicado.
+	Effects menu	Menu de efeitos
+	Set as Default Transition	Definir como transição padrão
+	From preset file:	Do arquivo de predefinição:
+	Open Presets Folder	Abrir pasta de predefinições
+	Scan Presets Folder	Verificar pasta de predefinições
+	Presets can't be renamed here.	Predefinições não podem ser renomeadas aqui.
+	Start	Início
+	End	Fim
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	A entrada/saída da Origem tem só 1 quadro. Escolha Origem inteira para exportar a sequência toda.
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and Lens Kinema has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) precisa de um codificador de hardware (NVENC em placas NVIDIA, VideoToolbox no macOS); nenhum foi encontrado nesta máquina, e o Lens Kinema ainda não tem codificador H.265 por software. Escolha H.264 ou ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and Lens Kinema has no software AV1 encoder yet.	AV1 precisa de um codificador de hardware; nenhum foi encontrado nesta máquina, e o Lens Kinema ainda não tem codificador AV1 por software.
+	Export filename	Nome do arquivo exportado
+	Choose folder	Escolher pasta
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Quando ativado, a transparência do GIF é ligada ou desligada: alfa abaixo de 128 é transparente; 128 ou mais é opaco.
+	Hardware encoders support neither two-pass encoding nor constant quality mode	Codificadores de hardware não aceitam codificação em duas passagens nem qualidade constante
+	Constant QP needs a hardware encoder that takes these settings	QP constante precisa de um codificador de hardware que aceite essas configurações
+	Quantizer	Quantizador
+	Target	Alvo
+	Max	Máx.
+	Pixel Format	Formato de pixel
+	Compression	Compressão
+	ZIP (1 scan line)	ZIP (1 linha)
+	ZIP (16 scan lines)	ZIP (16 linhas)
+	FLAC (lossless)	FLAC (sem perdas)
+	Compression Level	Nível de compressão
+	0 fastest, 8 smallest	0 mais rápido, 8 menor arquivo
+	Min	Mín.
+	True Peak	Pico real
+	Eyedropper: the clip's effects changed; arm it again	Conta-gotas: os efeitos do clipe mudaram; ative de novo
+	Older saves…	Versões mais antigas…
+	Saved version	Versão salva
+	Newest first. Select a save to browse its sequences.	Mais novas primeiro. Selecione uma versão para ver as sequências dela.
+	Sequence Recovery	Recuperação de sequência
+	This save contains no sequences.	Esta versão não tem sequências.
+	Adds a recovered copy. Save the project to keep it.	Adiciona uma cópia recuperada. Salve o projeto para mantê-la.
+	Recover Sequence	Recuperar sequência
+	Restore Copy	Restaurar cópia
+	Allow backup cleanup	Permitir limpeza de backups
+	Backups across all bins	Backups em todas as pastas
+	Versions per bin	Versões por pasta
+	Applying limits keeps all backups. Use Preview Backup Cleanup to remove old saves.	Aplicar limites mantém todos os backups. Use Visualizar limpeza de backups para remover versões antigas.
+	Bin Backup Limits	Limites de backup das pastas
+	Checking saved versions…	Verificando versões salvas…
+	I understand this cannot be undone	Entendo que isso não pode ser desfeito
+	Preview Backup Cleanup	Visualizar limpeza de backups
+	Clean Up	Limpar
+	No cleanup is due. Check Bin Backup Limits to change the policy.	Nenhuma limpeza pendente. Veja Limites de backup das pastas para mudar a regra.
+	Could not preview backup cleanup.	Não foi possível visualizar a limpeza de backups.
+	The project changed. Reopen this dialog.	O projeto mudou. Abra esta janela de novo.
+	Confirm cleanup first.	Confirme a limpeza primeiro.
+	Cleaning up backups in Background Tasks	Limpando backups em Tarefas em segundo plano
+	Sequence recovered. Save to keep the copy.	Sequência recuperada. Salve para manter a cópia.
+	This format does not support 16 bit	Este formato não aceita 16 bits
+	Import into project	Importar para o projeto
+	Enter a name and path	Digite um nome e um caminho
+	Corner radius	Raio dos cantos
+	Gradient Position	Posição do gradiente
+	Text layer	Camada de texto
+	Vertical text cannot wrap in a box	Texto vertical não quebra linha dentro de uma caixa
+	Templates	Modelos
+	Category	Categoria
+	Off Screen	Fora da tela
+	Editable properties	Propriedades editáveis
+	Property	Propriedade
+	Property name	Nome da propriedade
+	Include {row}	Incluir {row}
+	Fonts used in the project	Fontes usadas no projeto
+	Family	Família
+	Uses	Usos
+	With	Com
+	Remove from Recent Files	Remover dos arquivos recentes
+	Hide Demo Project	Ocultar projeto de demonstração
+	New Project	Novo projeto
+	Start a project	Começar um projeto
+	This project is open	Este projeto está aberto
+	Demo project hidden for this session only	Projeto de demonstração oculto só nesta sessão
+	Demo project hidden	Projeto de demonstração oculto
+	Recent Projects	Projetos recentes
+	No recent projects yet. Projects you open or save are listed here.	Nenhum projeto recente ainda. Os projetos que você abrir ou salvar aparecem aqui.
+	Codec	Codec
+	UI	Interface
+	No proxies attached	Nenhum proxy anexado
+	Attach Proxies	Anexar proxies
+	Passed	Passou
+	System information is ready to copy	As informações do sistema estão prontas para copiar
+	System Info	Informações do sistema
+	Copy these details into your bug report.	Copie estes detalhes no seu relato de erro.
+	Collecting system information…	Coletando informações do sistema…
+	System information	Informações do sistema
+	System information copied	Informações do sistema copiadas
+	The frame rate changed. Reopen the marker to continue.	A taxa de quadros mudou. Abra o marcador de novo para continuar.
+	Scope	Escopo
+	Marker menu	Menu do marcador
+	Mask path	Caminho da máscara
+	Delete Mask Vertices	Excluir vértices da máscara
+	Expansion	Expansão
+	Mask offsets	Deslocamentos da máscara
+	Mask roundness	Arredondamento da máscara
+	The mask could not be placed on the clip	Não foi possível colocar a máscara no clipe
+	Create rectangle mask	Criar máscara retangular
+	Free draw mask	Desenhar máscara livre
+	Mask mode	Modo da máscara
+	Tracking method	Método de rastreamento
+	Resize folders	Redimensionar pastas
+	Thumbnail size	Tamanho das miniaturas
+	Column	Coluna
+	Entry	Entrada
+	(none)	(nenhum)
+	Folders	Pastas
+	In the browser, attach a proxy to one clip at a time	No navegador, anexe um proxy a um clipe por vez
+	Nothing attached: another project opened meanwhile	Nada foi anexado: outro projeto foi aberto nesse meio-tempo
+	Include Handles	Incluir alças
+	Disk space	Espaço em disco
+	Lens Kinema cannot confirm this is the same footage used by linked Lined Script takes.	O Lens Kinema não consegue confirmar se este é o mesmo material usado pelas tomadas vinculadas do Roteiro marcado.
+	Review Script marks	Revisar marcas do roteiro
+	If it is the same footage, confirm the relink to preserve their marks. Otherwise cancel and replace the takes in Lined Script.	Se for o mesmo material, confirme a revinculação para manter as marcas. Se não, cancele e substitua as tomadas no Roteiro marcado.
+	Confirm Same Footage and Relink	Confirmar mesmo material e revincular
+	Cancel relink	Cancelar revinculação
+	Relink canceled; Script marks were preserved.	Revinculação cancelada; as marcas do roteiro foram mantidas.
+	Cube LUT	LUT Cube
+	Edit Metadata	Editar metadados
+	Select clips in the Project panel.	Selecione clipes no painel Projeto.
+	Select only media clips or subclips in Project.	Selecione só clipes de mídia ou subclipes no Projeto.
+	White balance	Balanço de branco
+	Temperature (K)	Temperatura (K)
+	Exposure (stops)	Exposição (stops)
+	Demosaic	Demosaico
+	Find in	Localizar em
+	Names and Comments	Nomes e comentários
+	Names	Nomes
+	Comments	Comentários
+	Any Kind	Qualquer tipo
+	Segmentation	Segmentação
+	Flash Cue	Referência Flash
+	Kind	Tipo
+	Match	Corresponder
+	Operator	Operador
+	Media Name	Nome da mídia
+	Shot/Take	Plano/Tomada
+	Ordering	Ordem
+	Clip Overlap	Sobreposição de clipes
+	Frames per Still	Quadros por imagem
+	Normalize Mix Track to	Normalizar faixa de mixagem para
+	Keep	Manter
+	Audio analysis	Análise de áudio
+	Template Name	Nome do modelo
+	Any Color	Qualquer cor
+	Transcribing in the background (see the Text panel or Progress)	Transcrevendo em segundo plano (veja o painel Texto ou Progresso)
+	The project changed. Reopen Edit Metadata to review the current values.	O projeto mudou. Abra Editar metadados de novo para ver os valores atuais.
+	Delete the dimmed actions after the current state? They cannot be redone.	Excluir as ações apagadas depois do estado atual? Elas não poderão ser refeitas.
+	Delete Redoable Actions	Excluir ações refazíveis
+	Bypassed	Ignorado
+	Effect slot	Slot de efeito
+	Send slot	Slot de envio
+	Send level	Nível de envio
+	Rulers	Réguas
+	Picture	Imagem
+	CPU Preview	Prévia pela CPU
+	Centering Grid	Grade de centralização
+	Full Screen on Monitor	Tela cheia no monitor
+	Restore Program Monitor	Restaurar monitor de programa
+	Transparency Grid	Grade de transparência
+	Select Zoom Level	Selecionar nível de zoom
+	Select Playback Resolution	Selecionar resolução de reprodução
+	Dropping frames	Perdendo quadros
+	Playing in time	Reproduzindo no tempo certo
+	Monitor controls	Controles do monitor
+	Transport	Transporte
+	Auto (Full on GPU)	Automático (completa na GPU)
+	Choose the display for the full screen preview.	Escolha a tela para a prévia em tela cheia.
+	Display	Tela
+	Full Screen	Tela cheia
+	Choose a display	Escolha uma tela
+	The connected displays changed. Choose again.	As telas conectadas mudaram. Escolha de novo.
+	Offset Audio by	Deslocar áudio em
+	Reference track	Faixa de referência
+	Enabled	Ativado
+	Camera	Câmera
+	Enter a project name	Digite um nome para o projeto
+	There is no folder at this location	Não existe pasta neste local
+	Project Name	Nome do projeto
+	No presets folder: the app has no data directory	Sem pasta de predefinições: o app não tem pasta de dados
+	Preset library updated	Biblioteca de predefinições atualizada
+	Preset library is up to date	A biblioteca de predefinições já está em dia
+	A search bin lists its matches under its disclosure; it does not open in place, in a tab or in a window	Uma pasta de pesquisa lista os resultados na própria seta; ela não abre no lugar, em aba nem em janela
+	Show: Search fields	Mostrar: campos de pesquisa
+	Grid spacing	Espaçamento da grade
+	Default clip size	Tamanho padrão do clipe
+	Captured and Generated	Capturados e gerados
+	Audio Previews	Prévias de áudio
+	Project Auto Save	Salvamento automático do projeto
+	Renderer	Renderizador
+	Lens Kinema GPU Acceleration (wgpu)	Aceleração por GPU do Lens Kinema (wgpu)
+	Lens Kinema Software Only (CPU)	Lens Kinema só por software (CPU)
+	Display Format	Formato de exibição
+	Capture Format	Formato de captura
+	Action	Ação
+	The project changed. Cancel and open Project Settings again.	O projeto mudou. Cancele e abra Configurações do projeto de novo.
+	The active sequence changed. Cancel and open Project Settings again.	A sequência ativa mudou. Cancele e abra Configurações do projeto de novo.
+	That session was already recovered or discarded.	Essa sessão já foi recuperada ou descartada.
+	Target Duration	Duração desejada
+	Variations	Variações
+	A save dialog is unavailable	Não há janela para salvar disponível
+	Scope settings	Configurações do escopo
+	Signal scale	Escala do sinal
+	Stop the running take before marking another candle.	Pare a tomada em gravação antes de marcar outra linha vertical.
+	Script section copied	Trecho do roteiro copiado
+	Pasted text exceeds the 4 MiB limit.	O texto colado passa do limite de 4 MiB.
+	Untitled Script	Roteiro sem título
+	Plain-text script	Roteiro em texto simples
+	Script text exceeds the 4 MiB import limit	O texto do roteiro passa do limite de importação de 4 MiB
+	Script text needs room for five leading setup lines	O texto do roteiro precisa de espaço para cinco linhas iniciais de configuração
+	Get started with Lined Script	Comece com o Roteiro marcado
+	Read the Lined Script guide	Ler o guia do Roteiro marcado
+	To mark during playback, select a candle and choose Record. Click its rows as you hear each line. Click Record again to stop.	Para marcar durante a reprodução, selecione uma linha vertical e escolha Gravar. Clique nas linhas do texto conforme ouvir cada fala. Clique em Gravar de novo para parar.
+	This replacement could be different footage. Old script marks would point to the wrong frames.	Esta substituição pode ser outro material. As marcas antigas apontariam para os quadros errados.
+	Replace take?	Substituir tomada?
+	This updates matching candles in Help.	Isso atualiza as linhas verticais correspondentes na Ajuda.
+	This updates every matching candle in all scripts.	Isso atualiza todas as linhas verticais correspondentes em todos os roteiros.
+	Replace matching candles and clear their marks?	Substituir as linhas verticais correspondentes e limpar as marcas?
+	Replace and Clear Marks	Substituir e limpar marcas
+	Drop clip on these script lines	Solte o clipe nestas linhas do roteiro
+	Add candle to this setup	Adicionar linha vertical a esta configuração
+	Reconnect matching candles	Reconectar linhas verticais correspondentes
+	Script	Roteiro
+	Reattach this candle's source first.	Reconecte primeiro a origem desta linha vertical.
+	Edit Line	Editar linha
+	Insert Line Below	Inserir linha abaixo
+	Delete Line	Excluir linha
+	Script line	Linha do roteiro
+	Delete Mark	Excluir marca
+	Script mark	Marca do roteiro
+	Add Another Candle	Adicionar outra linha vertical
+	Setup	Configuração de câmera
+	Move Left	Mover para a esquerda
+	Move Right	Mover para a direita
+	Clear Offscreen	Limpar fora da tela
+	Mark Offscreen	Marcar fora da tela
+	Candle	Linha vertical
+	Candle Color	Cor da linha vertical
+	Select a candle first.	Selecione uma linha vertical primeiro.
+	Reconnect the candle’s source first.	Reconecte primeiro a origem da linha vertical.
+	Step #1: Import a script	Passo 1: importe um roteiro
+	How do I get my script in?	Como coloco meu roteiro aqui?
+	Choose “Import” and open a UTF-8 plain-text file. Or choose “Blank” and paste script text inside.	Escolha “Importar” e abra um arquivo de texto simples UTF-8. Ou escolha “Em branco” e cole o texto do roteiro dentro.
+	Step #2: Add clips	Passo 2: adicione clipes
+	How do I add a take?	Como adiciono uma tomada?
+	Select the rows the take covers. Drag a clip or group from the Project panel onto that selection.	Selecione as linhas que a tomada cobre. Arraste um clipe ou grupo do painel Projeto para essa seleção.
+	Step #3: Follow candles	Passo 3: siga as linhas verticais
+	What’s the vertical line?	O que é a linha vertical?
+	That’s the candle. It shows which rows the take covers. Double-click the candle or its thumbnail to open the take in Source. Press Space to play.	Ela mostra quais linhas do texto a tomada cobre. Clique duas vezes nela ou na miniatura para abrir a tomada na Origem. Aperte Espaço para reproduzir.
+	Step #4: Add marks	Passo 4: adicione marcas
+	How do I get back to a line?	Como volto para uma fala?
+	Select the candle row, find the frame in Source, and click “Add script mark”. Click the mark to cue Source half a second early by default.	Selecione a linha do texto, ache o quadro na Origem e clique em “Adicionar marca do roteiro”. Clique na marca para ir à Origem meio segundo antes, por padrão.
+	Help script unavailable	Roteiro de ajuda indisponível
+	Example clip unavailable	Clipe de exemplo indisponível
+	INT. CUTTING ROOM - DAY	INT. ILHA DE EDIÇÃO - DIA
+	USER	USUÁRIO
+	What’s a lined script for?	Para que serve um roteiro marcado?
+	HELP	AJUDA
+	In scripted film and TV, editors use it to see which takes cover each line and compare readings of the same dialogue. These clips are examples. Usually you’d see actors delivering these lines.	Em filmes e séries com roteiro, os editores usam para ver quais tomadas cobrem cada fala e comparar leituras do mesmo diálogo. Estes clipes são exemplos. Normalmente você veria atores dizendo estas falas.
+	Open Help first	Abra a Ajuda primeiro
+	Find in Project	Localizar no projeto
+	Rebind to Selected Project Clip	Vincular ao clipe selecionado no projeto
+	Reconnect matching practice candles. Changes reset when you leave Help.	Reconecta as linhas de treino correspondentes. As mudanças voltam ao início quando você sai da Ajuda.
+	Reconnect every matching candle in all scripts. Matching footage keeps its marks; other replacements require review.	Reconecta todas as linhas verticais correspondentes em todos os roteiros. Material igual mantém as marcas; outras substituições pedem revisão.
+	Select one available media clip, subclip, or multicamera source in Project first.	Selecione primeiro no Projeto um clipe de mídia, subclipe ou origem multicâmera disponível.
+	Open scripts	Roteiros abertos
+	Script toolbar	Barra do roteiro
+	Choose a script	Escolha um roteiro
+	Import Text…	Importar texto…
+	Plain text .txt supported.	Aceita texto simples .txt.
+	Add or edit Scene on the selected line	Adicionar ou editar a Cena na linha selecionada
+	Add or edit Page on the selected line	Adicionar ou editar a Página na linha selecionada
+	Add a mark at the Source playhead; cues the selected candle's source if needed	Adiciona uma marca no cursor da Origem; abre a origem da linha vertical se precisar
+	Mark this line at the Source playhead	Marcar esta linha no cursor da Origem
+	Toggle off-screen passage	Alternar trecho fora da tela
+	Mark or clear the selected candle rows as off-screen	Marcar ou limpar as linhas selecionadas como fora da tela
+	Play take	Reproduzir tomada
+	Play the selected take in Source.	Reproduz a tomada selecionada na Origem.
+	Record script marks	Gravar marcas do roteiro
+	Play the take and click candle rows to time script marks.	Reproduza a tomada e clique nas linhas para marcar o tempo do roteiro.
+	Stop take playback	Parar a tomada
+	Script settings	Configurações do roteiro
+	Text size	Tamanho do texto
+	Row spacing	Espaço entre linhas
+	Thumbnail width; picture keeps a 16:9 aspect ratio	Largura da miniatura; a imagem mantém a proporção 16:9
+	Candle width	Largura da linha vertical
+	Candle distance	Distância entre linhas verticais
+	Space between the outer edges of script marks on adjacent takes.	Espaço entre as bordas externas das marcas de tomadas vizinhas.
+	Pre-Roll Playback	Pré-reprodução
+	Cue Source this many seconds before a script mark or candle row.	Posiciona a Origem estes segundos antes de uma marca ou linha do roteiro.
+	Left margin	Margem esquerda
+	Wrap margin	Margem de quebra
+	Keep setup thumbnails visible while scrolling	Manter as miniaturas visíveis ao rolar
+	Show row colors	Mostrar cores das linhas
+	Show line numbers	Mostrar números das linhas
+	Show page controls	Mostrar controles de página
+	Hide page numbers in the right margin	Ocultar números de página na margem direita
+	Set selected candle rows to the current color; right-click for palette	Aplica a cor atual às linhas selecionadas; clique com o botão direito para ver a paleta
+	Candle color	Cor da linha vertical
+	Script help	Ajuda do roteiro
+	Show Help script	Mostrar roteiro de ajuda
+	Find in Script	Localizar no roteiro
+	Search text	Texto a pesquisar
+	Previous match	Resultado anterior
+	Previous match (Shift+Enter)	Resultado anterior (Shift+Enter)
+	Next match	Próximo resultado
+	Next match (Enter)	Próximo resultado (Enter)
+	No matches	Nenhum resultado
+	Editing Mode	Modo de edição
+	Timebase	Base de tempo
+	Pixel Aspect Ratio	Proporção do pixel
+	Fields	Campos
+	Channel Format	Formato dos canais
+	Number of Channels	Número de canais
+	Preview File Format	Formato do arquivo de prévia
+	HLG to SDR	HLG para SDR
+	Projection	Projeção
+	Layout	Layout
+	Captured View	Visão capturada
+	Only you can change AI Integrations: control input can't set its values.	Só você pode mudar as Integrações de IA: o controle externo não pode definir esses valores.
+	This preference is not available yet.	Esta preferência ainda não está disponível.
+	Label Color Presets	Predefinições de cores de rótulo
+	the presets folder is not available in this session	a pasta de predefinições não está disponível nesta sessão
+	Downloaded speech model	Modelo de fala baixado
+	Remove…	Remover…
+	This Nightly window can't take AI agents. Use the stable Lens Kinema for them, or plain filmcraft-cli mcp --headless, which works without a window.	Esta janela não aceita agentes de IA. Use a versão estável do Lens Kinema, ou o filmcraft-cli mcp --headless, que funciona sem janela.
+	Let AI agents use this window	Deixar agentes de IA usarem esta janela
+	AI apps on this computer can then open, edit and save projects in this window through plain filmcraft-cli mcp, which finds the window by itself.	Apps de IA deste computador podem então abrir, editar e salvar projetos nesta janela pelo filmcraft-cli mcp, que encontra a janela sozinho.
+	AI apps work with the desktop app; the web version has no connection for them.	Apps de IA funcionam com o app de computador; a versão web não tem conexão para eles.
+	Only you can change AI Integrations: these values were changed by an agent or a script, so they were put back. Set them yourself and click OK.	Só você pode mudar as Integrações de IA: estes valores foram alterados por um agente ou script, então voltaram ao que eram. Defina você mesmo e clique em OK.
+	Keyboard shortcuts	Atalhos do teclado
+	Lens Kinema shortcuts	Atalhos do Lens Kinema
+	Keyboard shortcuts changed	Atalhos do teclado alterados
+	Slip Monitor	Monitor de deslizamento
+	Drag Video Only	Arrastar só o vídeo
+	Drag Audio Only	Arrastar só o áudio
+	Drag Video and Audio	Arrastar vídeo e áudio
+	The speech model is still downloading. Transcribe again when it has finished.	O modelo de fala ainda está baixando. Transcreva de novo quando terminar.
+	The speech model is downloaded. Another project was opened meanwhile, so nothing was transcribed.	O modelo de fala foi baixado. Outro projeto foi aberto nesse meio-tempo, então nada foi transcrito.
+	Another download of this model is still running or stopping…	Outro download deste modelo ainda está em andamento ou parando…
+	The download failed. Check your connection and try again.	O download falhou. Verifique sua conexão e tente de novo.
+	The other download has ended. You can download the model now.	O outro download terminou. Agora você pode baixar o modelo.
+	Transcription runs on this computer; the audio is not sent anywhere.	A transcrição roda neste computador; o áudio não é enviado para lugar nenhum.
+	Weights licence: 	Licença dos pesos: 
+	Files licence: 	Licença dos arquivos: 
+	Licence: 	Licença: 
+	These are the terms each publisher states. Read them before you download.	Estes são os termos informados por cada autor. Leia antes de baixar.
+	Download and Transcribe	Baixar e transcrever
+	Try Again	Tentar de novo
+	Times	Tempos
+	Caption font	Fonte da legenda
+	Caption tools	Ferramentas de legenda
+	Search captions	Pesquisar legendas
+	Caption track	Faixa de legendas
+	Caption in	Entrada da legenda
+	Caption out	Saída da legenda
+	Name the preset	Dê um nome à predefinição
+	Save Caption Style Preset	Salvar predefinição de estilo de legenda
+	Caption style actions and presets	Ações e predefinições de estilo de legenda
+	Copy Track Style	Copiar estilo da faixa
+	Paste Track Style	Colar estilo da faixa
+	Save Current Style as Preset…	Salvar estilo atual como predefinição…
+	Caption style	Estilo da legenda
+	Caption font style	Estilo da fonte da legenda
+	Caption size	Tamanho da legenda
+	Text colour	Cor do texto
+	Outline	Contorno
+	Outline Width	Largura do contorno
+	Outline Color	Cor do contorno
+	Search graphics text	Pesquisar texto dos gráficos
+	Graphic text	Texto do gráfico
+	Search failed; the project is unchanged	A pesquisa falhou; o projeto não mudou
+	Search worker stopped	A pesquisa parou
+	Searching…	Pesquisando…
+	Find spoken words in any transcribed source, including unused clips.	Encontre palavras faladas em qualquer origem transcrita, até em clipes não usados.
+	Search limit reached. Refine your query.	Limite da pesquisa atingido. Refine a busca.
+	Search all source transcripts	Pesquisar todas as transcrições de origem
+	Search status	Estado da pesquisa
+	Search results	Resultados da pesquisa
+	No matching words.	Nenhuma palavra encontrada.
+	Loading the speech model	Carregando o modelo de fala
+	Analysing audio	Analisando o áudio
+	Labelling speakers	Identificando quem fala
+	Transcribing…	Transcrevendo…
+	Stopping…	Parando…
+	Search transcript	Pesquisar na transcrição
+	Transcript words	Palavras da transcrição
+	no clip	nenhum clipe
+	no sequence	nenhuma sequência
+	Work Area Bar	Barra da área de trabalho
+	Graphics template	Modelo de gráficos
+	These tracks belong to a sequence that is no longer active. Make it active again, or cancel.	Estas faixas são de uma sequência que não está mais ativa. Ative-a de novo ou cancele.
+	Plain Text (.txt)	Texto simples (.txt)
+	DOCX Document (.docx)	Documento DOCX (.docx)
+	HWPX Document (.hwpx)	Documento HWPX (.hwpx)
+	Include timecodes	Incluir códigos de tempo
+	Include speaker names	Incluir nomes de quem fala
+	Transcript Export Settings	Configurações de exportação da transcrição
+	No save dialog is available; run the command with a `path`.	Não há janela para salvar; execute o comando com um `path`.
+	Nothing exported: another project or sequence opened meanwhile	Nada foi exportado: outro projeto ou sequência foi aberto nesse meio-tempo
+	Transition controls	Controles da transição
+	Reset Tile Count	Redefinir número de blocos
+	Randomize Colors	Cores aleatórias
+	Transition settings	Configurações da transição
+	Transition timeline	Linha do tempo da transição
+	Transition	Transição
+	Invalid duration	Duração inválida
+	Trim Monitor	Monitor de aparagem
+	Natural voices	Vozes naturais
+	Basic voices (built in)	Vozes básicas (incluídas)
+	{voice} (download)	{voice} (baixar)
+	Synthesizing…	Sintetizando…
+	Add to timeline	Adicionar à linha do tempo
+	Editing the selected narration	Editando a narração selecionada
+	New narration	Nova narração
+	Natural voices are not included in this build.	As vozes naturais não estão incluídas nesta versão.
+	Download the natural voices? {mb} MB, once.	Baixar as vozes naturais? {mb} MB, uma vez só.
+	From {source} and github.com/cmusphinx/cmudict (pronunciations). Licence: {licence}. Every file is checked against a pinned SHA-256.	De {source} e github.com/cmusphinx/cmudict (pronúncias). Licença: {licence}. Cada arquivo é conferido com um SHA-256 fixo.
+	Download	Baixar
+	Download natural voices ({mb} MB)…	Baixar vozes naturais ({mb} MB)…
+	Natural voices need a one-time download.	As vozes naturais precisam de um único download.
+	Hear this voice	Ouvir esta voz
+	Vocal pitch	Tom da voz
+	Pace	Ritmo
+	Add pause	Adicionar pausa
+	Add pause inserts [pause 1s]. Change the number for a longer or shorter pause, e.g. [pause 500ms] or [pause 2s].	Adicionar pausa insere [pause 1s]. Mude o número para uma pausa mais longa ou mais curta, por exemplo [pause 500ms] ou [pause 2s].
+	Type what you want the voice to say	Digite o que a voz deve falar
+	Input	Entrada
+	Pre-roll	Pré-reprodução
+	Lens Kinema Updates	Atualizações do Lens Kinema
+	Update check is not supported in the web browser.	A busca por atualizações não funciona no navegador.
+	Export Transcript…	Exportar transcrição…
+	Imported {n} preset(s)	{n} predefinição(ões) importada(s)
+	The control server can't listen on 127.0.0.1:{port}: {error}	O servidor de controle não conseguiu abrir 127.0.0.1:{port}: {error}
+	Audio hardware: the default output device cannot be opened; using '{device}'	Hardware de áudio: a saída padrão não abriu; usando '{device}'
+	{n} bins	{n} pastas
+	Safe graphics mode: {mode}	Modo gráfico seguro: {mode}
+	{name}: open or create a project first	{name}: abra ou crie um projeto primeiro
+	Couldn't open {path}: {error}	Não foi possível abrir {path}: {error}
+	Couldn't show {path} in the file manager: {error}	Não foi possível mostrar {path} no gerenciador de arquivos: {error}
+	{status} The language preference could not be saved: {e}	{status} Não foi possível salvar o idioma escolhido: {e}
+	Project saved to {path}	Projeto salvo em {path}
+	Copy of the project saved to {path}	Cópia do projeto salva em {path}
+	{n} clips	{n} clipes
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} já existe, então nada foi exportado. Para substituir, escolha o arquivo na janela de salvar.
+	Exported {path} as {format}, from its file extension	{path} exportado como {format}, pela extensão do arquivo
+	{name} was exported with these changes:	{name} foi exportado com estas mudanças:
+	{name} was imported with these changes:	{name} foi importado com estas mudanças:
+	Clip: {settings}	Clipe: {settings}
+	Sequence: {settings}	Sequência: {settings}
+	Preset library updated: {imported} loaded, {removed} removed	Biblioteca de predefinições atualizada: {imported} carregadas, {removed} removidas
+	1 frame ({seconds} s)	1 quadro ({seconds} s)
+	{frames} frames ({seconds} s)	{frames} quadros ({seconds} s)
+	Will save as {name}	Será salvo como {name}
+	Save {n}	Versão {n}
+	Save {n} · moved sequence {seq}	Versão {n} · sequência movida {seq}
+	Older saves to retire: {versions}. Unused records to delete: {records}.	Versões antigas a descartar: {versions}. Registros sem uso a excluir: {records}.
+	Template: {name}	Modelo: {name}
+	Close {name}	Fechar {name}
+	Remove {name} from Recent Files	Remover {name} dos arquivos recentes
+	{name} removed from Recent Files	{name} removido dos arquivos recentes
+	{ext} Project	Projeto {ext}
+	This project is open. Saved: {modified}	Este projeto está aberto. Salvo em: {modified}
+	Video {n}	Vídeo {n}
+	Audio {n}	Áudio {n}
+	Unchanged: {source} — {reason}	Sem mudança: {source} ({reason})
+	Unused proxy: {path}	Proxy não usado: {path}
+	Attached proxies to {count} of {total} clips	Proxies anexados a {count} de {total} clipes
+	File Path: {value}	Caminho do arquivo: {value}
+	Type: {value}	Tipo: {value}
+	File Size: {value}	Tamanho do arquivo: {value}
+	Total Duration: {value}	Duração total: {value}
+	Average Data Rate: {value}	Taxa de dados média: {value}
+	Video: {value}	Vídeo: {value}
+	Colour: {value}	Cor: {value}
+	Audio: {value}	Áudio: {value}
+	Couldn't copy the system information: {error}	Não foi possível copiar as informações do sistema: {error}
+	{name} on/off	Ligar/desligar {name}
+	All media is online. {n} proxy file(s) are missing: attach them with Clip > Proxy > Attach Proxies… or make them again with Clip > Proxy > Create Proxies…	Toda a mídia está online. Faltam {n} arquivo(s) de proxy: anexe em Clipe > Proxy > Anexar proxies… ou crie de novo em Clipe > Proxy > Criar proxies…
+	All media is online. {n} proxy file(s) are out of date: make them again with Clip > Proxy > Create Proxies…	Toda a mídia está online. {n} arquivo(s) de proxy estão desatualizados: crie de novo em Clipe > Proxy > Criar proxies…
+	All media is online. {missing} proxy file(s) are missing and {stale} out of date: attach the missing ones with Clip > Proxy > Attach Proxies…, or make any of them again with Clip > Proxy > Create Proxies…	Toda a mídia está online. Faltam {missing} arquivo(s) de proxy e {stale} estão desatualizados: anexe os que faltam em Clipe > Proxy > Anexar proxies… ou crie de novo em Clipe > Proxy > Criar proxies…
+	{n} Script-linked clip(s) still need review. Select each remaining source to relink.	{n} clipe(s) ligados ao roteiro ainda precisam de revisão. Selecione cada origem restante para revincular.
+	Exported {path}; not in the LUT: {effects}	{path} exportado; fora do LUT: {effects}
+	Editing {count} selected clips. Leave fields blank to keep existing values.	Editando {count} clipes selecionados. Deixe os campos em branco para manter os valores atuais.
+	{name} (mixed)	{name} (vários)
+	Clear {name}	Limpar {name}
+	{field} (metadata)	{field} (metadados)
+	Effect slot {n}	Slot de efeito {n}
+	Send slot {n}	Slot de envio {n}
+	{name} — {width} × {height} (Primary)	{name} — {width} × {height} (principal)
+	A project name can't contain {characters}	O nome do projeto não pode ter {characters}
+	“{name}” already exists in this folder	“{name}” já existe nesta pasta
+	Imported {n} preset(s); not imported: {error}	{n} predefinição(ões) importada(s); não importada: {error}
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	{n} predefinição(ões) importada(s); {skipped} ignorada(s), {warnings} com parâmetros não aceitos
+	Imported {n} preset(s); {skipped} skipped	{n} predefinição(ões) importada(s); {skipped} ignorada(s)
+	Imported {n} preset(s); {warnings} with unsupported parameters	{n} predefinição(ões) importada(s); {warnings} com parâmetros não aceitos
+	No Project bin {bin}	Nenhuma pasta {bin} no projeto
+	{format} export requires picture	Exportar em {format} precisa de imagem
+	{format} export requires sound	Exportar em {format} precisa de som
+	{label}: the proxy was made from another file than the clip uses now, so the original plays. Create Proxies makes a new one.	{label}: o proxy foi feito de um arquivo diferente do que o clipe usa agora, então o original é reproduzido. Criar proxies faz um novo.
+	Save changes to “{name}” before closing?	Salvar as alterações de “{name}” antes de fechar?
+	Reconnected {count} Script candle(s)	{count} linha(s) do roteiro reconectada(s)
+	Cannot read script: {error}	Não foi possível ler o roteiro: {error}
+	Cannot read script as UTF-8 text: {error}	Não foi possível ler o roteiro como texto UTF-8: {error}
+	Step #{number}: {answer}	Passo {number}: {answer}
+	Jump to {caption} label	Ir para o rótulo {caption}
+	{current} of {count}	{current} de {count}
+	Choose linked take ({count})	Escolher tomada vinculada ({count})
+	Line {current} of {total}	Linha {current} de {total}
+	These are the settings of “{name}”, which is no longer the active sequence. Cancel and open Sequence Settings again.	Estas são as configurações de “{name}”, que não é mais a sequência ativa. Cancele e abra Configurações da sequência de novo.
+	{name} (Modified)	{name} (modificado)
+	{model} is not downloaded. Transcribe asks before downloading it.	{model} não foi baixado. Transcrever pergunta antes de baixar.
+	{model} is downloaded ({size}).	{model} já foi baixado ({size}).
+	Part of {model} is downloaded ({size}).	Parte de {model} já foi baixada ({size}).
+	Remove {model}, {size}	Remover {model}, {size}
+	Removed {model}, {size}.	{model} removido, {size}.
+	{set}: {keys} now runs {runs}, not {command}.	{set}: {keys} agora executa {runs}, não {command}.
+	And {count} more.	E mais {count}.
+	Downloading {model}: {done} of {total}	Baixando {model}: {done} de {total}
+	Downloading {model}: checking the files already here…	Baixando {model}: conferindo os arquivos que já estão aqui…
+	Source: {author} ({source})	Fonte: {author} ({source})
+	Download {model} ({size}) to transcribe	Baixar {model} ({size}) para transcrever
+	Selected graphic on {track} at {timecode}	Gráfico selecionado em {track}, no tempo {timecode}
+	Use a query of at most {count} bytes.	Use uma busca de no máximo {count} bytes.
+	Use at most {count} words.	Use no máximo {count} palavras.
+	Search could not start: {error}	A pesquisa não pôde começar: {error}
+	1 result · {sources} transcribed · {missing} not transcribed	1 resultado · {sources} transcritas · {missing} não transcritas
+	{count} results · {sources} transcribed · {missing} not transcribed	{count} resultados · {sources} transcritas · {missing} não transcritas
+	{count} words over 8 KB were not searched.	{count} palavras com mais de 8 KB não foram pesquisadas.
+	{count} matches lie outside their source and are not listed.	{count} resultados ficam fora da origem e não aparecem na lista.
+	Could not open the search result: {error}	Não foi possível abrir o resultado: {error}
+	Reading the audio of {name}	Lendo o áudio de {name}
+	{name}: Transcribing {percent}%	{name}: transcrevendo {percent}%
+	Start: {tc}	Início: {tc}
+	End: {tc}	Fim: {tc}
+	Duration: {tc}	Duração: {tc}
+	Cannot check export destination: {e}	Não foi possível verificar o destino da exportação: {e}
+	Color model: {model}	Modelo de cor: {model}
+	Field shows	O campo mostra
+	new	nova
+	current	atual
+	New color	Nova cor
+	Restore current color	Restaurar cor atual
+	Only Web Colors	Só cores da web
+	Sample color from the screen	Pegar cor da tela
+	{channel} units	Unidade de {channel}
+	Percent	Porcentagem
+	Degrees	Graus
+	{min} to {max}	{min} a {max}
+	Don't show again	Não mostrar de novo
+	Reset to default	Voltar ao padrão
+	Reset to default: {value}	Voltar ao padrão: {value}
+	Recording	Gravando
+	Point {i} of {n}	Ponto {i} de {n}
+	Input {x}, Output {y}	Entrada {x}, saída {y}
+	Input {x}, Output {y}, corner	Entrada {x}, saída {y}, canto
+	{channel}, drawn	{channel}, desenhada
+	Drawn	Desenhada
+	Gradient line	Linha do gradiente
+	Start point	Ponto inicial
+	End point	Ponto final
+	Color stop {i} of {n}	Cor {i} de {n}
+	{location}, {hex}, opacity {opacity}	{location}, {hex}, opacidade {opacity}
+	Opacity stop {i} of {n}	Opacidade {i} de {n}
+	{location}, opacity {opacity}	{location}, opacidade {opacity}
+	Midpoint {i}	Ponto médio {i}
+	Opacity midpoint {i}	Ponto médio da opacidade {i}
+	Delete stop	Excluir ponto
+	Remove stop	Remover ponto
+	Selected stop	Ponto selecionado
+	Stop color	Cor do ponto
+	Edit Value Graph	Editar gráfico de valor
+	Edit Speed Graph	Editar gráfico de velocidade
+	Show Selected Properties (else all animated properties)	Mostrar propriedades selecionadas (senão, todas as animadas)
+	Show Reference Graph	Mostrar gráfico de referência
+	Auto-zoom graph height	Ajustar altura automaticamente
+	Fit selection to view	Ajustar seleção à vista
+	Fit all graphs to view	Ajustar todos os gráficos à vista
+	Separate Dimensions	Separar dimensões
+	Convert selected keyframes to Hold	Converter quadros-chave selecionados em Manter
+	Convert selected keyframes to Linear	Converter quadros-chave selecionados em Linear
+	Convert selected keyframes to Auto Bezier	Converter quadros-chave selecionados em Bézier automático
+	Easy Ease (F9)	Suavizar (F9)
+	Easy Ease In (Shift+F9)	Suavizar entrada (Shift+F9)
+	Easy Ease Out (Ctrl+Shift+F9)	Suavizar saída (Ctrl+Shift+F9)
+	incoming handle	alça de entrada
+	outgoing handle	alça de saída
+	No properties	Nenhuma propriedade
+	Hold {chord}	Segure {chord}
+	Go to previous keyframe of {name}	Ir para o quadro-chave anterior de {name}
+	Go to next keyframe of {name}	Ir para o próximo quadro-chave de {name}
+	Add/Remove Keyframe of {name}	Adicionar/remover quadro-chave de {name}
+	Orange	Laranja
+	Seafoam	Verde-mar
+	Indigo	Índigo
+	Fuchsia	Fúcsia
+	Gray	Cinza
+	Menu bar	Barra de menus
+	Search menus	Pesquisar nos menus
+	Move Panel To	Mover painel para
+	Auto-Collapse Iconic Panels	Recolher painéis em ícone automaticamente
+	Minimize	Minimizar
+	Expand	Expandir
+	Collapse to Icons	Recolher em ícones
+	Expand Panels	Expandir painéis
+	Close Tab Group	Fechar grupo de abas
+	Commands	Comandos
+	Dismiss	Dispensar
+	Eyedropper	Conta-gotas
+	Unit	Unidade
+	{name} in degrees	{name} em graus
+	{name} opacity	Opacidade de {name}
+	Choose…	Escolher…
+	{name} (missing)	{name} (ausente)
+	No file picker is available here.	Não há seletor de arquivos aqui.
+	Search settings	Pesquisar configurações
+	Clear search	Limpar pesquisa
+	Pages	Páginas
+	{n} match	{n} resultado
+	{n} matches	{n} resultados
+	No matching settings	Nenhuma configuração encontrada
+	These settings aren't available yet.	Estas configurações ainda não estão disponíveis.
+	Prev	Anterior
+	Reset Section	Redefinir seção
+	These settings can't be applied yet.	Estas configurações ainda não podem ser aplicadas.
+	Setting description	Descrição da configuração
+	Grid View	Exibir em grade
+	Preset menu	Menu de predefinições
+	Rename Group…	Renomear grupo…
+	Delete Group	Excluir grupo
+	Move to	Mover para
+	No presets	Nenhuma predefinição
+	No presets match	Nenhuma predefinição encontrada
+	Delete {name}?	Excluir {name}?
+	Delete {things}? {names}	Excluir {things}? {names}
+	Damaged file	Arquivo danificado
+	“{name}” has damaged data. Open it anyway?	“{name}” tem dados danificados. Abrir mesmo assim?
+	Open Anyway	Abrir mesmo assim
+	File changed	Arquivo alterado
+	“{name}” was changed by another app after it was opened or saved here.	“{name}” foi alterado por outro app depois de ser aberto ou salvo aqui.
+	Replace it with this document, or cancel and use Save As to keep both.	Substitua por este documento, ou cancele e use Salvar como para manter os dois.
+	Replace file	Substituir arquivo
+	“{name}” already exists. Replace it?	“{name}” já existe. Substituir?
+	Confirm	Confirmar
+	Entire Image	Imagem inteira
+	Channel:	Canal:
+	Colors	Cores
+	Statistics	Estatísticas
+	Mean:	Média:
+	Std Dev:	Desvio padrão:
+	Median:	Mediana:
+	Level:	Nível:
+	Count:	Contagem:
+	Percentile:	Percentil:
+	Tone zones	Zonas de tom
+	No scopes shown	Nenhum escopo visível
+	No data	Sem dados
+	HDR levels (cd/m²)	Níveis HDR (cd/m²)
+	Vectorscope	Vetorscópio
+	More actions	Mais ações
+	Actions	Ações
+	More options	Mais opções
+	Move Selection	Mover seleção
+	Applies at next launch.	Vale a partir da próxima abertura.
+	These settings can't be applied: {error}	Estas configurações não podem ser aplicadas: {error}
+	Swatches	Amostras
+	Color Swatch {n}	Amostra de cor {n}
+	Reset Columns	Redefinir colunas
+	Click to sort.	Clique para ordenar.
+	Drag to move the column.	Arraste para mover a coluna.
+	Drag its edge to resize it.	Arraste a borda para redimensionar.
+	Column divider	Divisor de coluna
+	Tabs	Abas
+	Slider	Controle deslizante
+	Mixed	Vários
+	An integer between {low} and {high} is required. Closest value inserted.	Use um número inteiro entre {low} e {high}. Foi usado o valor mais próximo.
+	A value between {low} and {high} is required. Closest value inserted.	Use um valor entre {low} e {high}. Foi usado o valor mais próximo.
+	A number between {low} and {high} is required. Closest value inserted.	Use um número entre {low} e {high}. Foi usado o valor mais próximo.
+	Invalid numeric entry. An integer between {low} and {high} is required. Previous value inserted.	Número inválido. Use um inteiro entre {low} e {high}. O valor anterior voltou.
+	Invalid numeric entry. A value between {low} and {high} is required. Previous value inserted.	Número inválido. Use um valor entre {low} e {high}. O valor anterior voltou.
+	Invalid numeric entry. A number between {low} and {high} is required. Previous value inserted.	Número inválido. Use um número entre {low} e {high}. O valor anterior voltou.
+	Toggle Track Lock	Bloquear/desbloquear faixa
+	Toggle track targeting	Alternar faixa de destino
+	Toggle Sync Lock	Alternar bloqueio de sincronia
+	Toggle Track Output	Mostrar/ocultar faixa
+	Mute Track	Silenciar faixa
+	Solo Track	Solo da faixa
+	Overview	Visão geral
+	Source patch	Atribuição da origem
+	Time scroll bar	Barra de rolagem do tempo
+	Move Playhead	Mover cursor de reprodução
+	Drag to change the height of {track}	Arraste para mudar a altura de {track}
+	Drag the top edge to change the height of {track}	Arraste a borda de cima para mudar a altura de {track}
+	Toggle the height of {track}	Alternar a altura de {track}
+	Drag to change the width of the track headers	Arraste para mudar a largura dos cabeçalhos das faixas
+	Video and audio tracks	Faixas de vídeo e áudio
+	Drag to change how the room is shared between video and audio tracks	Arraste para dividir o espaço entre faixas de vídeo e de áudio
+	Play or pause media	Reproduzir ou pausar a mídia
+	Back 0.25 seconds	Voltar 0,25 segundo
+	Forward 0.25 seconds	Avançar 0,25 segundo
+	Seek	Buscar posição
+	Media controls	Controles de mídia

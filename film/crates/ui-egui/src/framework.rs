@@ -41,8 +41,8 @@ pub(crate) fn fixed_overrides() -> Overrides {
 }
 
 /// Installs the app's host (its name and version for the runtime's dialogs and the dock's words, and `files`) on
-/// `ctx` unless the context has one. Lens Kinema's own catalogs are not craft-i18n's, so the host carries none and the
-/// framework's words are English.
+/// `ctx` unless the context has one. The host carries the app's catalogs, so the framework's own words (Cancel, Search,
+/// Preferences) follow the interface language; [`crate::i18n::set_lang`] switches both.
 fn install_host(ctx: &Context, files: Arc<dyn craft::host::Files>) {
     // Register before the runtime splits wheel input among scroll panes.
     ctx.plugin_or_default::<crate::panels::timeline::HeaderWheel>();
@@ -51,6 +51,8 @@ fn install_host(ctx: &Context, files: Arc<dyn craft::host::Files>) {
         Host::builder(AppInfo { id: "filmcraft", name: "Lens Kinema", version: env!("CARGO_PKG_VERSION") })
             .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png"))
             .files(files)
+            .i18n(std::sync::Arc::clone(&crate::i18n::I18N))
+            .lang(crate::i18n::lang())
             .install(ctx);
     }
 }
